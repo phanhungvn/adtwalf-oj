@@ -240,27 +240,13 @@ class SubmissionStatus(SubmissionDetailBase):
         return self._can_manage_test_data
 
     def can_see_testcases(self):
-        contest_submission = self.object.contest_or_none
-        if contest_submission is None:
-            return True
-
-        contest_problem = contest_submission.problem
-        problem = self.object.problem
-        contest = self.object.contest_object
-
-        if contest_problem.show_testcases:
-            return True
+        # Test case details (input / expected answer / contestant's output /
+        # checker feedback) are restricted to administrators: the problem's
+        # editors and the hosting contest's organizers.
         if self.can_manage_test_data():
             return True
-        if contest.is_editable_by(self.request.user):
-            return True
-        if not problem.is_public:
-            return False
-        if contest.is_in_contest(self.request.user):
-            return False
-        if not contest.ended:
-            return False
-        if contest_submission.participation.ended:
+        contest = self.object.contest_object
+        if contest and contest.is_editable_by(self.request.user):
             return True
         return False
 
