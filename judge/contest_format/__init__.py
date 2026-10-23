@@ -6,4 +6,5 @@ from judge.contest_format.icpc import ICPCContestFormat
 from judge.contest_format.ioi import IOIContestFormat
 from judge.contest_format.new_ioi import NewIOIContestFormat
 from judge.contest_format.ultimate import UltimateContestFormat
+from judge.contest_format.voi import VOIContestFormat
 from judge.contest_format.registry import choices, formats
