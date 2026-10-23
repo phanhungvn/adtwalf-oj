@@ -51,6 +51,7 @@
     <link rel="stylesheet" type="text/css" href="{{ static('markdown.css') }}">
     {% compress css %}
       <link rel="stylesheet" href="{{ static('style.css') }}">
+      <link rel="stylesheet" href="{{ static('brutalism.css') }}">
       {% if INLINE_FONTAWESOME %}
         <link rel="stylesheet" href="{{ static('fontawesome/css/all.min.css') }}">
       {% endif %}
@@ -61,7 +62,7 @@
     {% endcompress %}
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Fira+Code&family=Noto+Sans&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Fira+Code&family=Noto+Sans&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
     <link rel="canonical"
           href="{{ DMOJ_SCHEME }}://{{ DMOJ_CANONICAL|default(site.domain) }}{{ request.get_full_path() }}">
     {% if request.user.is_impersonate %}
@@ -244,11 +245,7 @@
               <a href="{{ url('user_bookmark') }}">
                 <div class="dropdown-item"><i class="fa fa-bookmark"></i> {{ _('Bookmarks') }}</div>
               </a>
-              {% if request.user|can_upload_files %}
-                <a href="{{ url('custom_file_upload') }}">
-                  <div class="dropdown-item"><i class="fa fa-upload"></i> {{ _('My Files') }}</div>
-                </a>
-              {% endif %}
+
               <a href="{{ url('user_edit_profile') }}">
                 <div class="dropdown-item"><i class="fa fa-gear"></i> {{ _('Settings') }}</div>
               </a>
