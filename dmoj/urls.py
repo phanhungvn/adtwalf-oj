@@ -60,7 +60,6 @@ from judge.views import (
     resolver,
     course,
     email,
-    custom_file_upload,
     quiz,
     theme,
     direct_upload,
@@ -2147,37 +2146,8 @@ urlpatterns = [
     re_path(
         r"^resolver/(?P<contest>\w+)", resolver.Resolver.as_view(), name="resolver"
     ),
-    # User file upload and management
-    re_path(r"^upload/$", custom_file_upload.file_upload, name="custom_file_upload"),
-    re_path(
-        r"^upload/my-files/$", custom_file_upload.user_file_list, name="user_file_list"
-    ),
-    re_path(
-        r"^upload/my-files/delete/(?P<filename>.+)/$",
-        custom_file_upload.user_file_delete,
-        name="user_file_delete",
-    ),
-    re_path(
-        r"^upload/my-files/download/(?P<filename>.+)/$",
-        custom_file_upload.user_file_download,
-        name="user_file_download",
-    ),
-    re_path(
-        r"^upload/my-files/rename/(?P<filename>.+)/$",
-        custom_file_upload.user_file_rename,
-        name="user_file_rename",
-    ),
-    # User file direct upload API endpoints
-    re_path(
-        r"^upload/api/config/$",
-        custom_file_upload.user_file_upload_config,
-        name="user_file_upload_config",
-    ),
-    re_path(
-        r"^upload/api/confirm/$",
-        custom_file_upload.user_file_upload_confirm,
-        name="user_file_upload_confirm",
-    ),
+    # User file upload ("My Files") feature has been disabled/removed.
+    # The views remain in judge.views.custom_file_upload for future re-enable.
     # Document library (public read; superuser management added later)
     re_path(
         r"^library/raw/(?P<path>.+)$",

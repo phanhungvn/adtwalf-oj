@@ -55,7 +55,7 @@
           <span class="pdf-badge"><i class="fa fa-file-pdf"></i></span>
           <span class="pdf-preview-titles">
             <b>{{ _('pdf statement') }}</b>
-            <small>{{ problem.pdf_description.name.split('/')[-1] }}</small>
+            <small>{{ (problem.pdf_description|str).split('/')[-1] }}</small>
           </span>
           <a class="pdf-act" href="{{ _pdf_url }}" target="_blank" rel="noopener"><i class="fa fa-external-link-alt fa-fw"></i> {{ _('Open in new tab') }}</a>
           <a class="pdf-act" href="{{ _pdf_url }}" download><i class="fa fa-download fa-fw"></i> {{ _('Download') }}</a>
