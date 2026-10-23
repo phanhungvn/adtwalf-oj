@@ -6,7 +6,10 @@ from django.utils.translation import gettext as _
 
 from judge.models import Problem, Profile, Submission
 from judge.utils.celery import Progress
-from judge.utils.submission_results import save_submission_result
+from judge.utils.submission_results import (
+    enrich_cases_with_problem_data,
+    save_submission_result,
+)
 
 logger = logging.getLogger("judge.tasks.submission")
 
@@ -47,9 +50,9 @@ def update_problem_stats(problem_id):
 def save_submission_result_details(self, submission_id, judged_date, cases):
     try:
         try:
-            submission = Submission.objects.only("status", "judged_date").get(
-                id=submission_id
-            )
+            submission = Submission.objects.only(
+                "status", "judged_date", "problem_id", "is_pretested"
+            ).get(id=submission_id)
         except Submission.DoesNotExist:
             return None
 
@@ -64,6 +67,9 @@ def save_submission_result_details(self, submission_id, judged_date, cases):
             )
             return None
 
+        if isinstance(cases, dict):
+            cases = list(cases.values())
+        cases = enrich_cases_with_problem_data(submission, cases)
         return save_submission_result(submission_id, cases)
     except Exception as exc:
         logger.exception(
