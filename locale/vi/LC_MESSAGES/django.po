@@ -18724,3 +18724,11 @@ msgid "Profile content exceeds the AI batch limit; human review required."
 msgstr ""
 "Nội dung hồ sơ vượt quá giới hạn xử lý theo lô của AI; cần người kiểm duyệt "
 "xem xét."
+
+#: templates/problem/problem.html:0 templates/problem/feed/item.html:0
+msgid "Open in new tab"
+msgstr "Mở tab mới"
+
+#: templates/problem/problem.html:0 templates/problem/feed/item.html:0
+msgid "Fullscreen"
+msgstr "Toàn màn hình"

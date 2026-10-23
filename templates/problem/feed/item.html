@@ -31,7 +31,45 @@
   <div class='content-description'>
     {{ problem.translated_description(LANGUAGE_CODE)|markdown(lazy_load=True)|reference|str|safe }}
     {% if problem.get_pdf_description() %}
-      <embed src="{{url('problem_pdf_description', problem.code)}}" width="100%" height="500" type="application/pdf">
+      {% set _pdf_url = url('problem_pdf_description', problem.code) %}
+      <style>
+        .pdf-preview { margin: 1em 0; border: 1px solid #cfd3d8; background: #fff; border-radius: 6px; overflow: hidden; }
+        .pdf-preview .pdf-preview-bar { display: flex; align-items: center; gap: .6em; padding: 5px 10px; background: #f4f5f7; border-bottom: 1px solid #d8dbdf; flex-wrap: wrap; }
+        .pdf-preview .pdf-preview-title { flex: 1; font-weight: bold; color: #333; }
+        .pdf-preview .pdf-preview-frame { display: block; width: 100%; height: min(1200px, calc(100vh - 230px)); min-height: 480px; border: 0; }
+        .pdf-preview:fullscreen { position: fixed; inset: 0; z-index: 99999; border: none; border-radius: 0; }
+        .pdf-preview:fullscreen .pdf-preview-frame { height: calc(100vh - 44px); min-height: 0; }
+      </style>
+      <div class="pdf-preview">
+        <div class="pdf-preview-bar">
+          <span class="pdf-icon"><span class="fa fa-file-pdf fa-2x pdf-icon-logo"></span><span class="pdf-icon-bar"></span></span>
+          <span class="pdf-preview-title">{{ _('pdf statement') }}</span>
+          <a class="action-btn small" href="{{ _pdf_url }}" target="_blank" rel="noopener"><i class="fa fa-external-link-alt fa-fw"></i> {{ _('Open in new tab') }}</a>
+          <a class="action-btn small" href="{{ _pdf_url }}" download><i class="fa fa-download fa-fw"></i> {{ _('Download') }}</a>
+          <button class="action-btn small pdf-fs-btn" type="button"><i class="fa fa-expand fa-fw"></i> {{ _('Fullscreen') }}</button>
+        </div>
+        <embed class="pdf-preview-frame" src="{{ _pdf_url }}#view=FitH" type="application/pdf">
+      </div>
+      <script>
+        (function () {
+          document.querySelectorAll('.pdf-preview').forEach(function (box) {
+            if (box._pdf_fs_init) return;
+            box._pdf_fs_init = true;
+            var btn = box.querySelector('.pdf-fs-btn');
+            if (!btn || !box.requestFullscreen) {
+              if (btn) btn.style.display = 'none';
+              return;
+            }
+            btn.addEventListener('click', function () {
+              if (document.fullscreenElement) {
+                if (document.exitFullscreen) document.exitFullscreen();
+              } else {
+                box.requestFullscreen();
+              }
+            });
+          });
+        })();
+      </script>
     {% endif %}
   </div>
   <button type="button" class="show-more" aria-expanded="false">{{ _("...More") }}</button>
