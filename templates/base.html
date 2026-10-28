@@ -30,8 +30,17 @@
     <meta name="msapplication-TileImage" content="/mstile-144x144.png">
   {# Chrome 39 for Android colour #}
     <meta name="theme-color" content="#FFBB33">
+    <meta name="twitter:card" content="summary_large_image">
     {% if og_image %}
       <meta property="og:image" content="{{ request.build_absolute_uri(og_image) }}">
+    {% else %}
+      <meta property="og:image" content="https://oj.adtwalf.io.vn/static/og-banner-v2.png">
+      <meta property="og:image:secure_url" content="https://oj.adtwalf.io.vn/static/og-banner-v2.png">
+      <meta property="og:image:type" content="image/png">
+      <meta property="og:image:width" content="1200">
+      <meta property="og:image:height" content="630">
+      <meta property="og:image:alt" content="ADTWALF Online Judge - Đấu trường lập trình thi đấu">
+      <meta name="twitter:image" content="https://oj.adtwalf.io.vn/static/og-banner-v2.png">
     {% endif %}
     {% block og_title %}{% endblock %}
     <meta property="og:site_name" content="{{ SITE_LONG_NAME }}">
@@ -62,6 +71,8 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Fira+Code&family=Noto+Sans&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ static('playful-global-v25.css') }}">
+    {% block pf_extra_css %}{% endblock %}
     <link rel="canonical"
           href="{{ DMOJ_SCHEME }}://{{ DMOJ_CANONICAL|default(site.domain) }}{{ request.get_full_path() }}">
     {% if request.user.is_impersonate %}
@@ -73,8 +84,9 @@
     {% endif %}
 
     {% if use_darkmode %}
-      <link rel="stylesheet" href="{{ static('darkmode.min.css') }}">
+      <link rel="stylesheet" href="{{ static('darkmode-v2.min.css') }}">
       <link rel="stylesheet" href="{{ static('darkmode-svg.css') }}">
+      <script>document.documentElement.classList.add('pf-dark');</script>
     {% endif %}
 
     <noscript>
@@ -92,7 +104,7 @@
       <style>
         @media(min-width: 800px) {
           #page-container {
-            background: url("{{request.profile.background_image.url}}");
+            background: url("{{request.profile.background_image|file_url}}");
             background-size: cover;
             background-position: center;
             background-repeat: no-repeat;
@@ -117,163 +129,161 @@
       </defs>
     </svg>
     <nav id="navigation" class="unselectable">
-      <div id="nav-container" style="display: flex">
-        <span id="navicon"><i class="fa fa-bars"></i></span>
-        <ul id="nav-list">
-          <li class="home-nav-element"><a href="{{ url('home') }}">{% include "site-logo-fragment.html" %}</a></li>
-          <li class="home-menu-item"><a href="{{ url('home') }}" class="nav-home">{{ _('Home') }}</a></li>
-          {% for node in mptt_tree(nav_bar) recursive %}
+      <div id="nav-container">
+        <div class="cppro-nav-left">
+          <a href="{{ url('home') }}" class="cppro-logo-link">
+            {% include "site-logo-fragment.html" %}
+          </a>
+          <ul id="nav-list" class="cppro-nav-menu">
             <li>
-              {% if node.key == "more" %}
-                <a href="#" onclick="return false;"
-                   class="nav-icon-link nav-{{ node.key }}{% if node.key in nav_tab %} active{% endif %}"
-                   data-tooltip="{{ user_trans(node.label) }}">
-                  <span class="nav-icon-container">
-                    <i class="fa fa-ellipsis"></i>
-                  </span>
-                </a>
-                {% with children=node.get_children() %}
-                  {% if children %}
-                    <div class="nav-dropdown">
-                      {% for child in children %}
-                        <a href="{{ child.path }}" class="nav-dropdown-item">
-                          {{ user_trans(child.label) }}
-                        </a>
-                      {% endfor %}
-                    </div>
-                  {% endif %}
-                {% endwith %}
-              {% else %}
-                <a href="{{ node.path }}"
-                   class="nav-icon-link nav-{{ node.key }}{% if node.key in nav_tab %} active{% endif %}"
-                   data-tooltip="{{ user_trans(node.label) }}">
-                  <span class="nav-icon-container">
-                    {% if node.key == "problems" %} <i class="fa fa-puzzle-piece"></i> {% endif %}
-                    {% if node.key == "submit" %} <i class="fa fa-code"></i> {% endif %}
-                    {% if node.key == "user" %} <i class="fa fa-user"></i> {% endif %}
-                    {% if node.key == "contest" %} <i class="fa fa-ranking-star"></i> {% endif %}
-                    {% if node.key == "group" %} <i class="fa fa-building-columns"></i> {% endif %}
-                    {% if node.key == "courses" %} <i class="fa fa-graduation-cap"></i> {% endif %}
-                    {% if node.key == "quiz" %} <i class="fa fa-file-alt"></i> {% endif %}
-                  </span>
-                </a>
-                {% with children=node.get_children() %}
-                  {% if children %}
-                    <div class="nav-dropdown">
-                      {% for child in children %}
-                        <a href="{{ child.path }}" class="nav-dropdown-item">
-                          {{ user_trans(child.label) }}
-                        </a>
-                      {% endfor %}
-                    </div>
-                  {% endif %}
-                {% endwith %}
-              {% endif %}
+              <a href="{{ url('home') }}" class="cppro-nav-btn {% if request.path == '/' %}active{% endif %}">
+                <i class="fa fa-home"></i>
+                <span>Trang Chủ</span>
+              </a>
             </li>
+            <li>
+              <a href="/problems/" class="cppro-nav-btn {% if '/problem' in request.path %}active{% endif %}">
+                <i class="fa fa-check-circle"></i>
+                <span>Bài Tập</span>
+              </a>
+            </li>
+            <li>
+              <a href="/contests/" class="cppro-nav-btn {% if '/contest' in request.path %}active{% endif %}">
+                <i class="fa fa-trophy"></i>
+                <span>Kỳ Thi</span>
+              </a>
+            </li>
+            <li>
+              <a href="/users/" class="cppro-nav-btn {% if '/user' in request.path and '/users/' in request.path %}active{% endif %}">
+                <i class="fa fa-users"></i>
+                <span>Thành Viên</span>
+              </a>
+            </li>
+            <li>
+              <a href="/submissions/" class="cppro-nav-btn {% if '/submission' in request.path %}active{% endif %}">
+                <i class="fa fa-code"></i>
+                <span>Bài Nộp</span>
+              </a>
+            </li>
+            <li>
+              <a href="/organizations/" class="cppro-nav-btn {% if '/organization' in request.path %}active{% endif %}">
+                <i class="fa fa-people-group"></i>
+                <span>Nhóm</span>
+              </a>
+            </li>
+          </ul>
+        </div>
+
+        <div class="cppro-nav-right">
+          <!-- Dark / Light Mode Switcher -->
+          <a href="?darkmode=1" class="cppro-icon-btn" title="Chuyển chế độ Sáng / Tối" id="nav-darkmode-icon">
+            {% if use_darkmode %}
+              <i class="fa fa-sun"></i>
+            {% else %}
+              <i class="fa fa-moon"></i>
+            {% endif %}
+          </a>
+
+          <!-- Language Switcher (POST form, styled as icon button) -->
+          {% set _lang_ns = namespace(target='en') %}
+          {% for _lc, _ln in LANGUAGES %}
+            {% if _lc != LANGUAGE_CODE %}{% set _lang_ns.target = _lc %}{% endif %}
           {% endfor %}
-        </ul>
+          <form action="{{ url('set_language') }}" method="post" style="display: inline">
+            {% csrf_token %}
+            <input name="next" type="hidden" value="{{ request.get_full_path() }}">
+            <input type="hidden" name="language" value="{{ _lang_ns.target }}">
+            <button type="submit" class="cppro-icon-btn cppro-lang-btn"
+                    title="{% if LANGUAGE_CODE == 'vi' %}Switch to English{% else %}Chuyển sang Tiếng Việt{% endif %}">
+              <i class="fa fa-globe"></i>
+              <span class="cppro-lang-code">{{ _lang_ns.target|upper }}</span>
+            </button>
+          </form>
 
-        <div style="display: flex; font-size: larger; align-items: center; height: 100%; gap: 1em; padding-left: 2em;">
           {% if request.user.is_authenticated %}
-            <span title="{{_('Chat')}}">
-              <a id="chat-icon" href="{{ url('chat', '') }}" class="fab fa-weixin navbar-icon" aria-hidden="true"
-                 style="font-size: 22.5px;">
-                {% set unread_chat = request.profile.get_num_unread_chat_boxes() %}
-                {% if unread_chat %}
-                  <sub class="unread_boxes">{{unread_chat}}</sub>
-                {% endif %}
-              </a>
-            </span>
-
+            <!-- Notification Bell -->
             {% set unseen_cnt = request.profile.get_num_unseen_notifications() %}
-            <span title="{{_('Notification')}}" class="{{ 'notification-open' if unseen_cnt > 0 }}">
-              <a href="{{ url('notification') }}" class="far fa-bell navbar-icon" id="notification" aria-hidden="true"
-                 style="font-size: 22.5px;">
-                {% if unseen_cnt > 0 %}
-                  <sub class="unread_boxes">{{unseen_cnt}}</sub>
-                {% endif %}
-              </a>
-            </span>
-          {% endif %}
-          <span title="{{_('Language')}}">
-            <div class="navbar-icon" id="nav-lang-icon" aria-hidden="true" style="font-size: 22.5px;">
-              {% if LANGUAGE_CODE == "vi" %}
-                <h4 class="black nav-right-text">Tiếng Việt</h4>
-              {% endif %}
-              {% if LANGUAGE_CODE == "en" %}
-                <h4 class="black nav-right-text">English</h4>
-              {% endif %}
-            </div>
-            <div id="lang-dropdown" class="dropdown" role="tooltip">
-              {% for language in language_info_list(LANGUAGES) %}
-                <div value="{{ language.code }}" class="dropdown-item lang-dropdown-item"
-                     style="{{'font-weight: bold' if language.code == LANGUAGE_CODE}}">
-                  {{ language.name_local }}
-                </div>
-              {% endfor %}
-              <div class="popper-arrow" data-popper-arrow></div>
-            </div>
-          </span>
-          <span title="{{_('Dark Mode')}}">
-            <a class="far fa-moon navbar-icon black" id="nav-darkmode-icon" aria-hidden="true" href="?darkmode=1"
-               style="font-size: 22.5px;"></a>
-          </span>
-          {% if request.user.is_authenticated %}
-            <span id="user-links">
-              <img class="user-img" src="{{ gravatar(request.profile.id, 32) }}" height="24" width="24">
-              <i class="fa fa-angle-down" style="font-size: 18px; padding-top: 8px;"></i>
-            </span>
-            <div class="dropdown" id="userlink_dropdown" role="tooptip">
-              <div class="popper-arrow" data-popper-arrow></div>
-              <a href="{{ url('user_page') }}">
-                <div class="dropdown-item"><i class="fa fa-user"></i> {{ _('Profile') }}</div>
-              </a>
-              {% if request.user.is_staff or request.user.is_superuser %}
-                <a href="{{ url('admin:index') }}">
-                  <div class="dropdown-item"><i class="fa fa-user-shield"></i> {{ _('Admin') }}</div>
-                </a>
-              {% endif %}
-              {% if request.user.is_superuser %}
-                <a href="{{ url('internal_problem_queue') }}">
-                  <div class="dropdown-item"><i class="fa fa-circle-info"></i> {{ _('Internal') }}</div>
-                </a>
-                <a href="{{ url('site_stats') }}">
-                  <div class="dropdown-item"><i class="fa fa-chart-pie"></i> {{ _('Stats') }}</div>
-                </a>
-              {% endif %}
-              <a href="{{ url('user_bookmark') }}">
-                <div class="dropdown-item"><i class="fa fa-bookmark"></i> {{ _('Bookmarks') }}</div>
-              </a>
-              <a href="{{ url('user_edit_profile') }}">
-                <div class="dropdown-item"><i class="fa fa-gear"></i> {{ _('Settings') }}</div>
-              </a>
-              <a href="{{ url('theme_settings') }}">
-                <div class="dropdown-item"><i class="fa fa-palette"></i> {{ _('Theme') }}</div>
-              </a>
-              {% if request.user.is_impersonate %}
-                <a href="{{ url('impersonate-stop') }}" data-force_new_page="1">
-                  <div class="dropdown-item"><i class="fa fa-eye"></i> {{_('Stop impersonating')}}</div>
-                </a>
+            <a href="{{ url('notification') }}" class="cppro-icon-btn cppro-notif-btn" title="Thông báo" id="notification">
+              <i class="fa fa-bell"></i>
+              {% if unseen_cnt > 0 %}
+                <span class="cppro-badge-count">{{ unseen_cnt }}</span>
               {% else %}
-                <a href="#" id="logout" class="red">
-                  <div class="dropdown-item"><i class="fa fa-right-from-bracket"></i>
-                    {{ _('Log out') }}
-                    <form id="logout-form" action="{{ url('auth_logout') }}" method="POST">
-                      {% csrf_token %}
-                    </form>
-                  </div>
-                </a>
+                <span class="cppro-badge-count" style="display: none;">0</span>
               {% endif %}
+            </a>
+
+            <!-- User Pill Dropdown -->
+            <div class="cppro-user-menu-wrapper">
+              <div id="user-links" class="cppro-user-pill">
+                <span class="cppro-user-avatar">
+                  {% set nav_avatar_url = request.profile.profile_image|file_url %}
+                  {% if nav_avatar_url %}
+                    <img src="{{ nav_avatar_url }}" alt="{{ request.user.username }}">
+                  {% else %}
+                    {{ request.user.username[0]|upper }}
+                  {% endif %}
+                </span>
+                <span class="cppro-user-name">{{ request.user.username }}</span>
+                <i class="fa fa-chevron-down cppro-user-arrow"></i>
+              </div>
+
+              <div class="dropdown" id="userlink_dropdown" role="tooltip">
+                <div class="popper-arrow" data-popper-arrow></div>
+                <a href="{{ url('user_page') }}">
+                  <div class="dropdown-item"><i class="fa fa-user"></i> {{ _('Profile') }}</div>
+                </a>
+                {% if request.user.is_staff or request.user.is_superuser or perms.judge.add_problem %}
+                  <a href="{{ url('problem_add') }}">
+                    <div class="dropdown-item"><i class="fa fa-plus-circle"></i> {{ _('Add Problem') }}</div>
+                  </a>
+                {% endif %}
+                {% if request.user.is_staff or request.user.is_superuser %}
+                  <a href="{{ url('admin:index') }}">
+                    <div class="dropdown-item"><i class="fa fa-user-shield"></i> {{ _('Admin') }}</div>
+                  </a>
+                {% endif %}
+                {% if request.user.is_superuser %}
+                  <a href="{{ url('internal_problem_queue') }}">
+                    <div class="dropdown-item"><i class="fa fa-circle-info"></i> {{ _('Internal') }}</div>
+                  </a>
+                  <a href="{{ url('site_stats') }}">
+                    <div class="dropdown-item"><i class="fa fa-chart-pie"></i> {{ _('Stats') }}</div>
+                  </a>
+                {% endif %}
+                <a href="{{ url('user_bookmark') }}">
+                  <div class="dropdown-item"><i class="fa fa-bookmark"></i> {{ _('Bookmarks') }}</div>
+                </a>
+                <a href="{{ url('user_edit_profile') }}">
+                  <div class="dropdown-item"><i class="fa fa-gear"></i> {{ _('Settings') }}</div>
+                </a>
+                <a href="{{ url('theme_settings') }}">
+                  <div class="dropdown-item"><i class="fa fa-palette"></i> {{ _('Theme') }}</div>
+                </a>
+                {% if request.user.is_impersonate %}
+                  <a href="{{ url('impersonate-stop') }}" data-force_new_page="1">
+                    <div class="dropdown-item"><i class="fa fa-eye"></i> {{_('Stop impersonating')}}</div>
+                  </a>
+                {% else %}
+                  <a href="#" id="logout" class="red">
+                    <div class="dropdown-item"><i class="fa fa-right-from-bracket"></i>
+                      {{ _('Log out') }}
+                      <form id="logout-form" action="{{ url('auth_logout') }}" method="POST">
+                        {% csrf_token %}
+                      </form>
+                    </div>
+                  </a>
+                {% endif %}
+              </div>
             </div>
           {% else %}
-            <span class="anon">
-              <a href="{{ url('auth_login') }}?next={{ LOGIN_RETURN_PATH|urlencode }}">
-                <h4 class="nav-right-text">{{ _('Log in') }}</h4>
+            <div class="cppro-anon-btns">
+              <a href="{{ url('auth_login') }}?next={{ LOGIN_RETURN_PATH|urlencode }}" class="cppro-btn-login">
+                {{ _('Log in') }}
               </a>
-              <a href="{{ url('registration_register') }}">
-                <h4 class="nav-right-text">{{ _('Sign up') }}</h4>
+              <a href="{{ url('registration_register') }}" class="cppro-btn-signup">
+                {{ _('Sign up') }}
               </a>
-            </span>
+            </div>
           {% endif %}
         </div>
       </div>
@@ -427,22 +437,10 @@
         <footer>
           <span id="footer-content">
             <br>
-            <a class="background-footer" target="_blank" href="https://dmoj.ca">proudly powered by <b>DMOJ</b></a>|<a
-              target="_blank" href="https://github.com/LQDJudge/online-judge"> developed by LQDJudge team</a>
+            <span class="background-footer">Phát triển bởi <b>Phan Hưng (John Felix)</b> <span style="color:#ff2d55" aria-hidden="true">❤️</span></span>
             {% if i18n_config.footer %}
-              {{ i18n_config.footer|safe }} |
+              {{ i18n_config.footer|safe }}
             {% endif %}
-            <form action="{{ url('set_language') }}" method="post" style="display: inline" id="form-lang">
-              {% csrf_token %}
-              <input name="next" type="hidden" value="{{ request.get_full_path() }}">
-              <select name="language" onchange="form.submit()" style="height: 1.5em">
-                {% for language in language_info_list(LANGUAGES) %}
-                  <option value="{{ language.code }}" {% if language.code==LANGUAGE_CODE %}selected{% endif %}>
-                    {{ language.name_local }} ({{ language.code }})
-                  </option>
-                {% endfor %}
-              </select>
-            </form>
           </span>
         </footer>
       {% endblock %}
@@ -450,8 +448,24 @@
     {% if request.profile and (request.profile.dynamic_effect != 'none' or request.resolver_match.url_name == 'theme_settings') %}
       <div id="dynamic-effects-container"></div>
       <script>window.DYNAMIC_EFFECT = {{ request.profile.dynamic_effect|tojson }}; window.DYNAMIC_EFFECT_LIBRARY = {{ static('tsparticles-2.12.0.bundle.min.js')|tojson }};</script>
-      <script src="{{ static('dynamic-effects.js') }}"></script>
+      <script src="{{ static('dynamic-effects-v2.js') }}"></script>
     {% endif %}
-  </body>
+    <script src="{{ static('pf-motion-v1.js') }}"></script>
+  
+<script>
+(function() {
+  var isDark = document.documentElement.classList.contains('pf-dark');
+  window.currentAppTheme = isDark ? 'dark' : 'light';
+  window.syncAceTheme = function(editor) {
+    if (!editor) return;
+    var dark = document.documentElement.classList.contains('pf-dark');
+    var lightTheme = 'ace/theme/chrome';
+    var darkTheme = 'ace/theme/tomorrow_night';
+    editor.setTheme(dark ? darkTheme : lightTheme);
+  };
+})();
+</script>
+
+</body>
 
 </html>
