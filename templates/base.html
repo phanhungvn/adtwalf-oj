@@ -71,7 +71,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Fira+Code&family=Noto+Sans&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="{{ static('playful-global-v25.css') }}">
+    <link rel="stylesheet" href="{{ static('playful-global-v26.css') }}">
     {% block pf_extra_css %}{% endblock %}
     <link rel="canonical"
           href="{{ DMOJ_SCHEME }}://{{ DMOJ_CANONICAL|default(site.domain) }}{{ request.get_full_path() }}">
@@ -181,6 +181,20 @@
               <i class="fa fa-sun"></i>
             {% else %}
               <i class="fa fa-moon"></i>
+            {% endif %}
+          </a>
+
+          <!-- Chat Button -->
+          <a href="{{ url('chat', '') }}" class="cppro-icon-btn cppro-chat-btn{% if request.resolver_match and request.resolver_match.url_name == 'chat' %} active{% endif %}"
+             title="{% if LANGUAGE_CODE == 'vi' %}Trò chuyện (Chat){% else %}Chat{% endif %}" id="chat-icon">
+            <i class="fa fa-comments"></i>
+            {% if request.user.is_authenticated and request.profile %}
+              {% set unread_chat = request.profile.get_num_unread_chat_boxes() %}
+              {% if unread_chat > 0 %}
+                <span class="cppro-badge-count">{{ unread_chat }}</span>
+              {% else %}
+                <span class="cppro-badge-count" style="display: none;">0</span>
+              {% endif %}
             {% endif %}
           </a>
 
