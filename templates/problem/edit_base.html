@@ -1,7 +1,7 @@
 {% extends "two-column-content.html" %}
 
 {% macro make_edit_tab_item(name, fa, url, text) %}
-  <a class="left-sidebar-item {% if page_type == name %}active{% endif %}" href="{{ url }}">
+  <a class="left-sidebar-item tab-{{ name }} {% if page_type == name %}active{% endif %}" href="{{ url }}">
     <span class="sidebar-icon"><i class="{{ fa }}"></i></span>
     <span class="sidebar-text">{{ text }}</span>
   </a>
