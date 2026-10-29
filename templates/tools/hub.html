@@ -116,6 +116,21 @@
 
         <!-- Customization Options -->
         <div class="wm-options-row">
+          <!-- Text Color -->
+          <div class="wm-option-card">
+            <label><i class="fa fa-font"></i> {% if LANGUAGE_CODE == 'vi' %}Màu chữ watermark{% else %}{{ _('Text Color') }}{% endif %}</label>
+            <div class="wm-radio-pills">
+              <label class="wm-radio-pill">
+                <input type="radio" name="text_color" value="black" checked>
+                <span>{% if LANGUAGE_CODE == 'vi' %}Màu đen (Khuyên dùng){% else %}Black (Recommended){% endif %}</span>
+              </label>
+              <label class="wm-radio-pill">
+                <input type="radio" name="text_color" value="white">
+                <span>{% if LANGUAGE_CODE == 'vi' %}Màu trắng (Nền tối){% else %}White (Dark BG){% endif %}</span>
+              </label>
+            </div>
+          </div>
+
           <!-- Opacity -->
           <div class="wm-option-card">
             <label><i class="fa fa-circle-half-stroke"></i> {% if LANGUAGE_CODE == 'vi' %}Độ mờ logo watermark{% else %}{{ _('Watermark Opacity') }}{% endif %}</label>
@@ -141,7 +156,7 @@
             <div class="wm-radio-pills">
               <label class="wm-radio-pill">
                 <input type="radio" name="rotation" value="30" checked>
-                <span>{% if LANGUAGE_CODE == 'vi' %}Nghiêng 30° (Khuyên dùng){% else %}30° Diagonal{% endif %}</span>
+                <span>{% if LANGUAGE_CODE == 'vi' %}Nghiêng 30°{% else %}30° Diagonal{% endif %}</span>
               </label>
               <label class="wm-radio-pill">
                 <input type="radio" name="rotation" value="0">

@@ -101,19 +101,51 @@ def watermark_pdf_view(request):
         except (ValueError, TypeError):
             rotation = 30
 
-        # Footer URL
+        # Text color param: 'black' (default) or 'white'
+        text_color = request.POST.get("text_color", "black").strip().lower()
+        if text_color != "white":
+            text_color = "black"
+
+        # Footer URL & Text
         footer_url = "https://oj.adtwalf.io.vn"
         footer_text = "ADTWALF Online Judge  •  https://oj.adtwalf.io.vn"
+        footer_text_color = (0.0, 0.0, 0.0) if text_color == "black" else (0.9, 0.9, 0.9)
 
-        # Locate logo file
-        logo_path = "/site/resources/icons/logo@2x.png"
-        if not os.path.exists(logo_path):
-            logo_path = os.path.join(settings.BASE_DIR, "resources/icons/logo@2x.png")
-        if not os.path.exists(logo_path):
-            logo_path = "/site/resources/logo.png"
+        # Locate logo file: prefer logo_watermark_black.png for black text
+        if text_color == "black":
+            logo_path = "/site/resources/icons/logo_watermark_black.png"
+            if not os.path.exists(logo_path):
+                logo_path = os.path.join(settings.BASE_DIR, "resources/icons/logo_watermark_black.png")
+            if not os.path.exists(logo_path):
+                logo_path = "/site/resources/icons/logo@2x.png"
+        else:
+            logo_path = "/site/resources/icons/logo@2x.png"
+            if not os.path.exists(logo_path):
+                logo_path = os.path.join(settings.BASE_DIR, "resources/icons/logo@2x.png")
+            if not os.path.exists(logo_path):
+                logo_path = "/site/resources/logo.png"
 
         # Prepare watermark image with Pillow
         base_logo = Image.open(logo_path).convert("RGBA")
+
+        # Guarantee black text if text_color is black
+        if text_color == "black":
+            try:
+                import numpy as np
+                arr = np.array(base_logo)
+                r, g, b, a = arr[:, :, 0], arr[:, :, 1], arr[:, :, 2], arr[:, :, 3]
+                diff_rg = np.abs(r.astype(int) - g.astype(int))
+                diff_gb = np.abs(g.astype(int) - b.astype(int))
+                # Neutral pixels in text region (not colored brand icons)
+                is_neutral = (diff_rg < 35) & (diff_gb < 35)
+                text_mask = is_neutral & (a > 0)
+                arr[text_mask, 0] = 0
+                arr[text_mask, 1] = 0
+                arr[text_mask, 2] = 0
+                base_logo = Image.fromarray(arr)
+            except Exception:
+                pass
+
         r, g, b, a = base_logo.split()
         a = a.point(lambda p: int(p * opacity))
         base_logo.putalpha(a)
@@ -158,7 +190,7 @@ def watermark_pdf_view(request):
                 footer_text,
                 fontname="helv",
                 fontsize=font_size,
-                color=(0.38, 0.44, 0.56),
+                color=footer_text_color,
             )
             link_rect = fitz.Rect(text_x, footer_y - 10, text_x + text_w, footer_y + 4)
             page.insert_link({"kind": fitz.LINK_URI, "from": link_rect, "uri": footer_url})
