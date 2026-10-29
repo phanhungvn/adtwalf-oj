@@ -247,7 +247,7 @@
                   <div class="dropdown-item"><i class="fa fa-user"></i> {{ _('Profile') }}</div>
                 </a>
                 {% if request.user.is_staff or request.user.is_superuser or perms.judge.add_problem %}
-                  <a href="{{ url('problem_add') }}">
+                  <a href="{{ url('tools_hub') }}">
                     <div class="dropdown-item"><i class="fa fa-tools"></i> {% if LANGUAGE_CODE == 'vi' %}Tools / Công cụ{% else %}Tools{% endif %}</div>
                   </a>
                 {% endif %}

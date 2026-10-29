@@ -63,6 +63,7 @@ from judge.views import (
     quiz,
     theme,
     direct_upload,
+    tools,
 )
 from judge.views import package_import
 from judge.views import quiz_import
@@ -244,6 +245,13 @@ def paged_list_view(view, name, **kwargs):
 
 
 urlpatterns = [
+    # Catbox-powered replacement for pagedown's local image upload — must be
+    # matched before the pagedown app include below.
+    re_path(
+        r"^pagedown/image-upload/$",
+        direct_upload.pagedown_image_upload_catbox,
+        name="pagedown_image_upload_catbox",
+    ),
     re_path("", include("pagedown.urls")),
     re_path(
         r"^$",
@@ -278,6 +286,17 @@ urlpatterns = [
     ),
     re_path(r"^problems/", paged_list_view(problem.ProblemList, "problem_list")),
     re_path(r"^problems/add/$", problem.ProblemAdd.as_view(), name="problem_add"),
+    re_path(
+        r"^tools/",
+        include(
+            [
+                re_path(r"^$", tools.tools_hub_view, name="tools_hub"),
+                re_path(r"^pdf/watermark/$", tools.watermark_pdf_view, name="tools_pdf_watermark"),
+                re_path(r"^pdf/download/(?P<token>[\w-]+)/$", tools.watermark_pdf_download_view, name="tools_pdf_download"),
+                re_path(r"^pdf/preview/(?P<token>[\w-]+)/$", tools.watermark_pdf_preview_view, name="tools_pdf_preview"),
+            ]
+        ),
+    ),
     re_path(
         r"^problems/random/$", problem.RandomProblem.as_view(), name="problem_random"
     ),
@@ -1475,6 +1494,7 @@ urlpatterns = [
     re_path(r"^runtimes/$", language.LanguageList.as_view(), name="runtime_list"),
     re_path(r"^runtimes/matrix/$", status.version_matrix, name="version_matrix"),
     re_path(r"^status/$", status.status_all, name="status_all"),
+    re_path(r"^judge/status/json$", status.status_json, name="judge_status_json"),
     re_path(
         r"^blog/composer/$",
         blog_composer.BlogComposerView.as_view(),

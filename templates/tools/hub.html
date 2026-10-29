@@ -1,0 +1,361 @@
+{% extends "three-column-content.html" %}
+{% set middle_right_class = "feed-drawer-layout tools-hub-layout" %}
+
+{% block meta %}
+  {% if use_darkmode %}<script>document.documentElement.classList.add('pf-dark');</script>{% endif %}
+{% endblock %}
+
+{% block pf_extra_css %}
+  <link rel="stylesheet" href="{{ static('playful-tools-v1.css') }}">
+{% endblock %}
+
+{% block left_sidebar %}{% endblock %}
+
+{% block middle_content %}
+  <div class="tools-hub-wrap">
+    <!-- Top breadcrumb / navigation bar -->
+    <div class="pf-pill-bar" style="margin-bottom: 1.5rem;">
+      <div class="pf-pills">
+        <a href="{{ url('home') }}" class="pf-pill">
+          <i class="fa fa-home"></i> {% if LANGUAGE_CODE == 'vi' %}Trang chủ{% else %}{{ _('Home') }}{% endif %}
+        </a>
+        <span class="pf-pill on">
+          <i class="fa fa-tools"></i> {% if LANGUAGE_CODE == 'vi' %}Tools / Công cụ trực tuyến{% else %}{{ _('Online Tools') }}{% endif %}
+        </span>
+      </div>
+      <div style="margin-left: auto;">
+        {% if request.user.is_staff or request.user.is_superuser or perms.judge.add_problem %}
+          <a href="{{ url('problem_add') }}" class="pf-pill-action">
+            <i class="fa fa-plus-circle"></i> {% if LANGUAGE_CODE == 'vi' %}Tạo bài tập mới{% else %}{{ _('New Problem') }}{% endif %}
+          </a>
+        {% endif %}
+      </div>
+    </div>
+
+    <!-- Main Header Card -->
+    <section class="pf-card tools-header-card">
+      <div class="tools-header-content">
+        <div class="tools-header-badge">
+          <i class="fa fa-toolbox"></i>
+        </div>
+        <div class="tools-header-info">
+          <h2>{% if LANGUAGE_CODE == 'vi' %}Trung tâm Công cụ & Tiện ích (Tools Hub){% else %}{{ _('Tools & Utilities Hub') }}{% endif %}</h2>
+          <p>{% if LANGUAGE_CODE == 'vi' %}Bộ công cụ chuyên dụng hỗ trợ giáo viên và lập trình viên: Đóng dấu bản quyền đề thi PDF và Phác thảo đồ thị trực quan phục vụ luyện tập thuật toán.{% else %}{{ _('Dedicated tools for educators and competitive programmers: Watermark PDF problem statements and sketch interactive graphs.') }}{% endif %}</p>
+        </div>
+      </div>
+
+      <!-- Main Tools Switcher Tabs -->
+      <div class="tools-tab-switcher">
+        <button type="button" class="tool-tab-btn active" data-tool="pdf">
+          <div class="tool-tab-icon"><i class="fa fa-file-pdf"></i></div>
+          <div class="tool-tab-text">
+            <b>1. {% if LANGUAGE_CODE == 'vi' %}Chèn Watermark vào PDF{% else %}{{ _('PDF Watermark') }}{% endif %}</b>
+            <small>{% if LANGUAGE_CODE == 'vi' %}Đóng dấu logo chìm ADTWALF & link web (Lưu trữ 30p){% else %}{{ _('Logo watermark & footer link (30 min storage)') }}{% endif %}</small>
+          </div>
+        </button>
+
+        <button type="button" class="tool-tab-btn" data-tool="graph">
+          <div class="tool-tab-icon graph-ico"><i class="fa fa-diagram-project"></i></div>
+          <div class="tool-tab-text">
+            <b>2. {% if LANGUAGE_CODE == 'vi' %}Vẽ đồ thị: Phác thảo online{% else %}{{ _('Graph Sketcher Online') }}{% endif %}</b>
+            <small>{% if LANGUAGE_CODE == 'vi' %}Dựng đồ thị có/vô hướng, xuất input CP & ảnh PNG/SVG{% else %}{{ _('Interactive graph designer, CP input & image export') }}{% endif %}</small>
+          </div>
+        </button>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         TOOL 1: WATERMARK PDF
+         ==================================================================== -->
+    <section class="pf-card tool-panel" id="tool-panel-pdf">
+      <div class="tool-panel-header">
+        <div class="tool-panel-title">
+          <span class="tool-icon-badge pdf-bg"><i class="fa fa-stamp"></i></span>
+          <div>
+            <h3>{% if LANGUAGE_CODE == 'vi' %}Chèn Watermark Bản quyền vào File PDF{% else %}{{ _('Add Watermark to PDF') }}{% endif %}</h3>
+            <p>{% if LANGUAGE_CODE == 'vi' %}Tải lên đề thi PDF, hệ thống sẽ chèn logo ADTWALF chìm chéo giữa trang cùng liên kết web có thể bấm được tại chân trang.{% else %}{{ _('Upload your PDF document to stamp an official ADTWALF logo watermark and clickable footer link.') }}{% endif %}</p>
+          </div>
+        </div>
+        <div class="tool-expiry-tag">
+          <i class="fa fa-clock-rotate-left"></i> {% if LANGUAGE_CODE == 'vi' %}Lưu trữ tối đa 30 phút{% else %}{{ _('Stored for 30 mins max') }}{% endif %}
+        </div>
+      </div>
+
+      <!-- Watermark Input Form -->
+      <form id="pdf-watermark-form" enctype="multipart/form-data">
+        {% csrf_token %}
+
+        <!-- Dropzone for PDF -->
+        <div class="pdf-dropzone-box" id="wm-dropzone">
+          <input type="file" name="pdf_file" id="wm-pdf-input" accept=".pdf,application/pdf" class="pdf-hidden-input">
+          
+          <div class="wm-empty-view" id="wm-empty-view">
+            <div class="wm-upload-circle">
+              <i class="fa fa-cloud-arrow-up"></i>
+            </div>
+            <div class="wm-upload-prompt">
+              <b>{% if LANGUAGE_CODE == 'vi' %}Kéo & thả file PDF vào đây hoặc <span class="wm-click-text">chọn từ thiết bị</span>{% else %}{{ _('Drag & drop your PDF file here, or browse') }}{% endif %}</b>
+              <span>{% if LANGUAGE_CODE == 'vi' %}Chấp nhận tệp định dạng .pdf (dung lượng tối đa 35 MB){% else %}{{ _('Supports .pdf files up to 35MB') }}{% endif %}</span>
+            </div>
+          </div>
+
+          <div class="wm-file-selected-view" id="wm-file-view" style="display: none;">
+            <div class="wm-file-badge"><i class="fa fa-file-pdf"></i></div>
+            <div class="wm-file-info">
+              <span class="wm-filename" id="wm-filename">tailieu.pdf</span>
+              <div class="wm-file-meta">
+                <span id="wm-filesize">0 KB</span>
+                <span class="wm-ready-badge"><i class="fa fa-circle-check"></i> {% if LANGUAGE_CODE == 'vi' %}Sẵn sàng xử lý{% else %}{{ _('Ready to process') }}{% endif %}</span>
+              </div>
+            </div>
+            <button type="button" class="wm-remove-btn" id="wm-remove-btn" title="Hủy chọn file">
+              <i class="fa fa-trash-can"></i>
+            </button>
+          </div>
+        </div>
+
+        <!-- Customization Options -->
+        <div class="wm-options-row">
+          <!-- Opacity -->
+          <div class="wm-option-card">
+            <label><i class="fa fa-circle-half-stroke"></i> {% if LANGUAGE_CODE == 'vi' %}Độ mờ logo watermark{% else %}{{ _('Watermark Opacity') }}{% endif %}</label>
+            <div class="wm-radio-pills">
+              <label class="wm-radio-pill">
+                <input type="radio" name="opacity" value="0.14">
+                <span>{% if LANGUAGE_CODE == 'vi' %}15% Mờ nhẹ{% else %}15% Light{% endif %}</span>
+              </label>
+              <label class="wm-radio-pill">
+                <input type="radio" name="opacity" value="0.22" checked>
+                <span>{% if LANGUAGE_CODE == 'vi' %}25% Tiêu chuẩn{% else %}25% Standard{% endif %}</span>
+              </label>
+              <label class="wm-radio-pill">
+                <input type="radio" name="opacity" value="0.38">
+                <span>{% if LANGUAGE_CODE == 'vi' %}40% Rõ nét{% else %}40% Strong{% endif %}</span>
+              </label>
+            </div>
+          </div>
+
+          <!-- Rotation -->
+          <div class="wm-option-card">
+            <label><i class="fa fa-arrows-rotate"></i> {% if LANGUAGE_CODE == 'vi' %}Góc xoay watermark{% else %}{{ _('Rotation Angle') }}{% endif %}</label>
+            <div class="wm-radio-pills">
+              <label class="wm-radio-pill">
+                <input type="radio" name="rotation" value="30" checked>
+                <span>{% if LANGUAGE_CODE == 'vi' %}Nghiêng 30° (Khuyên dùng){% else %}30° Diagonal{% endif %}</span>
+              </label>
+              <label class="wm-radio-pill">
+                <input type="radio" name="rotation" value="0">
+                <span>{% if LANGUAGE_CODE == 'vi' %}Nằm ngang 0°{% else %}0° Horizontal{% endif %}</span>
+              </label>
+            </div>
+          </div>
+        </div>
+
+        <!-- Footer link info -->
+        <div class="wm-footer-info-box">
+          <i class="fa fa-link"></i>
+          <span>{% if LANGUAGE_CODE == 'vi' %}Dòng chữ chân trang mặc định: <b>ADTWALF Online Judge • https://oj.adtwalf.io.vn</b> (kèm liên kết nhấp chuột trực tiếp).{% else %}{{ _('Default footer link: ADTWALF Online Judge • https://oj.adtwalf.io.vn (with clickable link).') }}{% endif %}</span>
+        </div>
+
+        <!-- Action Submit Button -->
+        <div class="wm-action-bar">
+          <button type="submit" class="wm-btn-submit" id="wm-submit-btn" disabled>
+            <i class="fa fa-wand-magic-sparkles"></i> {% if LANGUAGE_CODE == 'vi' %}Bắt đầu đóng dấu bản quyền PDF{% else %}{{ _('Start Stamping PDF') }}{% endif %}
+          </button>
+        </div>
+      </form>
+
+      <!-- Processing State Spinner -->
+      <div class="wm-processing-overlay" id="wm-loading" style="display: none;">
+        <div class="wm-spinner"></div>
+        <h4>{% if LANGUAGE_CODE == 'vi' %}Đang xử lý đóng dấu PDF...{% else %}{{ _('Processing PDF Watermark...') }}{% endif %}</h4>
+        <p>{% if LANGUAGE_CODE == 'vi' %}Hệ thống đang chèn logo ADTWALF và liên kết bản quyền vào từng trang.{% else %}{{ _('Stamping logo and clickable links on each page.') }}{% endif %}</p>
+      </div>
+
+      <!-- Result Card (shown upon success) -->
+      <div class="wm-result-card" id="wm-result" style="display: none;">
+        <div class="wm-result-header">
+          <div class="wm-result-status">
+            <span class="wm-check-circle"><i class="fa fa-check"></i></span>
+            <div>
+              <h4>{% if LANGUAGE_CODE == 'vi' %}Đã đóng dấu bản quyền PDF thành công!{% else %}{{ _('PDF Watermark Complete!') }}{% endif %}</h4>
+              <p id="wm-result-info">document.pdf (4 trang, 1.2 MB)</p>
+            </div>
+          </div>
+          <div class="wm-countdown-badge" id="wm-timer-badge">
+            <i class="fa fa-stopwatch"></i> <span id="wm-timer-text">Còn lại 30:00</span>
+          </div>
+        </div>
+
+        <!-- Preview thumbnail if available -->
+        <div class="wm-preview-thumb-wrap" id="wm-thumb-box" style="display: none;">
+          <div class="wm-thumb-container">
+            <img id="wm-thumb-img" src="" alt="PDF First Page Preview">
+            <div class="wm-thumb-overlay">
+              <span><i class="fa fa-search-plus"></i> {% if LANGUAGE_CODE == 'vi' %}Trang 1 sau khi đóng dấu{% else %}{{ _('Watermarked Page 1 Preview') }}{% endif %}</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="wm-result-actions">
+          <a href="#" target="_blank" class="wm-btn-preview" id="wm-btn-preview">
+            <i class="fa fa-external-link-alt"></i> {% if LANGUAGE_CODE == 'vi' %}Xem trước PDF{% else %}{{ _('Preview in Browser') }}{% endif %}
+          </a>
+          <a href="#" class="wm-btn-download" id="wm-btn-download" download>
+            <i class="fa fa-download"></i> {% if LANGUAGE_CODE == 'vi' %}Tải file PDF về máy{% else %}{{ _('Download PDF') }}{% endif %}
+          </a>
+          <button type="button" class="wm-btn-restart" id="wm-btn-restart">
+            <i class="fa fa-arrow-rotate-right"></i> {% if LANGUAGE_CODE == 'vi' %}Đóng dấu file khác{% else %}{{ _('Stamp Another File') }}{% endif %}
+          </button>
+        </div>
+
+        <div class="wm-notice-30m">
+          <i class="fa fa-shield-halved"></i>
+          <span>{% if LANGUAGE_CODE == 'vi' %}Để bảo mật tài liệu và tối ưu tài nguyên máy chủ, file PDF đã xử lý được lưu trữ tối đa <b>30 phút</b> và sẽ tự động xóa vĩnh viễn.{% else %}{{ _('For privacy and resource efficiency, generated PDF files are retained for 30 minutes and automatically purged.') }}{% endif %}</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         TOOL 2: GRAPH SKETCHER (VẼ ĐỒ THỊ ONLINE)
+         ==================================================================== -->
+    <section class="pf-card tool-panel" id="tool-panel-graph" style="display: none;">
+      <div class="tool-panel-header">
+        <div class="tool-panel-title">
+          <span class="tool-icon-badge graph-bg"><i class="fa fa-diagram-project"></i></span>
+          <div>
+            <h3>{% if LANGUAGE_CODE == 'vi' %}Phác thảo Đồ thị Trực tuyến (Graph Sketcher){% else %}{{ _('Online Graph Sketcher') }}{% endif %}</h3>
+            <p>{% if LANGUAGE_CODE == 'vi' %}Công cụ tương tác đồ thị cho thuật toán: Thêm đỉnh, kéo thả, nối cạnh, gán trọng số, xuất format input CP và tải ảnh PNG/SVG.{% else %}{{ _('Interactive graph designer: Add nodes, draw edges, set weights, export CP input format and PNG/SVG images.') }}{% endif %}</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Graph Toolbar -->
+      <div class="graph-toolbar">
+        <!-- Modes -->
+        <div class="graph-toolbar-group">
+          <span class="graph-group-label">{% if LANGUAGE_CODE == 'vi' %}Chế độ:{% else %}Mode:{% endif %}</span>
+          <button type="button" class="graph-tool-btn active" data-mode="node" title="Thêm đỉnh (Click lên khung vẽ)">
+            <i class="fa fa-circle-plus"></i> {% if LANGUAGE_CODE == 'vi' %}Thêm Đỉnh{% else %}Add Node{% endif %}
+          </button>
+          <button type="button" class="graph-tool-btn" data-mode="edge" title="Thêm cạnh (Click đỉnh 1 rồi click đỉnh 2)">
+            <i class="fa fa-bezier-curve"></i> {% if LANGUAGE_CODE == 'vi' %}Nối Cạnh{% else %}Add Edge{% endif %}
+          </button>
+          <button type="button" class="graph-tool-btn" data-mode="move" title="Kéo thả di chuyển đỉnh">
+            <i class="fa fa-hand"></i> {% if LANGUAGE_CODE == 'vi' %}Di Chuyển{% else %}Move{% endif %}
+          </button>
+          <button type="button" class="graph-tool-btn delete-btn" data-mode="delete" title="Xóa đỉnh hoặc cạnh được click">
+            <i class="fa fa-eraser"></i> {% if LANGUAGE_CODE == 'vi' %}Xóa{% else %}Delete{% endif %}
+          </button>
+        </div>
+
+        <!-- Graph Properties -->
+        <div class="graph-toolbar-group">
+          <span class="graph-group-label">{% if LANGUAGE_CODE == 'vi' %}Cấu hình:{% else %}Config:{% endif %}</span>
+          <button type="button" class="graph-tool-toggle" id="btn-toggle-directed">
+            <i class="fa fa-arrow-right"></i> <span id="label-directed">{% if LANGUAGE_CODE == 'vi' %}Vô hướng{% else %}Undirected{% endif %}</span>
+          </button>
+          <button type="button" class="graph-tool-toggle" id="btn-toggle-weighted">
+            <i class="fa fa-weight-hanging"></i> <span id="label-weighted">{% if LANGUAGE_CODE == 'vi' %}Không trọng số{% else %}Unweighted{% endif %}</span>
+          </button>
+        </div>
+
+        <!-- Presets -->
+        <div class="graph-toolbar-group">
+          <span class="graph-group-label">{% if LANGUAGE_CODE == 'vi' %}Mẫu nhanh:{% else %}Presets:{% endif %}</span>
+          <button type="button" class="graph-tool-btn" id="btn-circle-layout" title="Sắp xếp các đỉnh thành vòng tròn đều">
+            <i class="fa fa-circle-nodes"></i> {% if LANGUAGE_CODE == 'vi' %}Bố cục tròn{% else %}Circle{% endif %}
+          </button>
+          <button type="button" class="graph-tool-btn" id="btn-random-graph" title="Tạo đồ thị ngẫu nhiên">
+            <i class="fa fa-dice"></i> {% if LANGUAGE_CODE == 'vi' %}Đồ thị ngẫu nhiên{% else %}Random{% endif %}
+          </button>
+          <button type="button" class="graph-tool-btn" id="btn-clear-graph" title="Xóa sạch canvas">
+            <i class="fa fa-trash-can"></i> {% if LANGUAGE_CODE == 'vi' %}Xóa sạch{% else %}Clear{% endif %}
+          </button>
+        </div>
+
+        <!-- Export -->
+        <div class="graph-toolbar-group" style="margin-left: auto;">
+          <button type="button" class="graph-tool-btn export-btn" id="btn-export-png">
+            <i class="fa fa-file-image"></i> {% if LANGUAGE_CODE == 'vi' %}Tải ảnh PNG{% else %}Export PNG{% endif %}
+          </button>
+          <button type="button" class="graph-tool-btn export-btn" id="btn-export-svg">
+            <i class="fa fa-code"></i> {% if LANGUAGE_CODE == 'vi' %}Xuất SVG{% else %}Export SVG{% endif %}
+          </button>
+        </div>
+      </div>
+
+      <!-- Main Graph Workspace Grid -->
+      <div class="graph-workspace-grid">
+        <!-- Left: Interactive Canvas -->
+        <div class="graph-canvas-container" id="graph-canvas-box">
+          <svg id="graph-svg" width="100%" height="560">
+            <defs>
+              <!-- Arrow marker for directed edges -->
+              <marker id="arrowhead" markerWidth="10" markerHeight="7" refX="28" refY="3.5" orient="auto">
+                <polygon points="0 0, 10 3.5, 0 7" fill="#3b82f6" />
+              </marker>
+              <marker id="arrowhead-selected" markerWidth="10" markerHeight="7" refX="28" refY="3.5" orient="auto">
+                <polygon points="0 0, 10 3.5, 0 7" fill="#ef4444" />
+              </marker>
+            </defs>
+            <!-- Background dot grid -->
+            <rect width="100%" height="100%" fill="transparent" id="svg-bg" />
+            <!-- Layer 1: Edges -->
+            <g id="edges-group"></g>
+            <!-- Layer 2: Edge labels / weights -->
+            <g id="edge-labels-group"></g>
+            <!-- Layer 3: Nodes -->
+            <g id="nodes-group"></g>
+          </svg>
+
+          <!-- Canvas Hint Overlay -->
+          <div class="graph-canvas-hint" id="canvas-hint">
+            <i class="fa fa-circle-info"></i> <span id="hint-text">Chế độ Thêm đỉnh: Nhấp chuột vào khung vẽ để tạo đỉnh mới (1, 2, 3...)</span>
+          </div>
+        </div>
+
+        <!-- Right: CP Data Inspector & Import/Export -->
+        <div class="graph-data-sidebar">
+          <!-- Graph Statistics Card -->
+          <div class="graph-stat-pills">
+            <div class="graph-stat-pill">
+              <span class="stat-num" id="stat-node-count">0</span>
+              <span class="stat-lbl">{% if LANGUAGE_CODE == 'vi' %}Số đỉnh (N){% else %}Vertices (N){% endif %}</span>
+            </div>
+            <div class="graph-stat-pill">
+              <span class="stat-num" id="stat-edge-count">0</span>
+              <span class="stat-lbl">{% if LANGUAGE_CODE == 'vi' %}Số cạnh (M){% else %}Edges (M){% endif %}</span>
+            </div>
+          </div>
+
+          <!-- CP Input Box -->
+          <div class="graph-code-card">
+            <div class="graph-code-header">
+              <b><i class="fa fa-code"></i> {% if LANGUAGE_CODE == 'vi' %}Input chuẩn Competitive Programming{% else %}{{ _('CP Problem Input Format') }}{% endif %}</b>
+              <button type="button" class="btn-copy-cp" id="btn-copy-cp" title="Sao chép vào clipboard">
+                <i class="fa fa-copy"></i> {% if LANGUAGE_CODE == 'vi' %}Sao chép{% else %}Copy{% endif %}
+              </button>
+            </div>
+            <textarea id="cp-input-display" readonly placeholder="Dữ liệu input (N M & u v w) sẽ tự động sinh tại đây khi bạn vẽ đồ thị..."></textarea>
+          </div>
+
+          <!-- Import Graph from CP Input -->
+          <div class="graph-code-card">
+            <div class="graph-code-header">
+              <b><i class="fa fa-file-import"></i> {% if LANGUAGE_CODE == 'vi' %}Vẽ từ dữ liệu đề bài (Import){% else %}{{ _('Draw from CP Input') }}{% endif %}</b>
+            </div>
+            <textarea id="cp-input-paste" placeholder="Dán testcase vào đây:&#10;5 5&#10;1 2 10&#10;2 3 5&#10;3 4 8&#10;4 5 2&#10;5 1 4"></textarea>
+            <button type="button" class="btn-build-graph" id="btn-build-graph">
+              <i class="fa fa-bolt"></i> {% if LANGUAGE_CODE == 'vi' %}Dựng đồ thị ngay{% else %}Generate Graph{% endif %}
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+{% endblock %}
+
+{% block js_media %}
+  <script src="{{ static('tools-hub-v1.js') }}"></script>
+{% endblock %}
