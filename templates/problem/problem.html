@@ -6,6 +6,8 @@
 {% block content_right_class %}problem-content-right{% endblock %}
 
 {% block content_media %}
+  
+  {% if use_darkmode %}<script>document.documentElement.classList.add('pf-dark');</script>{% endif %}
   {% include "comments/media-css.html" %}
   <style>
     .title-state {
@@ -104,306 +106,164 @@
   </script>
 {% endblock %}
 
-{% block title_row %}
-  <div class="problem-title">
-    {% if request.user.is_authenticated and not has_hidden_subtasks and not problem_result_hidden %}
-      {% if request.in_contest and contest_problem %}
-        {% set my_subs_link = url('contest_user_submissions', request.profile.current_contest.contest.key, request.user.username, problem.code) %}
-      {% else %}
-        {% set my_subs_link = url('user_submissions', problem.code, request.user.username) %}
-      {% endif %}
-      {% if problem.id in completed_problem_ids %}
-        <a href="{{ my_subs_link }}">
-          {% if problem.is_public or request.in_contest %}
-            <i class="solved-problem-color title-state fa fa-check-circle"></i>
-          {% else %}
-            <i class="solved-problem-color title-state fa fa-lock"></i>
-          {% endif %}
-        </a>
-      {% elif problem.id in attempted_problems %}
-        <a href="{{ my_subs_link }}">
-          {% if problem.is_public or request.in_contest %}
-            <i class="attempted-problem-color title-state fa fa-minus-circle"></i>
-          {% else %}
-            <i class="attempted-problem-color title-state fa fa-lock"></i>
-          {% endif %}
-        </a>
-      {% endif %}
-    {% endif %}
-    <h2 class="title-row" style="display: inline-block">{{ title }}</h2>
-    {% if problem.is_organization_private and not request.in_contest %}
-      <span class="organization-tags">
-        {% for org in problem.get_visible_organizations(request.user) %}
-          {% include "organization/tag.html" %}
-        {% endfor %}
-      </span>
-    {% endif %}
-    <span class="spacer"></span>
-    {% if has_render %}
-      <a href="{{ url('problem_pdf', problem.code) }}" class="view-pdf" target="_blank">
-    {% elif problem.pdf_description %}
-      <a href="{{ url('problem_pdf_description', problem.code) }}" class="view-pdf" target="_blank">
-    {% else %}
-      <a id="pdf_button" class="view-pdf" href='#'>
-    {% endif %}
-    <span class="pdf-icon">
-      <span class="fa fa-file-pdf pdf-icon-logo"></span>
-      <span class="pdf-icon-bar"></span>
-    </span>
-    {{ _('View as PDF') }}
-  </a>
-  </div>
-{% endblock %}
+{% block title_row %}{% endblock %}
 
 
 {% block info_float %}
-  {% if not can_submit_to_problem %}
-    <button class="submit-btn btn btn-disabled btn-block btn-round">
-      <span>{{ _('Submit') }}</span>
-      <div class="icon icon-round d-flex align-items-center justify-content-center">
-        <i class="fa fa-paper-plane"></i>
-      </div>
-    </button>
-    {% if request.user.is_authenticated and request.in_contest and submission_limit and submissions_left <= 0 %}
-      <div class="no-submissions-left submissions-left">{{ _('0 submissions left') }}</div>
-    {% endif %}
-  {% elif request.user.is_authenticated and request.in_contest and submission_limit %}
-    {% if submissions_left > 0 %}
-      <a href="{{ url('problem_submit', problem.code) }}">
-        <button class="submit-btn btn-green btn btn-primary btn-block btn-round">
-          <span>{{ _('Submit') }}</span>
-          <div class="icon icon-round d-flex align-items-center justify-content-center">
-            <i class="fa fa-paper-plane"></i>
-          </div>
-        </button>
-      </a>
-      <div class="submissions-left">
-        {% trans trimmed counter=submissions_left %}
-          {{ counter }} submission left
-          {% pluralize %}
-          {{ counter }} submissions left
-        {% endtrans %}
-      </div>
-    {% else %}
-      <button class="submit-btn btn btn-disabled btn-block btn-round">
-        <span>{{ _('Submit') }}</span>
-        <div class="icon icon-round d-flex align-items-center justify-content-center">
-          <i class="fa fa-paper-plane"></i>
-        </div>
-      </button>
-      <div class="no-submissions-left submissions-left">{{ _('0 submissions left') }}</div>
-    {% endif %}
-  {% else %}
-    <a href="{{ url('problem_submit', problem.code) }}">
-      <button class="submit-btn btn-green btn btn-primary btn-block btn-round">
-        <span>{{ _('Submit') }}</span>
-        <div class="icon icon-round d-flex align-items-center justify-content-center">
-          <i class="fa fa-paper-plane"></i>
-        </div>
-      </button>
+  <!-- CPPro Top Action Button -->
+  {% if can_submit_to_problem %}
+    <a href="{{ url('problem_submit', problem.code) }}" class="cppro-main-submit-btn">
+      <i class="fa fa-paper-plane"></i>
+      <span>{{ _('Gửi bài giải') }}</span>
     </a>
-  {% endif %}
-
-  <hr style="padding-bottom: 0.3em">
-
-  {% if request.in_contest and contest_problem %}
-    {% set contest_key = request.profile.current_contest.contest.key %}
-    {% if request.user.is_authenticated and has_submissions %}
-      <div class="link-row">
-        <a href="{{ url('contest_user_submissions', contest_key, request.user.username, problem.code) }}">
-          <i class="fa fa-address-book"></i><span> {{ _('My submissions') }}</span>
-        </a>
-      </div>
-    {% endif %}
-    <div class="link-row">
-      <a href="{{ url('contest_submissions', contest_key) }}?user_filter=all&problem={{ problem.code }}">
-        <i class="fa fa-rectangle-list"></i><span> {{ _('All submissions') }}</span>
-      </a>
-    </div>
   {% else %}
-    {% if request.user.is_authenticated and has_submissions %}
-      <div class="link-row">
-        <a href="{{ url('user_submissions', problem.code, request.user.username) }}">
-          <i class="fa fa-address-book"></i><span> {{ _('My submissions') }}</span>
-        </a>
-      </div>
+    <button class="cppro-main-submit-btn disabled" disabled>
+      <i class="fa fa-lock"></i>
+      <span>{{ _('Gửi bài giải') }}</span>
+    </button>
+  {% endif %}
+
+  <!-- CPPro Card 1: Navigation Menu -->
+  <div class="cppro-side-card">
+    {% if request.user.is_authenticated and (has_submissions or can_edit_problem) %}
+      <a href="{{ url('user_submissions', problem.code, request.user.username) }}" class="cppro-side-item">
+        <i class="fa fa-user"></i>
+        <span>{{ _('Bài nộp của tôi') }}</span>
+      </a>
     {% endif %}
-    <div class="link-row">
-      <a href="{{ url('chronological_submissions', problem.code) }}">
-        <i class="fa fa-rectangle-list"></i><span> {{ _('All submissions') }}</span>
+    <a href="{{ url('chronological_submissions', problem.code) }}" class="cppro-side-item">
+      <i class="fa fa-list"></i>
+      <span>{{ _('Danh sách bài nộp') }}</span>
+    </a>
+    <a href="{{ url('ranked_submissions', problem.code) }}" class="cppro-side-item">
+      <i class="fa fa-trophy"></i>
+      <span>{{ _('Bài nộp tốt nhất') }}</span>
+    </a>
+    {% if request.user.is_authenticated %}
+      <a href="{{ url('new_problem_ticket', problem.code) }}" class="cppro-side-item">
+        <i class="fa fa-circle-question"></i>
+        <span>{{ _('Hỏi / báo cáo bài') }}</span>
       </a>
-    </div>
-    <div class="link-row">
-      <a href="{{ url('ranked_submissions', problem.code) }}">
-        <i class="fa fa-list-check"></i><span> {{ _('Best submissions') }}</span>
-      </a>
-    </div>
-  {% endif %}
-  {% if problem.has_public_editorial() and not request.in_contest %}
-    <hr>
-    <div class="link-row">
-      <a href="{{ url('problem_editorial', problem.code) }}">
-        <i class="fa fa-newspaper"></i><span> {{ _('Read editorial') }}</span>
-      </a>
-    </div>
-  {% endif %}
-
-  {% if can_edit_problem %}
-    <hr>
-    <div class="link-row">
-      <a href="{{ url('problem_edit', problem.code) }}">
-        <i class="fa fa-edit"></i><span> {{ _('Edit problem') }}</span>
-      </a>
-    </div>
-    <div class="link-row">
-      <a href="{{ url('problem_ticket_list', problem.code) }}">
-        <i class="fa fa-clipboard-list"></i>
-        <span class="ticket-link-label">{{ _('Manage tickets') }}</span>
-        {% if num_open_tickets %}<span class="badge">{{ num_open_tickets }}</span>{% endif %}
-      </a>
-    </div>
-  {% elif request.user.is_authenticated and has_tickets %}
-    <hr>
-    <div class="link-row">
-      <a href="{{ url('problem_ticket_list', problem.code) }}">
-        <i class="fa fa-inbox"></i>
-        <span class="ticket-link-label">{{ _('My tickets') }}</span>
-        {% if num_open_tickets %}<span class="badge">{{ num_open_tickets }}</span>{% endif %}
-      </a>
-    </div>
-  {% endif %}
-
-  {% if problem.is_subs_manageable_by(request.user) %}
-    <div class="link-row">
-      <a href="{{ url('problem_manage_submissions', problem.code) }}">
-        <i class="fas fa-table"></i><span> {{ _('Manage submissions') }}</span>
-      </a>
-    </div>
-  {% endif %}
-
-  {% if request.user.is_superuser %}
-    <div class="link-row">
-      <a href="{{ url('problem_clone', problem.code) }}">
-        <i class="fas fa-clone"></i><span> {{ _('Clone problem') }}</span>
-      </a>
-    </div>
-
-    <div class="link-row">
-      <a href="{{ url('admin:judge_problem_change', problem.id) }}">
-        <i class="fa fa-user-shield"></i><span> {{ _('Admin') }}</span>
-      </a>
-    </div>
-  {% endif %}
-
-  {% if problem.language_time_limit or problem.language_memory_limit %}
-    <hr style="padding-top: 0.3em">
-  {% endif %}
-  {% if problem.language_time_limit %}
-    <div class="problem-info-entry">
-      <i class="fa fa-clock"></i><span class="pi-name"> {{ _('Time limit:') }}</span>
-    </div>
-    <div class="problem-lang-limits">
-      {% for name, limit in problem.language_time_limit %}
-        <div class="lang-limit">
-          <span class="lang-name">{{ name }}</span>
-          <span class="lang-tl">{{ limit }}s</span>
-        </div>
-      {% endfor %}
-    </div>
-  {% endif %}
-  {% if problem.language_memory_limit %}
-    <div class="problem-info-entry">
-      <i class="fa fa-server"></i><span class="pi-name"> {{ _('Memory limit:') }}</span>
-    </div>
-    <div class="problem-lang-limits">
-      {% for name, limit in problem.language_memory_limit %}
-        <div class="lang-limit">
-          <span class="lang-name">{{ name }}</span>
-          <span class="lang-ml">{{ limit|kbsimpleformat }}</span>
-        </div>
-      {% endfor %}
-    </div>
-  {% endif%}
-
-  <hr style="padding-top: 0.7em">
-
-  {% with authors=problem.get_authors() %}
-    {% if authors %}
-      <div class="problem-info-entry">
-        <i class="far fa-pen-to-square"></i><span
-          class="pi-name"> {% trans trimmed count=authors|length %}
-            Author:
-            {% pluralize count %}
-            Authors:
-          {% endtrans %}</span>
-        <div class="pi-value authors-value">{{ link_users(authors) }}</div>
-      </div>
     {% endif %}
-  {% endwith %}
+    {% if can_edit_problem %}
+      <a href="{{ url('problem_edit', problem.code) }}" class="cppro-side-item">
+        <i class="fa fa-edit"></i>
+        <span>{{ _('Chỉnh sửa bài') }}</span>
+      </a>
+    {% endif %}
+    {% if problem.is_subs_manageable_by(request.user) %}
+      <a href="{{ url('problem_manage_submissions', problem.code) }}" class="cppro-side-item">
+        <i class="fa fa-table-cells"></i>
+        <span>{{ _('Quản lý bài nộp') }}</span>
+      </a>
+    {% endif %}
+    {% if request.user.is_superuser %}
+      <a href="{{ url('admin:judge_problem_change', problem.id) }}" class="cppro-side-item">
+        <i class="fa fa-shield-halved"></i>
+        <span>{{ _('Admin') }}</span>
+      </a>
+    {% endif %}
+  </div>
 
-  {% if not contest_problem or not contest_problem.contest.hide_problem_tags %}
-    <div id="problem-types">
-      {% with types=problem.get_types_name() %}
-        <div class="toggle closed unselectable">
-          <i class="fa fa-chevron-right"></i> {% trans trimmed count=problem.get_types_name()|length %}
-            Problem type
-            {% pluralize count %}
-            Problem types
-          {% endtrans %}
-        </div>
-        <div style="display:none" class="toggled">{{ problem.get_types_name()|join(", ") }}</div>
-      {% endwith %}
-    </div>
-  {% endif %}
-  {% if show_languages %}
-    <div id="allowed-langs">
-      <div class="toggle open unselectable">
-        <i class="fa fa-chevron-right"></i> {{ _('Allowed languages') }}
+  <!-- CPPro Card 2: Specs & Metadata -->
+  <div class="cppro-side-card cppro-meta-card">
+    <div class="cppro-meta-row">
+      <div class="cppro-meta-head">
+        <i class="fa fa-file-lines"></i>
+        <span>{{ _('ĐIỂM') }}</span>
       </div>
-      <div class="toggled">
-        {% with usable=problem.usable_common_names, langs=problem.languages_list() %}
-          {% for lang in langs %}
-            {%- if lang in usable -%}
-              {{ lang }}
-            {%- else -%}
-              <s title="{{ _('No %(lang)s judge online', lang=lang) }}">{{ lang }}</s>
-            {%- endif -%}
-            {% if not loop.last %}, {% endif -%}
-          {% endfor %}
-        {% endwith %}
-      </div>
-    </div>
-  {% endif %}
-  {% if can_edit_problem %}
-    <div id="available-judges">
-      <div class="toggle closed" id="judge-toggle">
-        <i class="fa fa-chevron-right"></i><span
-          class="pi-name"> {% trans trimmed count=available_judges|length %}
-            Judge
-            {% pluralize count %}
-            Judges
-          {% endtrans %}
-        </span>
-      </div>
-      <div class="pi-value judges-value toggled" style="display: none;">
-        {% if available_judges %}
-          {% if perms.judge.change_judge %}
-            {% for judge in available_judges %}
-              <a href="{{ url('admin:judge_judge_change', judge.id) }}">{{ judge.name }}</a>
-              {%- if not loop.last %}, {% endif %}
-            {% endfor %}
-          {% else %}
-            {{ available_judges|join(", ") }}
-          {% endif %}
+      <div class="cppro-meta-val">
+        {% if contest_problem %}
+          {{ contest_problem.points }} {% if contest_problem.partial %}(OI){% endif %}
         {% else %}
-          <i class="red">{{ _('none available') }}</i>
+          {{ problem.points|floatformat }} {% if problem.partial %}(OI){% endif %}
         {% endif %}
       </div>
     </div>
-  {% endif %}
+
+    <div class="cppro-meta-row">
+      <div class="cppro-meta-head">
+        <i class="fa fa-clock"></i>
+        <span>{{ _('GIỚI HẠN THỜI GIAN') }}</span>
+      </div>
+      <div class="cppro-meta-val">{{ problem.time_limit }}s</div>
+    </div>
+
+    <div class="cppro-meta-row">
+      <div class="cppro-meta-head">
+        <i class="fa fa-hard-drive"></i>
+        <span>{{ _('GIỚI HẠN BỘ NHỚ') }}</span>
+      </div>
+      <div class="cppro-meta-val">{{ problem.memory_limit|kbsimpleformat }}</div>
+    </div>
+
+    {% if fileio_input or fileio_output %}
+      <div class="cppro-meta-row">
+        <div class="cppro-meta-head">
+          <i class="fa fa-terminal"></i>
+          <span>{{ _('INPUT') }}</span>
+        </div>
+        <div class="cppro-meta-val">{{ fileio_input or 'stdin' }}</div>
+      </div>
+
+      <div class="cppro-meta-row">
+        <div class="cppro-meta-head">
+          <i class="fa fa-print"></i>
+          <span>{{ _('OUTPUT') }}</span>
+        </div>
+        <div class="cppro-meta-val">{{ fileio_output or 'stdout' }}</div>
+      </div>
+    {% endif %}
+
+    {% with authors=problem.get_authors() %}
+      {% if authors %}
+        <div class="cppro-meta-row">
+          <div class="cppro-meta-head">
+            <i class="fa fa-user-pen"></i>
+            <span>{{ _('TÁC GIẢ') }}</span>
+          </div>
+          <div class="cppro-meta-val">{{ link_users(authors) }}</div>
+        </div>
+      {% endif %}
+    {% endwith %}
+
+    <div class="cppro-meta-row">
+      <div class="cppro-meta-head">
+        <i class="fa fa-globe"></i>
+        <span>{{ _('NGÔN NGỮ CHO PHÉP') }}</span>
+      </div>
+      <div class="cppro-meta-val">
+        <span class="cppro-lang-pill">{{ _('Tất cả ngôn ngữ hỗ trợ') }}</span>
+      </div>
+    </div>
+  </div>
 {% endblock %}
 
 {% block description %}
+  <!-- CPPro Modern Clean Header inside card -->
+  <div class="cppro-problem-header">
+    <div class="cppro-header-left">
+      <span class="cppro-radio-icon"></span>
+      <h1 class="cppro-problem-title">{{ title }}</h1>
+      {% if fileio_input or fileio_output %}
+        <span class="cppro-fileio-badge">
+          <i class="fa fa-folder-open"></i> File I/O: {{ fileio_input or 'stdin' }} &rarr; {{ fileio_output or 'stdout' }}
+        </span>
+      {% endif %}
+    </div>
+    <div>
+      {% if has_render %}
+        <a href="{{ url('problem_pdf', problem.code) }}" class="cppro-pdf-btn" target="_blank">
+      {% elif problem.pdf_description %}
+        <a href="{{ url('problem_pdf_description', problem.code) }}" class="cppro-pdf-btn" target="_blank">
+      {% else %}
+        <a id="pdf_button" class="cppro-pdf-btn" href='#'>
+      {% endif %}
+        <i class="fa fa-file-pdf"></i> {{ _('Xem dạng PDF') }}
+      </a>
+    </div>
+  </div>
+
   {% if contest_problem and contest_problem.contest.use_clarifications and has_clarifications %}
     <div id="clarification_header_container">
       <i class="fa fa-question-circle"></i>
@@ -414,40 +274,7 @@
       </a>
     </div>
   {% endif %}
-  <div class = "new-problem-info d-flex-problem">
-    <span class="info-block">
-      <i class="fa fa-check"></i><span class="pi-name"> {{ _('Points:') }}</span>
-      <span class="new-pi-value">
-        {% if contest_problem %}
-          {{ contest_problem.points }} {% if contest_problem.partial %}(p){% endif %}
-        {% else %}
-          {{ problem.points|floatformat }} {% if problem.partial %}(p){% endif %}
-        {% endif %}
-      </span>
-    </span>
-
-    <span class="info-block">
-      <i class="fa fa-clock"></i><span class="pi-name"> {{ _('Time limit:') }}</span>
-      <span class="new-pi-value">{{ problem.time_limit }}s</span>
-    </span>
-
-    <span class="info-block">
-      <i class="fa fa-server"></i><span class="pi-name"> {{ _('Memory limit:') }}</span>
-      <span class="new-pi-value">{{ problem.memory_limit|kbsimpleformat }}</span>
-    </span>
-
-    <span class="info-block">
-      <i class="fa fa-file"></i><span class="pi-name"> {{ _('Input:') }}</span>
-      <span class="new-pi-value">
-        {{ fileio_input or _('stdin') }}
-      </span>
-    </span>
-
-    <span class="info-block">
-      <i class="fa fa-file"></i><span class="pi-name"> {{ _('Output:') }}</span>
-      <span class="new-pi-value">{{ fileio_output or _('stdout') }}</span>
-    </span>
-  </div>
+  
 
   {{ problem.translated_description(LANGUAGE_CODE)|markdown(lazy_load=True)|reference|str|safe }}
 
@@ -561,4 +388,81 @@
   {% include "problem/related_problems.html" %}
   {% include "problem/contest_list_sidebar.html" %}
   <iframe name="raw_problem" id="raw_problem"></iframe>
+
+  <script>
+    (function () {
+      function initProblemSplitter() {
+        var common = document.getElementById('common-content');
+        var left = document.getElementById('content-left');
+        var right = document.getElementById('content-right');
+        if (!common || !left || !right) return;
+
+        var splitter = document.getElementById('problem-splitter');
+        if (!splitter) {
+          splitter = document.createElement('div');
+          splitter.id = 'problem-splitter';
+          splitter.className = 'problem-splitter';
+          splitter.title = 'Kéo sang 2 bên để tùy chỉnh độ rộng giữa đề bài và nộp bài';
+          common.insertBefore(splitter, right);
+        }
+
+        try {
+          var savedW = localStorage.getItem('oj_problem_sidebar_w');
+          if (savedW) {
+            var num = parseInt(savedW, 10);
+            if (num >= 170 && num <= 450) {
+              common.style.setProperty('--pf-sidebar-w', num + 'px');
+            }
+          }
+        } catch (e) {}
+
+        var isDragging = false;
+        var startX = 0;
+        var startW = 240;
+
+        splitter.addEventListener('pointerdown', function (e) {
+          if (window.innerWidth <= 860) return;
+          isDragging = true;
+          splitter.classList.add('dragging');
+          startX = e.clientX;
+          startW = right.getBoundingClientRect().width || 240;
+          document.body.style.userSelect = 'none';
+          document.body.style.cursor = 'col-resize';
+          splitter.setPointerCapture(e.pointerId);
+        });
+
+        splitter.addEventListener('pointermove', function (e) {
+          if (!isDragging) return;
+          var dx = e.clientX - startX;
+          // Dragging right makes sidebar narrower (problem wider)
+          // Dragging left makes sidebar wider (problem narrower)
+          var newW = startW - dx;
+          if (newW < 170) newW = 170;
+          if (newW > 450) newW = 450;
+          common.style.setProperty('--pf-sidebar-w', newW + 'px');
+        });
+
+        function stopDrag() {
+          if (!isDragging) return;
+          isDragging = false;
+          splitter.classList.remove('dragging');
+          document.body.style.userSelect = '';
+          document.body.style.cursor = '';
+          try {
+            var finalW = right.getBoundingClientRect().width;
+            localStorage.setItem('oj_problem_sidebar_w', Math.round(finalW));
+          } catch (e) {}
+        }
+
+        splitter.addEventListener('pointerup', stopDrag);
+        splitter.addEventListener('pointercancel', stopDrag);
+      }
+
+      if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', initProblemSplitter);
+      } else {
+        initProblemSplitter();
+      }
+    })();
+  </script>
 {% endblock %}
