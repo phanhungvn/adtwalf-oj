@@ -4,6 +4,10 @@
 {% block title_ruler %}{% endblock %}
 {% block title %} {{_('Chat Box')}} {% endblock %}
 
+{% block pf_extra_css %}
+  <link rel="stylesheet" href="{{ static('playful-chat-v2.css') }}">
+{% endblock %}
+
 {% block js_media %}
   {% include "event-load.html" %}
   <script type="module" src="https://unpkg.com/emoji-picker-element@1"></script>
