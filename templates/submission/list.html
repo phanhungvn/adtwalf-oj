@@ -377,6 +377,8 @@
 {% block title_row %}{% endblock %}
 
 {% block three_col_media %}
+  
+  {% if use_darkmode %}<script>document.documentElement.classList.add('pf-dark');</script>{% endif %}
   {% if perms.judge.change_submission and perms.judge.rejudge_submission %}
     <style>
       td.sub-prop, col.sub-prop {
@@ -407,7 +409,27 @@
 {% endblock %}
 
 {% block middle_title %}
-  <h2 class="page-heading">{{content_title}}</h2>
+  <div class="cppro-subs-topbar">
+    <h2 class="cppro-subs-heading">
+      <span class="cppro-subs-title-icon"><i class="fa fa-code"></i></span>
+      <span>{{ _('All submissions') }}</span> {% if problem is defined and problem %}– <span class="cyan">{{ problem.translated_name(LANGUAGE_CODE) }}</span>{% endif %}
+    </h2>
+    <div class="cppro-pill-tabs">
+      <a href="{{ all_submissions_link }}" class="pill-all {% if page_type == 'all_submissions_list' %}active{% endif %}">
+        <i class="fa fa-list"></i> <span>{{ _('All') }}</span>
+      </a>
+      {% if my_submissions_link or tab == 'my_submissions_tab' %}
+        <a href="{{ my_submissions_link }}" class="pill-mine {% if page_type == 'my_submissions_tab' %}active{% endif %}">
+          <i class="fa fa-user"></i> <span>{{ _('Mine') }}</span>
+        </a>
+      {% endif %}
+      {% if best_submissions_link %}
+        <a href="{{ best_submissions_link }}" class="pill-best {% if page_type == 'best_submissions_list' %}active{% endif %}">
+          <i class="fa fa-trophy"></i> <span>{{ _('Best') }}</span>
+        </a>
+      {% endif %}
+    </div>
+  </div>
 {% endblock %}
 
 {% block middle_content %}
@@ -503,7 +525,8 @@
   </div>
 {% endblock %}
 
-{% block left_sidebar %}
+{% block left_sidebar %}{% endblock %}
+{% block unused_left_sidebar %}
   {% if problem is defined and problem %}
     {% include "submission/problem-submissions-left-sidebar.html" %}
   {% else %}

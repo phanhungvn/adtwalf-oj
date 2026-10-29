@@ -71,7 +71,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Fira+Code&family=Noto+Sans&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="{{ static('playful-global-v29.css') }}">
+    <link rel="stylesheet" href="{{ static('playful-global-v30.css') }}">
     {% block pf_extra_css %}{% endblock %}
     <link rel="canonical"
           href="{{ DMOJ_SCHEME }}://{{ DMOJ_CANONICAL|default(site.domain) }}{{ request.get_full_path() }}">
@@ -136,37 +136,37 @@
           </a>
           <ul id="nav-list" class="cppro-nav-menu">
             <li>
-              <a href="{{ url('home') }}" class="cppro-nav-btn {% if request.path == '/' %}active{% endif %}">
+              <a href="{{ url('home') }}" class="cppro-nav-btn nav-home {% if request.path == '/' %}active{% endif %}">
                 <i class="fa fa-home"></i>
                 <span>Trang Chủ</span>
               </a>
             </li>
             <li>
-              <a href="/problems/" class="cppro-nav-btn {% if '/problem' in request.path %}active{% endif %}">
+              <a href="/problems/" class="cppro-nav-btn nav-problems {% if '/problem' in request.path %}active{% endif %}">
                 <i class="fa fa-check-circle"></i>
                 <span>Bài Tập</span>
               </a>
             </li>
             <li>
-              <a href="/contests/" class="cppro-nav-btn {% if '/contest' in request.path %}active{% endif %}">
+              <a href="/contests/" class="cppro-nav-btn nav-contests {% if '/contest' in request.path %}active{% endif %}">
                 <i class="fa fa-trophy"></i>
                 <span>Kỳ Thi</span>
               </a>
             </li>
             <li>
-              <a href="/users/" class="cppro-nav-btn {% if '/user' in request.path and '/users/' in request.path %}active{% endif %}">
+              <a href="/users/" class="cppro-nav-btn nav-users {% if '/user' in request.path and '/users/' in request.path %}active{% endif %}">
                 <i class="fa fa-users"></i>
                 <span>Thành Viên</span>
               </a>
             </li>
             <li>
-              <a href="/submissions/" class="cppro-nav-btn {% if '/submission' in request.path %}active{% endif %}">
+              <a href="/submissions/" class="cppro-nav-btn nav-submissions {% if '/submission' in request.path %}active{% endif %}">
                 <i class="fa fa-code"></i>
                 <span>Bài Nộp</span>
               </a>
             </li>
             <li>
-              <a href="/organizations/" class="cppro-nav-btn {% if '/organization' in request.path %}active{% endif %}">
+              <a href="/organizations/" class="cppro-nav-btn nav-orgs {% if '/organization' in request.path %}active{% endif %}">
                 <i class="fa fa-people-group"></i>
                 <span>Nhóm</span>
               </a>
@@ -244,34 +244,34 @@
               <div class="dropdown" id="userlink_dropdown" role="tooltip">
                 <div class="popper-arrow" data-popper-arrow></div>
                 <a href="{{ url('user_page') }}">
-                  <div class="dropdown-item"><i class="fa fa-user"></i> {{ _('Profile') }}</div>
+                  <div class="dropdown-item dd-profile"><i class="fa fa-user"></i> {{ _('Profile') }}</div>
                 </a>
                 {% if request.user.is_staff or request.user.is_superuser or perms.judge.add_problem %}
                   <a href="{{ url('tools_hub') }}">
-                    <div class="dropdown-item"><i class="fa fa-tools"></i> {% if LANGUAGE_CODE == 'vi' %}Tools / Công cụ{% else %}Tools{% endif %}</div>
+                    <div class="dropdown-item dd-tools"><i class="fa fa-tools"></i> {% if LANGUAGE_CODE == 'vi' %}Tools / Công cụ{% else %}Tools{% endif %}</div>
                   </a>
                 {% endif %}
                 {% if request.user.is_staff or request.user.is_superuser %}
                   <a href="{{ url('admin:index') }}">
-                    <div class="dropdown-item"><i class="fa fa-user-shield"></i> {{ _('Admin') }}</div>
+                    <div class="dropdown-item dd-admin"><i class="fa fa-user-shield"></i> {{ _('Admin') }}</div>
                   </a>
                 {% endif %}
                 {% if request.user.is_superuser %}
                   <a href="{{ url('internal_problem_queue') }}">
-                    <div class="dropdown-item"><i class="fa fa-circle-info"></i> {{ _('Internal') }}</div>
+                    <div class="dropdown-item dd-internal"><i class="fa fa-circle-info"></i> {{ _('Internal') }}</div>
                   </a>
                   <a href="{{ url('site_stats') }}">
-                    <div class="dropdown-item"><i class="fa fa-chart-pie"></i> {{ _('Stats') }}</div>
+                    <div class="dropdown-item dd-stats"><i class="fa fa-chart-pie"></i> {{ _('Stats') }}</div>
                   </a>
                 {% endif %}
                 <a href="{{ url('user_bookmark') }}">
-                  <div class="dropdown-item"><i class="fa fa-bookmark"></i> {{ _('Bookmarks') }}</div>
+                  <div class="dropdown-item dd-bookmarks"><i class="fa fa-bookmark"></i> {{ _('Bookmarks') }}</div>
                 </a>
                 <a href="{{ url('user_edit_profile') }}">
-                  <div class="dropdown-item"><i class="fa fa-gear"></i> {{ _('Settings') }}</div>
+                  <div class="dropdown-item dd-settings"><i class="fa fa-gear"></i> {{ _('Settings') }}</div>
                 </a>
                 <a href="{{ url('theme_settings') }}">
-                  <div class="dropdown-item"><i class="fa fa-palette"></i> {{ _('Theme') }}</div>
+                  <div class="dropdown-item dd-theme"><i class="fa fa-palette"></i> {{ _('Theme') }}</div>
                 </a>
                 {% if request.user.is_impersonate %}
                   <a href="{{ url('impersonate-stop') }}" data-force_new_page="1">
@@ -279,7 +279,7 @@
                   </a>
                 {% else %}
                   <a href="#" id="logout" class="red">
-                    <div class="dropdown-item"><i class="fa fa-right-from-bracket"></i>
+                    <div class="dropdown-item dd-logout"><i class="fa fa-right-from-bracket"></i>
                       {{ _('Log out') }}
                       <form id="logout-form" action="{{ url('auth_logout') }}" method="POST">
                         {% csrf_token %}

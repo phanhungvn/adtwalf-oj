@@ -126,39 +126,39 @@
   <!-- CPPro Card 1: Navigation Menu -->
   <div class="cppro-side-card">
     {% if request.user.is_authenticated and (has_submissions or can_edit_problem) %}
-      <a href="{{ url('user_submissions', problem.code, request.user.username) }}" class="cppro-side-item">
+      <a href="{{ url('user_submissions', problem.code, request.user.username) }}" class="cppro-side-item item-my-subs">
         <i class="fa fa-user"></i>
         <span>{{ _('Bài nộp của tôi') }}</span>
       </a>
     {% endif %}
-    <a href="{{ url('chronological_submissions', problem.code) }}" class="cppro-side-item">
+    <a href="{{ url('chronological_submissions', problem.code) }}" class="cppro-side-item item-all-subs">
       <i class="fa fa-list"></i>
       <span>{{ _('Danh sách bài nộp') }}</span>
     </a>
-    <a href="{{ url('ranked_submissions', problem.code) }}" class="cppro-side-item">
+    <a href="{{ url('ranked_submissions', problem.code) }}" class="cppro-side-item item-best-subs">
       <i class="fa fa-trophy"></i>
       <span>{{ _('Bài nộp tốt nhất') }}</span>
     </a>
     {% if request.user.is_authenticated %}
-      <a href="{{ url('new_problem_ticket', problem.code) }}" class="cppro-side-item">
+      <a href="{{ url('new_problem_ticket', problem.code) }}" class="cppro-side-item item-report">
         <i class="fa fa-circle-question"></i>
         <span>{{ _('Hỏi / báo cáo bài') }}</span>
       </a>
     {% endif %}
     {% if can_edit_problem %}
-      <a href="{{ url('problem_edit', problem.code) }}" class="cppro-side-item">
+      <a href="{{ url('problem_edit', problem.code) }}" class="cppro-side-item item-edit">
         <i class="fa fa-edit"></i>
         <span>{{ _('Chỉnh sửa bài') }}</span>
       </a>
     {% endif %}
     {% if problem.is_subs_manageable_by(request.user) %}
-      <a href="{{ url('problem_manage_submissions', problem.code) }}" class="cppro-side-item">
+      <a href="{{ url('problem_manage_submissions', problem.code) }}" class="cppro-side-item item-manage">
         <i class="fa fa-table-cells"></i>
         <span>{{ _('Quản lý bài nộp') }}</span>
       </a>
     {% endif %}
     {% if request.user.is_superuser %}
-      <a href="{{ url('admin:judge_problem_change', problem.id) }}" class="cppro-side-item">
+      <a href="{{ url('admin:judge_problem_change', problem.id) }}" class="cppro-side-item item-admin">
         <i class="fa fa-shield-halved"></i>
         <span>{{ _('Admin') }}</span>
       </a>
@@ -167,7 +167,7 @@
 
   <!-- CPPro Card 2: Specs & Metadata -->
   <div class="cppro-side-card cppro-meta-card">
-    <div class="cppro-meta-row">
+    <div class="cppro-meta-row meta-points">
       <div class="cppro-meta-head">
         <i class="fa fa-file-lines"></i>
         <span>{{ _('ĐIỂM') }}</span>
@@ -181,7 +181,7 @@
       </div>
     </div>
 
-    <div class="cppro-meta-row">
+    <div class="cppro-meta-row meta-time">
       <div class="cppro-meta-head">
         <i class="fa fa-clock"></i>
         <span>{{ _('GIỚI HẠN THỜI GIAN') }}</span>
@@ -189,7 +189,7 @@
       <div class="cppro-meta-val">{{ problem.time_limit }}s</div>
     </div>
 
-    <div class="cppro-meta-row">
+    <div class="cppro-meta-row meta-memory">
       <div class="cppro-meta-head">
         <i class="fa fa-hard-drive"></i>
         <span>{{ _('GIỚI HẠN BỘ NHỚ') }}</span>
@@ -217,7 +217,7 @@
 
     {% with authors=problem.get_authors() %}
       {% if authors %}
-        <div class="cppro-meta-row">
+        <div class="cppro-meta-row meta-authors">
           <div class="cppro-meta-head">
             <i class="fa fa-user-pen"></i>
             <span>{{ _('TÁC GIẢ') }}</span>
@@ -227,7 +227,7 @@
       {% endif %}
     {% endwith %}
 
-    <div class="cppro-meta-row">
+    <div class="cppro-meta-row meta-languages">
       <div class="cppro-meta-head">
         <i class="fa fa-globe"></i>
         <span>{{ _('NGÔN NGỮ CHO PHÉP') }}</span>
