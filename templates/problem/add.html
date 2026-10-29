@@ -1,4 +1,15 @@
-{% extends "two-column-content.html" %}
+{% extends "three-column-content.html" %}
+{% set middle_right_class = "feed-drawer-layout problem-add-layout" %}
+
+{% block meta %}
+  {% if use_darkmode %}<script>document.documentElement.classList.add('pf-dark');</script>{% endif %}
+{% endblock %}
+
+{% block pf_extra_css %}
+  <link rel="stylesheet" href="{{ static('playful-problem-add-v1.css') }}">
+{% endblock %}
+
+{% block left_sidebar %}{% endblock %}
 
 {% block js_media %}
   {{ form.media.js }}
@@ -6,281 +17,478 @@
   <script src="{{ static('problem_form.js') }}"></script>
   <script type="text/javascript">
     $(document).ready(function() {
-      // Initialize shared problem form utilities
       initializeProblemForm();
-
-      // Setup Use Template button
       setupUseTemplateButton('{{ form.description.id_for_label }}', '{{ _("This will replace the current description. Continue?") }}');
+
+      // PDF Statement upload interaction
+      var $dropzone = $('#pf-pdf-dropzone');
+      var $input = $('#id_pdf_description');
+      var $emptyState = $('#pf-pdf-empty');
+      var $selectedState = $('#pf-pdf-selected');
+      var $nameEl = $('#pf-pdf-name');
+      var $sizeEl = $('#pf-pdf-size');
+      var $removeBtn = $('#pf-pdf-remove');
+
+      function formatBytes(bytes) {
+        if (!bytes || bytes === 0) return '0 B';
+        var k = 1024;
+        var sizes = ['B', 'KB', 'MB', 'GB'];
+        var i = Math.floor(Math.log(bytes) / Math.log(k));
+        return parseFloat((bytes / Math.pow(k, i)).toFixed(2)) + ' ' + sizes[i];
+      }
+
+      function handleFile(file) {
+        if (!file) return;
+        if (!file.name.toLowerCase().endsWith('.pdf')) {
+          alert('Vui lòng chỉ chọn file định dạng PDF (.pdf)!');
+          $input.val('');
+          return;
+        }
+        if (file.size > 25 * 1024 * 1024) {
+          alert('Dung lượng file PDF không được vượt quá 25MB!');
+          $input.val('');
+          return;
+        }
+        $nameEl.text(file.name);
+        $sizeEl.text(formatBytes(file.size));
+        $emptyState.hide();
+        $selectedState.show();
+      }
+
+      $emptyState.on('click', function(e) {
+        if (e.target !== $input[0]) {
+          $input.trigger('click');
+        }
+      });
+
+      $input.on('change', function() {
+        if (this.files && this.files[0]) {
+          handleFile(this.files[0]);
+        }
+      });
+
+      $dropzone.on('dragover dragenter', function(e) {
+        e.preventDefault();
+        e.stopPropagation();
+        $dropzone.addClass('is-dragover');
+      });
+
+      $dropzone.on('dragleave dragend drop', function(e) {
+        e.preventDefault();
+        e.stopPropagation();
+        $dropzone.removeClass('is-dragover');
+      });
+
+      $dropzone.on('drop', function(e) {
+        var dt = e.originalEvent.dataTransfer;
+        if (dt && dt.files && dt.files.length) {
+          var file = dt.files[0];
+          try {
+            $input[0].files = dt.files;
+          } catch (err) {}
+          handleFile(file);
+        }
+      });
+
+      $removeBtn.on('click', function(e) {
+        e.preventDefault();
+        e.stopPropagation();
+        $input.val('');
+        $selectedState.hide();
+        $emptyState.show();
+      });
     });
   </script>
 {% endblock %}
 
-{% block left_sidebar %}
-  {% include "problem/left-sidebar.html" %}
-{% endblock %}
-
 {% block middle_content %}
-  <div class="problem-edit-form problem-add-form">
-    <form method="post" enctype="multipart/form-data">
-      {% csrf_token %}
+  <div class="problem-add-page-wrap">
+    <!-- Top breadcrumb / navigation bar -->
+    <div class="pf-pill-bar" style="margin-bottom: 1.5rem;">
+      <div class="pf-pills">
+        <a href="{{ url('problem_list') }}" class="pf-pill">
+          <i class="fa fa-arrow-left"></i> {% if LANGUAGE_CODE == 'vi' %}Quay lại danh sách bài tập{% else %}{{ _('Back to Problem List') }}{% endif %}
+        </a>
+        <span class="pf-pill on">
+          <i class="fa fa-plus-circle"></i> {% if LANGUAGE_CODE == 'vi' %}Tạo bài tập mới{% else %}{{ _('New Problem') }}{% endif %}
+        </span>
+      </div>
+    </div>
 
-      {% if form.non_field_errors() %}
-        <div class="alert alert-danger">
-          {% for error in form.non_field_errors() %}
-            <p>{{ error }}</p>
-          {% endfor %}
+    <!-- Main Container Card -->
+    <section class="pf-card pf-form-container">
+      <div class="pf-form-header">
+        <div class="pf-form-header-title">
+          <span class="pf-ico green"><i class="fa fa-plus"></i></span>
+          <div>
+            <h3>{% if LANGUAGE_CODE == 'vi' %}Tạo bài tập mới{% else %}{{ _('Create Problem') }}{% endif %}</h3>
+            <p class="pf-form-subtitle">{% if LANGUAGE_CODE == 'vi' %}Thiết lập thông tin chung, điểm số, giới hạn và soạn thảo đề bài chuẩn Markdown KaTeX.{% else %}{{ _('Configure problem metadata, limits, scoring, and author your statement.') }}{% endif %}</p>
+          </div>
         </div>
-      {% endif %}
-
-            <!-- Tab Navigation -->
-      <div class="tab-navigation">
-        <button type="button" class="tab-button active" id="tab-content" data-target="#pane-content">{{ _('Content') }}</button>
-        <button type="button" class="tab-button" id="tab-metadata" data-target="#pane-metadata">{{ _('Metadata') }}</button>
       </div>
 
-            <!-- Tab Content -->
-      <div class="tab-content">
-                <!-- Content Tab -->
-        <div class="tab-pane active" id="pane-content">
-          <div class="form-row">
-            <label for="{{ form.code.id_for_label }}"><b>{{ _('Problem Code') }}{% if form.code.field.required %}<span class="red"> * </span>{% endif %}:</b></label>
-            {{ form.code }}
-            {% if form.code.errors %}
-              <div class="alert alert-danger alert-dismissable">
-                {% for error in form.code.errors %}
-                  {{ error }}
+      <div class="problem-edit-form problem-add-form">
+        <form method="post" enctype="multipart/form-data">
+          {% csrf_token %}
+
+          {% if form.non_field_errors() %}
+            <div class="pf-alert-danger">
+              <i class="fa fa-triangle-exclamation" style="font-size: 1.25rem;"></i>
+              <div>
+                {% for error in form.non_field_errors() %}
+                  <p style="margin: 0;">{{ error }}</p>
                 {% endfor %}
               </div>
-            {% endif %}
+            </div>
+          {% endif %}
+
+          <!-- Tab Navigation -->
+          <div class="tab-navigation">
+            <button type="button" class="tab-button active" id="tab-content" data-target="#pane-content">
+              <i class="fa fa-sliders"></i> {% if LANGUAGE_CODE == 'vi' %}Thông tin & Cấu hình{% else %}{{ _('Settings & Metadata') }}{% endif %}
+            </button>
+            <button type="button" class="tab-button" id="tab-metadata" data-target="#pane-metadata">
+              <i class="fa fa-file-lines"></i> {% if LANGUAGE_CODE == 'vi' %}Đề bài & Mô tả{% else %}{{ _('Problem Statement') }}{% endif %}
+            </button>
           </div>
 
-          <div class="form-row">
-            <label for="{{ form.name.id_for_label }}"><b>{{ _('Problem Name') }}{% if form.name.field.required %}<span class="red"> * </span>{% endif %}:</b></label>
-            {{ form.name }}
-            {% if form.name.errors %}
-              <div class="alert alert-danger alert-dismissable">
-                {% for error in form.name.errors %}
-                  {{ error }}
-                {% endfor %}
+          <!-- Tab Content -->
+          <div class="tab-content">
+            <!-- TAB 1: General Info & Configuration -->
+            <div class="tab-pane active" id="pane-content">
+              
+              <!-- Section 1: Thông tin cơ bản -->
+              <div class="pf-form-section">
+                <div class="pf-section-title">
+                  <i class="fa fa-circle-info"></i>
+                  <span>{% if LANGUAGE_CODE == 'vi' %}Thông tin cơ bản{% else %}{{ _('Basic Information') }}{% endif %}</span>
+                </div>
+                
+                <div class="pf-form-grid-2">
+                  <div class="form-row">
+                    <label for="{{ form.code.id_for_label }}">
+                      {{ _('Problem Code') }}{% if form.code.field.required %}<span class="pf-required">*</span>{% endif %}
+                      <span class="pf-label-hint">{% if LANGUAGE_CODE == 'vi' %}(Mã định danh duy nhất, ví dụ: SUM, APB, SORT){% else %}(Unique problem ID){% endif %}</span>
+                    </label>
+                    {{ form.code }}
+                    {% if form.code.errors %}
+                      <div class="pf-field-error">
+                        {% for error in form.code.errors %}{{ error }}{% endfor %}
+                      </div>
+                    {% endif %}
+                  </div>
+
+                  <div class="form-row">
+                    <label for="{{ form.name.id_for_label }}">
+                      {{ _('Problem Name') }}{% if form.name.field.required %}<span class="pf-required">*</span>{% endif %}
+                      <span class="pf-label-hint">{% if LANGUAGE_CODE == 'vi' %}(Tên hiển thị đầy đủ){% else %}(Display title){% endif %}</span>
+                    </label>
+                    {{ form.name }}
+                    {% if form.name.errors %}
+                      <div class="pf-field-error">
+                        {% for error in form.name.errors %}{{ error }}{% endfor %}
+                      </div>
+                    {% endif %}
+                  </div>
+                </div>
+
+                <div class="pf-form-grid-2" style="align-items: center; margin-top: 0.5rem;">
+                  <div class="form-row">
+                    <label for="{{ form.date.id_for_label }}">
+                      {{ _('Date of Release') }}{% if form.date.field.required %}<span class="pf-required">*</span>{% endif %}
+                    </label>
+                    {{ form.date }}
+                    {% if form.date.errors %}
+                      <div class="pf-field-error">
+                        {% for error in form.date.errors %}{{ error }}{% endfor %}
+                      </div>
+                    {% endif %}
+                  </div>
+
+                  <div class="form-row pf-toggle-row">
+                    <label class="pf-custom-toggle" for="{{ form.is_public.id_for_label }}">
+                      {{ form.is_public }}
+                      <span class="pf-toggle-track">
+                        <span class="pf-toggle-thumb"></span>
+                      </span>
+                      <span class="pf-toggle-text">
+                        <b>{% if LANGUAGE_CODE == 'vi' %}Công khai bài tập{% else %}{{ form.is_public.label }}{% endif %}</b>
+                        <small>{% if LANGUAGE_CODE == 'vi' %}Cho phép mọi thí sinh nhìn thấy và giải bài tập này{% else %}{{ _('Allow all users to view and submit') }}{% endif %}</small>
+                      </span>
+                    </label>
+                  </div>
+                </div>
               </div>
-            {% endif %}
-          </div>
 
-          <div class="form-row checkbox-field">
-            <label for="{{ form.is_public.id_for_label }}"><b>{{ form.is_public.label }}{% if form.is_public.field.required %}<span class="red"> * </span>{% endif %}:</b></label>
-            {{ form.is_public }}
-          </div>
+              <!-- Section 2: Phân loại & Quyền quản trị -->
+              <div class="pf-form-section">
+                <div class="pf-section-title">
+                  <i class="fa fa-users-gear"></i>
+                  <span>{% if LANGUAGE_CODE == 'vi' %}Phân loại & Quyền tác giả{% else %}{{ _('Categories & Authorship') }}{% endif %}</span>
+                </div>
 
-          <div class="form-row">
-            <label for="{{ form.organizations.id_for_label }}"><b>{{ _('Organizations') }}{% if form.organizations.field.required %}<span class="red"> * </span>{% endif %}:</b></label>
-            {{ form.organizations }}
-            {% if form.organizations.errors %}
-              <div class="alert alert-danger alert-dismissable">
-                {% for error in form.organizations.errors %}
-                  {{ error }}
-                {% endfor %}
+                <div class="pf-form-grid-2">
+                  <div class="form-row">
+                    <label for="{{ form.authors.id_for_label }}">{{ _('Authors') }}{% if form.authors.field.required %}<span class="pf-required">*</span>{% endif %}</label>
+                    {{ form.authors }}
+                    {% if form.authors.errors %}
+                      <div class="pf-field-error">{% for error in form.authors.errors %}{{ error }}{% endfor %}</div>
+                    {% endif %}
+                  </div>
+
+                  <div class="form-row">
+                    <label for="{{ form.curators.id_for_label }}">{{ _('Curators') }}{% if form.curators.field.required %}<span class="pf-required">*</span>{% endif %}</label>
+                    {{ form.curators }}
+                    {% if form.curators.errors %}
+                      <div class="pf-field-error">{% for error in form.curators.errors %}{{ error }}{% endfor %}</div>
+                    {% endif %}
+                  </div>
+                </div>
+
+                <div class="pf-form-grid-3">
+                  <div class="form-row">
+                    <label for="{{ form.types.id_for_label }}">{{ _('Problem Types') }}{% if form.types.field.required %}<span class="pf-required">*</span>{% endif %}</label>
+                    {{ form.types }}
+                    {% if form.types.errors %}
+                      <div class="pf-field-error">{% for error in form.types.errors %}{{ error }}{% endfor %}</div>
+                    {% endif %}
+                  </div>
+
+                  <div class="form-row">
+                    <label for="{{ form.group.id_for_label }}">{{ _('Problem Group') }}{% if form.group.field.required %}<span class="pf-required">*</span>{% endif %}</label>
+                    {{ form.group }}
+                    {% if form.group.errors %}
+                      <div class="pf-field-error">{% for error in form.group.errors %}{{ error }}{% endfor %}</div>
+                    {% endif %}
+                  </div>
+
+                  <div class="form-row">
+                    <label for="{{ form.organizations.id_for_label }}">{{ _('Organizations') }}{% if form.organizations.field.required %}<span class="pf-required">*</span>{% endif %}</label>
+                    {{ form.organizations }}
+                    {% if form.organizations.errors %}
+                      <div class="pf-field-error">{% for error in form.organizations.errors %}{{ error }}{% endfor %}</div>
+                    {% endif %}
+                  </div>
+                </div>
               </div>
-            {% endif %}
-          </div>
 
-          <div class="form-row">
-            <label for="{{ form.date.id_for_label }}"><b>{{ _('Publication Date') }}{% if form.date.field.required %}<span class="red"> * </span>{% endif %}:</b></label>
-            {{ form.date }}
-            {% if form.date.errors %}
-              <div class="alert alert-danger alert-dismissable">
-                {% for error in form.date.errors %}
-                  {{ error }}
-                {% endfor %}
+              <!-- Section 3: Điểm số & Giới hạn tài nguyên -->
+              <div class="pf-form-section">
+                <div class="pf-section-title">
+                  <i class="fa fa-gauge-high"></i>
+                  <span>{% if LANGUAGE_CODE == 'vi' %}Điểm số & Giới hạn tài nguyên{% else %}{{ _('Scoring & Resource Limits') }}{% endif %}</span>
+                </div>
+
+                <div class="pf-form-grid-3">
+                  <div class="form-row">
+                    <label for="{{ form.points.id_for_label }}">
+                      {{ _('Points') }}{% if form.points.field.required %}<span class="pf-required">*</span>{% endif %}
+                    </label>
+                    {{ form.points }}
+                    {% if form.points.errors %}
+                      <div class="pf-field-error">{% for error in form.points.errors %}{{ error }}{% endfor %}</div>
+                    {% endif %}
+                  </div>
+
+                  <div class="form-row">
+                    <label for="{{ form.time_limit.id_for_label }}">
+                      {{ _('Time Limit (s)') }}{% if form.time_limit.field.required %}<span class="pf-required">*</span>{% endif %}
+                    </label>
+                    {{ form.time_limit }}
+                    {% if form.time_limit.errors %}
+                      <div class="pf-field-error">{% for error in form.time_limit.errors %}{{ error }}{% endfor %}</div>
+                    {% endif %}
+                  </div>
+
+                  <div class="form-row">
+                    <label>{{ _('Memory Limit') }}{% if form.memory_limit.field.required %}<span class="pf-required">*</span>{% endif %}</label>
+                    <div class="pf-memory-combo">
+                      {{ form.memory_limit }}
+                      {{ form.memory_unit }}
+                    </div>
+                    {% if form.memory_limit.errors or form.memory_unit.errors %}
+                      <div class="pf-field-error">
+                        {% for error in form.memory_limit.errors %}{{ error }} {% endfor %}
+                        {% for error in form.memory_unit.errors %}{{ error }}{% endfor %}
+                      </div>
+                    {% endif %}
+                  </div>
+                </div>
+
+                <!-- Checkboxes: partial & short_circuit -->
+                <div class="pf-checkbox-cluster">
+                  <label class="pf-checkbox-card" for="{{ form.partial.id_for_label }}">
+                    {{ form.partial }}
+                    <span class="pf-check-indicator"></span>
+                    <span class="pf-check-info">
+                      <b>{% if LANGUAGE_CODE == 'vi' %}Điểm thành phần (Partial Points){% else %}{{ form.partial.label }}{% endif %}</b>
+                      <small>{% if LANGUAGE_CODE == 'vi' %}Tính điểm theo từng subtask hoặc test case giải đúng{% else %}{{ _('Allow grading partial test cases') }}{% endif %}</small>
+                    </span>
+                  </label>
+
+                  <label class="pf-checkbox-card" for="{{ form.short_circuit.id_for_label }}">
+                    {{ form.short_circuit }}
+                    <span class="pf-check-indicator"></span>
+                    <span class="pf-check-info">
+                      <b>{% if LANGUAGE_CODE == 'vi' %}Dừng khi sai test (Short Circuit){% else %}{{ form.short_circuit.label }}{% endif %}</b>
+                      <small>{% if LANGUAGE_CODE == 'vi' %}Dừng chấm ngay khi gặp test case đầu tiên không đúng để tiết kiệm tài nguyên{% else %}{{ _('Stop judging immediately on first wrong test') }}{% endif %}</small>
+                    </span>
+                  </label>
+                </div>
               </div>
-            {% endif %}
-          </div>
 
-          <div class="form-row">
-            <label for="{{ form.authors.id_for_label }}"><b>{{ _('Authors') }}{% if form.authors.field.required %}<span class="red"> * </span>{% endif %}:</b></label>
-            {{ form.authors }}
-            {% if form.authors.errors %}
-              <div class="alert alert-danger alert-dismissable">
-                {% for error in form.authors.errors %}
-                  {{ error }}
-                {% endfor %}
+              <!-- Section 4: Ngôn ngữ lập trình được phép -->
+              <div class="pf-form-section">
+                <div class="pf-section-title" style="justify-content: space-between;">
+                  <div style="display: flex; align-items: center; gap: 8px;">
+                    <i class="fa fa-code"></i>
+                    <span>{% if LANGUAGE_CODE == 'vi' %}Ngôn ngữ lập trình được phép{% else %}{{ _('Allowed Languages') }}{% endif %}{% if form.allowed_languages.field.required %}<span class="pf-required">*</span>{% endif %}</span>
+                  </div>
+                  <label class="pf-select-all-pill" for="select-all-languages">
+                    <input type="checkbox" id="select-all-languages">
+                    <span><i class="fa fa-check-double"></i> {% if LANGUAGE_CODE == 'vi' %}Chọn tất cả ngôn ngữ{% else %}{{ _('Select All') }}{% endif %}</span>
+                  </label>
+                </div>
+
+                <div class="pf-languages-container">
+                  {{ form.allowed_languages }}
+                </div>
+                {% if form.allowed_languages.errors %}
+                  <div class="pf-field-error">
+                    {% for error in form.allowed_languages.errors %}{{ error }}{% endfor %}
+                  </div>
+                {% endif %}
               </div>
-            {% endif %}
-          </div>
 
-          <div class="form-row">
-            <label for="{{ form.curators.id_for_label }}"><b>{{ _('Curators') }}{% if form.curators.field.required %}<span class="red"> * </span>{% endif %}:</b></label>
-            {{ form.curators }}
-            {% if form.curators.errors %}
-              <div class="alert alert-danger alert-dismissable">
-                {% for error in form.curators.errors %}
-                  {{ error }}
-                {% endfor %}
+            </div>
+
+            <!-- TAB 2: Statement / Markdown Editor & PDF Statement -->
+            <div class="tab-pane" id="pane-metadata" style="display: none;">
+              <!-- Section: Tải lên đề bài PDF -->
+              <div class="pf-form-section pf-pdf-section">
+                <div class="pf-section-title" style="justify-content: space-between;">
+                  <div style="display: flex; align-items: center; gap: 8px;">
+                    <i class="fa fa-file-pdf" style="color: #ef4444;"></i>
+                    <span>{% if LANGUAGE_CODE == 'vi' %}Tải lên file đề bài PDF{% else %}{{ _('Upload PDF Statement') }}{% endif %}</span>
+                  </div>
+                  <span class="pf-badge-optional">{% if LANGUAGE_CODE == 'vi' %}Tùy chọn{% else %}{{ _('Optional') }}{% endif %}</span>
+                </div>
+                
+                <p class="pf-section-hint">
+                  {% if LANGUAGE_CODE == 'vi' %}
+                    Nếu đề bài là file PDF (đề thi HSG, kỳ thi có hình vẽ/đồ thị phức tạp), bạn có thể đính kèm tại đây. Hệ thống sẽ tích hợp sẵn trình đọc PDF tương tác cho thí sinh.
+                  {% else %}
+                    {{ _('Attach a PDF problem statement (max 25MB). The system will provide an interactive PDF reader for participants.') }}
+                  {% endif %}
+                </p>
+
+                <div class="pf-pdf-dropzone" id="pf-pdf-dropzone">
+                  <input type="file" 
+                         name="pdf_description" 
+                         id="{{ form.pdf_description.id_for_label }}" 
+                         accept=".pdf,application/pdf" 
+                         class="pf-pdf-input">
+
+                  <!-- Trạng thái chưa chọn file -->
+                  <div class="pf-pdf-drop-content" id="pf-pdf-empty">
+                    <div class="pf-pdf-drop-icon">
+                      <i class="fa fa-cloud-arrow-up"></i>
+                    </div>
+                    <div class="pf-pdf-drop-text">
+                      <div class="pf-pdf-drop-title">
+                        {% if LANGUAGE_CODE == 'vi' %}Kéo & thả file PDF vào đây, hoặc <span class="pf-pdf-click-link">chọn từ máy tính</span>{% else %}{{ _('Drag & drop PDF here, or browse') }}{% endif %}
+                      </div>
+                      <div class="pf-pdf-drop-sub">
+                        {% if LANGUAGE_CODE == 'vi' %}Hỗ trợ định dạng PDF (.pdf) • Dung lượng tối đa: 25 MB{% else %}Supports PDF (.pdf) • Max 25 MB{% endif %}
+                      </div>
+                    </div>
+                  </div>
+
+                  <!-- Trạng thái đã chọn file -->
+                  <div class="pf-pdf-file-card" id="pf-pdf-selected" style="display: none;">
+                    <div class="pf-pdf-file-icon">
+                      <i class="fa fa-file-pdf"></i>
+                    </div>
+                    <div class="pf-pdf-file-details">
+                      <div class="pf-pdf-file-name" id="pf-pdf-name">de_bai.pdf</div>
+                      <div class="pf-pdf-file-meta">
+                        <span id="pf-pdf-size">0 KB</span>
+                        <span class="pf-pdf-tag-ready">
+                          <i class="fa fa-circle-check"></i> {% if LANGUAGE_CODE == 'vi' %}Sẵn sàng tải lên{% else %}{{ _('Ready to upload') }}{% endif %}
+                        </span>
+                      </div>
+                    </div>
+                    <button type="button" class="pf-pdf-btn-remove" id="pf-pdf-remove" title="Hủy chọn file">
+                      <i class="fa fa-trash-can"></i>
+                    </button>
+                  </div>
+                </div>
+
+                {% if form.pdf_description.errors %}
+                  <div class="pf-field-error" style="margin-top: 8px;">
+                    {% for error in form.pdf_description.errors %}{{ error }}{% endfor %}
+                  </div>
+                {% endif %}
               </div>
-            {% endif %}
-          </div>
 
-          <div class="form-row">
-            <label for="{{ form.testers.id_for_label }}"><b>{{ _('Testers') }}{% if form.testers.field.required %}<span class="red"> * </span>{% endif %}:</b></label>
-            {{ form.testers }}
-            {% if form.testers.errors %}
-              <div class="alert alert-danger alert-dismissable">
-                {% for error in form.testers.errors %}
-                  {{ error }}
-                {% endfor %}
+              <!-- Section: Soạn thảo văn bản Markdown -->
+              <div class="pf-form-section pf-editor-section">
+                <div class="pf-editor-header">
+                  <div>
+                    <h4 class="pf-editor-title">
+                      {% if LANGUAGE_CODE == 'vi' %}Nội dung đề bài (Markdown & KaTeX){% else %}{{ _('Problem Statement & Description') }}{% endif %}
+                      {% if form.description.field.required %}<span class="pf-required">*</span>{% endif %}
+                    </h4>
+                    <span class="pf-label-hint">{% if LANGUAGE_CODE == 'vi' %}Hỗ trợ định dạng Markdown, công thức toán LaTeX \$(...)\$, bảng biểu và khối code có highlight.{% else %}{{ _('Supports Markdown, LaTeX formulas, tables, and highlighted code blocks.') }}{% endif %}</span>
+                  </div>
+                  
+                  <button type="button" id="use-template-btn" class="pf-template-btn">
+                    <i class="fa fa-wand-magic-sparkles"></i> {% if LANGUAGE_CODE == 'vi' %}Chèn đề mẫu chuẩn{% else %}{{ _('Use Standard Template') }}{% endif %}
+                  </button>
+                </div>
+
+                <div class="pf-editor-body">
+                  {{ form.description }}
+                </div>
+
+                {% if form.description.errors %}
+                  <div class="pf-field-error" style="margin-top: 10px;">
+                    {% for error in form.description.errors %}{{ error }}{% endfor %}
+                  </div>
+                {% endif %}
+
+                <!-- Quick markdown syntax guide -->
+                <div class="pf-markdown-guide">
+                  <div class="pf-guide-col">
+                    <b><i class="fa fa-square-root-variable"></i> {% if LANGUAGE_CODE == 'vi' %}Công thức Toán{% else %}Math{% endif %}:</b>
+                    <code>$a + b = c$</code> hoặc <code>$$x = \frac{-b \pm \sqrt{\Delta}}{2a}$$</code>
+                  </div>
+                  <div class="pf-guide-col">
+                    <b><i class="fa fa-code"></i> {% if LANGUAGE_CODE == 'vi' %}Khối code ví dụ{% else %}Sample Box{% endif %}:</b>
+                    <code>```sample ... ```</code>
+                  </div>
+                  <div class="pf-guide-col">
+                    <b><i class="fa fa-lightbulb"></i> {% if LANGUAGE_CODE == 'vi' %}Ghi chú / Callout{% else %}Admonition{% endif %}:</b>
+                    <code>!!! info "Lưu ý"</code>
+                  </div>
+                </div>
               </div>
-            {% endif %}
+            </div>
           </div>
 
-          <div class="form-row">
-            <label for="{{ form.description.id_for_label }}">
-              <b>{{ _('Problem Description') }}{% if form.description.field.required %}<span class="red"> * </span>{% endif %}:</b>
-              <button type="button" id="use-template-btn" class="action-btn small" style="margin-left: 10px;">
-                <i class="fa fa-file-alt"></i> {{ _('Use Template') }}
+          <!-- Sticky Form Actions Bar -->
+          <div class="pf-form-actions-bar">
+            <a href="{{ url('problem_list') }}" class="pf-action-secondary">
+              <i class="fa fa-times"></i> {% if LANGUAGE_CODE == 'vi' %}Hủy bỏ{% else %}{{ _('Cancel') }}{% endif %}
+            </a>
+            <div style="display: flex; gap: 10px; align-items: center;">
+              <button type="submit" class="pf-action-primary">
+                <i class="fa fa-check"></i> {% if LANGUAGE_CODE == 'vi' %}Lưu & Tạo bài tập{% else %}{{ _('Create Problem') }}{% endif %}
               </button>
-            </label>
-            <div style="width: 100%">
-              {{ form.description }}
-            </div>
-            {% if form.description.errors %}
-              <div class="alert alert-danger alert-dismissable">
-                {% for error in form.description.errors %}
-                  {{ error }}
-                {% endfor %}
-              </div>
-            {% endif %}
-          </div>
-
-          <div class="form-row">
-            <label for="{{ form.pdf_description.id_for_label }}"><b>{{ _('PDF Description') }}{% if form.pdf_description.field.required %}<span class="red"> * </span>{% endif %}:</b></label>
-            {{ form.pdf_description }}
-            {% if form.pdf_description.errors %}
-              <div class="alert alert-danger alert-dismissable">
-                {% for error in form.pdf_description.errors %}
-                  {{ error }}
-                {% endfor %}
-              </div>
-            {% endif %}
-          </div>
-
-        </div>
-
-                <!-- Metadata Tab -->
-        <div class="tab-pane" id="pane-metadata">
-          <div class="form-row">
-            <label for="{{ form.types.id_for_label }}"><b>{{ _('Problem Types') }}{% if form.types.field.required %}<span class="red"> * </span>{% endif %}:</b></label>
-            {{ form.types }}
-            {% if form.types.errors %}
-              <div class="alert alert-danger alert-dismissable">
-                {% for error in form.types.errors %}
-                  {{ error }}
-                {% endfor %}
-              </div>
-            {% endif %}
-          </div>
-
-          <div class="form-row">
-            <label for="{{ form.group.id_for_label }}"><b>{{ _('Problem Group') }}{% if form.group.field.required %}<span class="red"> * </span>{% endif %}:</b></label>
-            {{ form.group }}
-            {% if form.group.errors %}
-              <div class="alert alert-danger alert-dismissable">
-                {% for error in form.group.errors %}
-                  {{ error }}
-                {% endfor %}
-              </div>
-            {% endif %}
-          </div>
-
-          <hr>
-
-          <div class="inline-fields">
-            <div class="form-row">
-              <label for="{{ form.points.id_for_label }}"><b>{{ _('Points') }}{% if form.points.field.required %}<span class="red"> * </span>{% endif %}:</b></label>
-              {{ form.points }}
-              {% if form.points.errors %}
-                <div class="alert alert-danger alert-dismissable">
-                  {% for error in form.points.errors %}
-                    {{ error }}
-                  {% endfor %}
-                </div>
-              {% endif %}
-            </div>
-
-            <div class="form-row checkbox-field">
-              <label for="{{ form.partial.id_for_label }}"><b>{{ form.partial.label }}{% if form.partial.field.required %}<span class="red"> * </span>{% endif %}:</b></label>
-              {{ form.partial }}
             </div>
           </div>
-
-          <div class="form-row checkbox-field">
-            <label for="{{ form.short_circuit.id_for_label }}"><b>{{ form.short_circuit.label }}{% if form.short_circuit.field.required %}<span class="red"> * </span>{% endif %}:</b></label>
-            {{ form.short_circuit }}
-          </div>
-
-          <hr>
-
-          <div class="form-row">
-            <label for="{{ form.time_limit.id_for_label }}"><b>{{ _('Time Limit (s)') }}{% if form.time_limit.field.required %}<span class="red"> * </span>{% endif %}:</b></label>
-            {{ form.time_limit }}
-            {% if form.time_limit.errors %}
-              <div class="alert alert-danger alert-dismissable">
-                {% for error in form.time_limit.errors %}
-                  {{ error }}
-                {% endfor %}
-              </div>
-            {% endif %}
-          </div>
-
-          <div class="inline-fields">
-            <div class="form-row">
-              <label for="{{ form.memory_limit.id_for_label }}"><b>{{ _('Memory Limit') }}{% if form.memory_limit.field.required %}<span class="red"> * </span>{% endif %}:</b></label>
-              {{ form.memory_limit }}
-              {% if form.memory_limit.errors %}
-                <div class="alert alert-danger alert-dismissable">
-                  {% for error in form.memory_limit.errors %}
-                    {{ error }}
-                  {% endfor %}
-                </div>
-              {% endif %}
-            </div>
-            <div class="form-row">
-              <label for="{{ form.memory_unit.id_for_label }}"><b>{{ _('Memory Unit') }}{% if form.memory_unit.field.required %}<span class="red"> * </span>{% endif %}:</b></label>
-              {{ form.memory_unit }}
-              {% if form.memory_unit.errors %}
-                <div class="alert alert-danger alert-dismissable">
-                  {% for error in form.memory_unit.errors %}
-                    {{ error }}
-                  {% endfor %}
-                </div>
-              {% endif %}
-            </div>
-          </div>
-
-          <hr>
-
-          <div class="form-row">
-            <label for="{{ form.allowed_languages.id_for_label }}"><b>{{ _('Allowed Languages') }}{% if form.allowed_languages.field.required %}<span class="red"> * </span>{% endif %}:</b></label>
-            <div class="checkbox-list">
-              <div class="form-check">
-                <input type="checkbox" class="form-check-input" id="select-all-languages">
-                <label class="form-check-label" for="select-all-languages">{{ _('Select All') }}</label>
-              </div>
-              {{ form.allowed_languages }}
-            </div>
-            {% if form.allowed_languages.errors %}
-              <div class="alert alert-danger alert-dismissable">
-                {% for error in form.allowed_languages.errors %}
-                  {{ error }}
-                {% endfor %}
-              </div>
-            {% endif %}
-          </div>
-        </div>
+        </form>
       </div>
-
-            <!-- Form Actions -->
-      <div class="form-actions">
-        <button type="submit" class="action-btn">{{ _('Create Problem') }}</button>
-      </div>
-    </form>
+    </section>
   </div>
 {% endblock %}

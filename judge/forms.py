@@ -902,7 +902,7 @@ class ProblemCloneForm(Form):
     code = CharField(
         max_length=20,
         validators=[
-            RegexValidator("^[a-z0-9]+$", _("Problem code must be ^[a-z0-9]+$"))
+            RegexValidator("^[a-zA-Z0-9_]+$", _("Problem code must be ^[a-zA-Z0-9_]+$"))
         ],
     )
 
@@ -1283,6 +1283,8 @@ class ProblemEditForm(AuthorManagedRoleFieldsMixin, DirectUploadFormMixin, Model
         self.fields["testers"].widget.can_add_related = False
         self.fields["types"].required = False
         self.fields["group"].required = False
+        self.fields["pdf_description"].required = False
+        self.fields["description"].required = False
 
         if (
             self.instance
@@ -1290,10 +1292,8 @@ class ProblemEditForm(AuthorManagedRoleFieldsMixin, DirectUploadFormMixin, Model
             and self.user
             and not self.user.is_superuser
         ):
-            # Points capped at 1 for private/org-private problems (by Problem.save()).
-            # Disable the field so the silent cap doesn't confuse users.
-            if not self.instance.is_public or self.instance.is_organization_private:
-                self.fields["points"].disabled = True
+            # Allow custom points for private and org-private problems
+            pass
 
             # Disable critical fields only when the problem is public to the whole site.
             # Org-private problems (is_public=True but is_organization_private=True) stay editable.
@@ -1430,7 +1430,7 @@ class ProblemEditForm(AuthorManagedRoleFieldsMixin, DirectUploadFormMixin, Model
                 if not (original_is_public and original_has_no_orgs):
                     raise ValidationError(
                         _(
-                            "You cannot publish this problem without selecting at least one organization."
+                            "Chỉ Admin mới có quyền công khai bài tập lên toàn trang. Vui lòng chọn Tổ chức của bạn hoặc bỏ chọn Công khai."
                         )
                     )
 
@@ -1559,11 +1559,11 @@ class ProblemAddForm(ModelForm):
         self.fields["memory_limit"].initial = 256  # 256 MB (converted to KB in clean())
         self.fields["types"].required = False
         self.fields["group"].required = False
+        self.fields["pdf_description"].required = False
+        self.fields["description"].required = False
 
-        # New problems are private → points capped at 1 by Problem.save().
-        # Disable the field so users aren't confused when their value is silently capped.
-        if self.user and not self.user.is_superuser:
-            self.fields["points"].disabled = True
+        # Allow custom points when creating new private problems
+        pass
 
         # Default: all languages selected
         self.fields["allowed_languages"].initial = Language.objects.values_list(
@@ -1575,6 +1575,15 @@ class ProblemAddForm(ModelForm):
         if Problem.objects.filter(code=code).exists():
             raise ValidationError(_("A problem with this code already exists."))
         return code
+
+    def clean_pdf_description(self):
+        pdf = self.cleaned_data.get("pdf_description")
+        if pdf:
+            if not pdf.name.lower().endswith(".pdf"):
+                raise ValidationError(_("Chỉ chấp nhận file định dạng PDF (.pdf)."))
+            if pdf.size > 25 * 1024 * 1024:
+                raise ValidationError(_("Dung lượng file PDF không được vượt quá 25MB."))
+        return pdf
 
     def clean(self):
         cleaned_data = super().clean()
@@ -1607,14 +1616,13 @@ class ProblemAddForm(ModelForm):
         organizations = cleaned_data.get("organizations")
         is_public = cleaned_data.get("is_public", False)
 
+        # Giai cấp 1 (Giáo viên / Non-admin): Không được tạo bài công khai toàn trang, chỉ được tạo bài riêng tư hoặc gắn với tổ chức
         if self.user and not self.user.is_superuser:
-            # For new problems, prevent creating public problems without organizations
             new_has_no_orgs = not organizations or organizations.count() == 0
-
             if is_public and new_has_no_orgs:
                 raise ValidationError(
                     _(
-                        "You cannot create a public problem without selecting at least one organization."
+                        "Chỉ Admin mới có quyền tạo bài tập công khai toàn trang. Bạn vui lòng bỏ chọn Công khai hoặc chọn Tổ chức của bạn."
                     )
                 )
 

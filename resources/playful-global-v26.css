@@ -2856,6 +2856,10 @@ html.pf-dark .problem-edit-form label.pf-custom-toggle, html.pf-dark .problem-ed
 }
 html.pf-dark .problem-edit-form label.pf-custom-toggle:hover, html.pf-dark .pf-checkbox-card:hover { border-color: #3b6cd4 !important; }
 html.pf-dark .pf-toggle-track { background: #2a3a5c !important; }
+html.pf-dark .pf-custom-toggle input:checked ~ .pf-toggle-track { background: linear-gradient(135deg, #3b82f6, #1d4ed8) !important; box-shadow: 0 0 14px rgba(59, 130, 246, .45) !important; }
+html.pf-dark .problem-edit-form label.pf-custom-toggle:has(input:checked) { border-color: #3b82f6 !important; background: rgba(37, 99, 235, .12) !important; box-shadow: 0 0 14px rgba(37, 99, 235, .18) !important; }
+html.pf-dark .pf-toggle-text b { color: #f1f5f9 !important; }
+html.pf-dark .pf-toggle-text small { color: #8fa2c3 !important; }
 html.pf-dark .pf-check-indicator { background: #16223a !important; border-color: #3a4d74 !important; }
 html.pf-dark .pf-checkbox-card input:checked ~ .pf-check-indicator {
   background: linear-gradient(135deg, #4a8dff, #2563eb) !important;
@@ -2885,7 +2889,10 @@ html.pf-dark .pf-action-secondary:hover {
   background: rgba(225, 29, 72, .16) !important; border-color: #5c2337 !important; color: #ff9db1 !important;
 }
 html.pf-dark .pf-template-btn { background: #1b2c4e !important; border-color: #2f4d8f !important; color: #9cc4ff !important; }
-html.pf-dark .pf-markdown-guide { background: #111a2c !important; border-color: #1f2c47 !important; }
+html.pf-dark .pf-markdown-guide { background: #111a2c !important; border-color: #1f2c47 !important; color: #8fa2c3 !important; }
+html.pf-dark .pf-markdown-guide b, html.pf-dark .pf-guide-col b { color: #f1f5f9 !important; }
+html.pf-dark .pf-markdown-guide b i, html.pf-dark .pf-guide-col b i { color: #60a5fa !important; }
+html.pf-dark .pf-markdown-guide code, html.pf-dark .pf-guide-col code { background: #1b2c4e !important; color: #9cc4ff !important; border: 1px solid #293d66 !important; }
 html.pf-dark .pf-markdown-guide code { background: #1b2c4e !important; color: #9cc4ff !important; }
 html.pf-dark .pf-editor-body [id^="wmd-button-bar"] { background: #131c30 !important; border-color: #22304c !important; }
 html.pf-dark .pf-editor-body textarea.wmd-input {

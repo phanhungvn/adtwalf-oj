@@ -1,0 +1,391 @@
+/* ==========================================================================
+   PLAYFUL PROBLEM ADD PAGE - V1
+   Dedicated styling for /problems/add/
+   Supports Light & Dark Modes, PDF Upload Dropzone, KaTeX Guide, Toggles
+   ========================================================================== */
+
+/* --------------------------------------------------------------------------
+   1. PDF Upload Section & Dropzone
+   -------------------------------------------------------------------------- */
+.pf-pdf-section {
+  margin-bottom: 2rem !important;
+}
+
+.pf-section-hint {
+  font-size: 0.88rem;
+  color: #64748b;
+  margin: -4px 0 16px 0;
+  line-height: 1.5;
+}
+
+.pf-badge-optional {
+  font-size: 0.76rem;
+  font-weight: 700;
+  padding: 3px 10px;
+  border-radius: 999px;
+  background: #f1f5f9;
+  color: #64748b;
+  border: 1px solid #e2e8f0;
+}
+
+.pf-pdf-dropzone {
+  position: relative;
+  border: 2px dashed #cbd5e1;
+  border-radius: 18px;
+  background: #f8fafc;
+  padding: 30px 24px;
+  text-align: center;
+  transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+  cursor: pointer;
+  overflow: hidden;
+}
+
+.pf-pdf-dropzone:hover {
+  border-color: #3b82f6;
+  background: #f0f7ff;
+  box-shadow: 0 6px 22px rgba(59, 130, 246, 0.09);
+}
+
+.pf-pdf-dropzone.is-dragover {
+  border-color: #2563eb !important;
+  background: #e0f2fe !important;
+  transform: scale(1.008);
+  box-shadow: 0 10px 28px rgba(37, 99, 235, 0.16) !important;
+}
+
+.pf-pdf-input {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  cursor: pointer;
+  z-index: 1;
+}
+
+.pf-pdf-drop-content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+}
+
+.pf-pdf-drop-icon {
+  width: 58px;
+  height: 58px;
+  border-radius: 16px;
+  background: linear-gradient(135deg, rgba(59, 130, 246, 0.12), rgba(37, 99, 235, 0.04));
+  color: #2563eb;
+  font-size: 26px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid rgba(59, 130, 246, 0.2);
+  transition: transform 0.2s ease;
+}
+
+.pf-pdf-dropzone:hover .pf-pdf-drop-icon {
+  transform: translateY(-2px) scale(1.06);
+}
+
+.pf-pdf-drop-title {
+  font-size: 0.98rem;
+  font-weight: 700;
+  color: #1e293b;
+}
+
+.pf-pdf-click-link {
+  color: #2563eb;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+  font-weight: 700;
+}
+
+.pf-pdf-drop-sub {
+  font-size: 0.82rem;
+  color: #64748b;
+  margin-top: 2px;
+}
+
+/* Selected PDF file state */
+.pf-pdf-file-card {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  background: #ffffff;
+  border: 1.5px solid #bfdbfe;
+  border-radius: 14px;
+  padding: 16px 20px;
+  box-shadow: 0 4px 14px rgba(37, 99, 235, 0.08);
+  position: relative;
+  z-index: 2;
+  text-align: left;
+}
+
+.pf-pdf-file-icon {
+  width: 48px;
+  height: 48px;
+  border-radius: 12px;
+  background: linear-gradient(135deg, #ef4444, #dc2626);
+  color: #ffffff;
+  font-size: 24px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  box-shadow: 0 4px 10px rgba(239, 68, 68, 0.3);
+}
+
+.pf-pdf-file-details {
+  flex: 1;
+  min-width: 0;
+}
+
+.pf-pdf-file-name {
+  font-weight: 700;
+  font-size: 0.95rem;
+  color: #1e293b;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.pf-pdf-file-meta {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-top: 4px;
+  font-size: 0.82rem;
+  color: #64748b;
+}
+
+.pf-pdf-tag-ready {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  background: #ecfdf5;
+  color: #059669;
+  border: 1px solid #a7f3d0;
+  padding: 2px 8px;
+  border-radius: 999px;
+  font-weight: 600;
+  font-size: 0.75rem;
+}
+
+.pf-pdf-btn-remove {
+  background: transparent;
+  border: none;
+  color: #94a3b8;
+  font-size: 1.15rem;
+  padding: 8px 12px;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  position: relative;
+  z-index: 5;
+}
+
+.pf-pdf-btn-remove:hover {
+  color: #ef4444;
+  background: #fee2e2;
+}
+
+/* --------------------------------------------------------------------------
+   2. Editor Title & Syntax Guide Base
+   -------------------------------------------------------------------------- */
+.pf-editor-title {
+  margin: 0 0 4px !important;
+  font-weight: 800 !important;
+  font-size: 1.15rem !important;
+  color: #1e293b;
+}
+
+/* --------------------------------------------------------------------------
+   3. Dark Mode Overrides (html.pf-dark)
+   -------------------------------------------------------------------------- */
+html.pf-dark .pf-section-hint {
+  color: #8fa2c3 !important;
+}
+
+html.pf-dark .pf-badge-optional {
+  background: #1e293b !important;
+  color: #94a3b8 !important;
+  border-color: #334155 !important;
+}
+
+html.pf-dark .pf-pdf-dropzone {
+  background: #111a2c !important;
+  border-color: #263654 !important;
+}
+
+html.pf-dark .pf-pdf-dropzone:hover {
+  background: #16243e !important;
+  border-color: #3b82f6 !important;
+  box-shadow: 0 6px 24px rgba(59, 130, 246, 0.16) !important;
+}
+
+html.pf-dark .pf-pdf-dropzone.is-dragover {
+  background: #1a2c4e !important;
+  border-color: #60a5fa !important;
+}
+
+html.pf-dark .pf-pdf-drop-icon {
+  background: linear-gradient(135deg, rgba(59, 130, 246, 0.2), rgba(37, 99, 235, 0.08)) !important;
+  color: #60a5fa !important;
+  border-color: rgba(59, 130, 246, 0.3) !important;
+}
+
+html.pf-dark .pf-pdf-drop-title {
+  color: #f1f5f9 !important;
+}
+
+html.pf-dark .pf-pdf-click-link {
+  color: #60a5fa !important;
+}
+
+html.pf-dark .pf-pdf-drop-sub {
+  color: #8fa2c3 !important;
+}
+
+html.pf-dark .pf-pdf-file-card {
+  background: #16223a !important;
+  border-color: #2f4d8f !important;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.35) !important;
+}
+
+html.pf-dark .pf-pdf-file-name {
+  color: #f1f5f9 !important;
+}
+
+html.pf-dark .pf-pdf-file-meta {
+  color: #8fa2c3 !important;
+}
+
+html.pf-dark .pf-pdf-tag-ready {
+  background: rgba(16, 185, 129, 0.15) !important;
+  color: #34d399 !important;
+  border-color: rgba(16, 185, 129, 0.3) !important;
+}
+
+html.pf-dark .pf-pdf-btn-remove {
+  color: #64748b !important;
+}
+
+html.pf-dark .pf-pdf-btn-remove:hover {
+  color: #f87171 !important;
+  background: rgba(239, 68, 68, 0.15) !important;
+}
+
+/* FIX: TOGGLE SWITCH (Image 2) */
+html.pf-dark .pf-toggle-track {
+  background: #2a3a5c !important;
+}
+
+html.pf-dark .pf-custom-toggle input:checked ~ .pf-toggle-track {
+  background: linear-gradient(135deg, #3b82f6, #1d4ed8) !important;
+  box-shadow: 0 0 14px rgba(59, 130, 246, 0.5) !important;
+}
+
+html.pf-dark .problem-edit-form label.pf-custom-toggle:has(input:checked) {
+  border-color: #3b82f6 !important;
+  background: rgba(37, 99, 235, 0.12) !important;
+  box-shadow: 0 0 14px rgba(37, 99, 235, 0.18) !important;
+}
+
+html.pf-dark .pf-toggle-text b {
+  color: #f1f5f9 !important;
+}
+
+html.pf-dark .pf-toggle-text small {
+  color: #8fa2c3 !important;
+}
+
+/* FIX: MARKDOWN SYNTAX GUIDE TEXT & B TAGS (Image 1) */
+html.pf-dark .pf-markdown-guide {
+  background: #111a2c !important;
+  border-color: #243452 !important;
+  color: #8fa2c3 !important;
+}
+
+html.pf-dark .pf-markdown-guide b,
+html.pf-dark .pf-guide-col b {
+  color: #f1f5f9 !important;
+}
+
+html.pf-dark .pf-markdown-guide b i,
+html.pf-dark .pf-guide-col b i {
+  color: #60a5fa !important;
+}
+
+html.pf-dark .pf-markdown-guide code,
+html.pf-dark .pf-guide-col code {
+  background: #1b2c4e !important;
+  color: #93c5fd !important;
+  border: 1px solid #293d66 !important;
+}
+
+/* FIX: EDITOR HEADER & PREVIEW */
+html.pf-dark .pf-editor-title {
+  color: #f1f5f9 !important;
+}
+
+html.pf-dark .pf-editor-body .dmmd-preview-update {
+  background: #16223a !important;
+  color: #79aaff !important;
+  border-bottom: 1.5px dashed #22304c !important;
+}
+
+html.pf-dark .pf-editor-body .dmmd-preview-update:hover {
+  background: #1e2c4a !important;
+  color: #9cc4ff !important;
+}
+
+html.pf-dark .pf-editor-body .dmmd-preview-content {
+  background: #111a2c !important;
+  color: #e2e8f0 !important;
+}
+
+/* FIX: TAB BUTTONS IN DARK MODE */
+html.pf-dark .tab-navigation {
+  background: #111a2c !important;
+  border-color: #22304c !important;
+}
+
+html.pf-dark .tab-button {
+  color: #8fa2c3 !important;
+}
+
+html.pf-dark .tab-button:hover {
+  color: #f1f5f9 !important;
+  background: rgba(59, 130, 246, 0.1) !important;
+}
+
+html.pf-dark .tab-button.active {
+  background: #1e293b !important;
+  color: #60a5fa !important;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3) !important;
+}
+
+/* FIX: CHECKBOX CARDS IN DARK MODE */
+html.pf-dark .pf-checkbox-card:has(input:checked) {
+  border-color: #3b82f6 !important;
+  background: rgba(37, 99, 235, 0.12) !important;
+}
+
+html.pf-dark .pf-check-info b {
+  color: #f1f5f9 !important;
+}
+
+html.pf-dark .pf-check-info small {
+  color: #8fa2c3 !important;
+}
+
+/* FIX: DATETIME PICKER CALENDAR ICON IN DARK MODE */
+html.pf-dark input[type="date"]::-webkit-calendar-picker-indicator,
+html.pf-dark input[type="datetime-local"]::-webkit-calendar-picker-indicator {
+  filter: invert(1);
+  opacity: 0.75;
+  cursor: pointer;
+}
