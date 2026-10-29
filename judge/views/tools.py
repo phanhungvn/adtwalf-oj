@@ -111,19 +111,29 @@ def watermark_pdf_view(request):
         footer_text = "ADTWALF Online Judge  •  https://oj.adtwalf.io.vn"
         footer_text_color = (0.0, 0.0, 0.0) if text_color == "black" else (0.9, 0.9, 0.9)
 
-        # Locate logo file: prefer logo_watermark_black.png for black text
+        # Locate logo file: prefer official ADTWALF logo
         if text_color == "black":
-            logo_path = "/site/resources/icons/logo_watermark_black.png"
-            if not os.path.exists(logo_path):
-                logo_path = os.path.join(settings.BASE_DIR, "resources/icons/logo_watermark_black.png")
-            if not os.path.exists(logo_path):
-                logo_path = "/site/resources/icons/logo@2x.png"
+            candidates = [
+                "/site/resources/icons/adtwalf_logo_black.png",
+                os.path.join(settings.BASE_DIR, "resources/icons/adtwalf_logo_black.png"),
+                "/site/resources/icons/logo_watermark_black.png",
+                os.path.join(settings.BASE_DIR, "resources/icons/logo_watermark_black.png"),
+            ]
         else:
-            logo_path = "/site/resources/icons/logo@2x.png"
-            if not os.path.exists(logo_path):
-                logo_path = os.path.join(settings.BASE_DIR, "resources/icons/logo@2x.png")
-            if not os.path.exists(logo_path):
-                logo_path = "/site/resources/logo.png"
+            candidates = [
+                "/site/resources/icons/adtwalf_logo_white.png",
+                os.path.join(settings.BASE_DIR, "resources/icons/adtwalf_logo_white.png"),
+                "/site/resources/icons/logo@2x.png",
+                os.path.join(settings.BASE_DIR, "resources/icons/logo@2x.png"),
+            ]
+
+        logo_path = None
+        for cand in candidates:
+            if os.path.exists(cand):
+                logo_path = cand
+                break
+        if not logo_path:
+            logo_path = "/site/resources/icons/adtwalf_logo_black.png"
 
         # Prepare watermark image with Pillow
         base_logo = Image.open(logo_path).convert("RGBA")
