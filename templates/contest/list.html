@@ -175,4 +175,31 @@
     {% endif %}
   {% endif %}
 
+  <section class="pf-contest-strip" aria-label="Luyện tập trong lúc chờ">
+    <a class="pf-contest-tile" href="{{ url('problem_list') }}">
+      <span class="pf-contest-tile-ico"><i class="fa fa-code"></i></span>
+      <span>
+        <b>Luyện tập ngay</b>
+        <span>Hơn 1.000 bài từ cơ bản đến nâng cao.</span>
+      </span>
+      <i class="fa fa-arrow-right pf-contest-tile-arrow"></i>
+    </a>
+    <a class="pf-contest-tile" href="{{ url('user_list') }}">
+      <span class="pf-contest-tile-ico"><i class="fa fa-ranking-star"></i></span>
+      <span>
+        <b>Bảng xếp hạng</b>
+        <span>Xem thứ hạng rating của cộng đồng.</span>
+      </span>
+      <i class="fa fa-arrow-right pf-contest-tile-arrow"></i>
+    </a>
+    <a class="pf-contest-tile" href="{{ url('all_submissions') }}">
+      <span class="pf-contest-tile-ico"><i class="fa fa-paper-plane"></i></span>
+      <span>
+        <b>Bài nộp gần đây</b>
+        <span>Theo dõi các lượt chấm mới nhất.</span>
+      </span>
+      <i class="fa fa-arrow-right pf-contest-tile-arrow"></i>
+    </a>
+  </section>
+
 {% endblock %}

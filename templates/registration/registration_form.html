@@ -1,13 +1,10 @@
 {% extends "base.html" %}
 
+{% block title_row %}{% endblock %}
+
 {% block media %}
   {% include "timezone/media-css.html" %}
   {{ form.media.css }}
-  <style>
-    #content-body {
-      text-align: center;
-    }
-  </style>
 {% endblock %}
 
 {% block js_media %}
@@ -27,7 +24,16 @@
 {% endblock %}
 
 {% block body %}
+  <section class="auth-layout auth-layout--register">
+    {% include "registration/auth-aside.html" %}
   <div id="center-float" class="registration-form">
+    <div class="auth-heading">
+      <div class="auth-icon" aria-hidden="true"><i class="fa fa-user-plus"></i></div>
+      <div>
+        <h2>Tạo tài khoản</h2>
+        <p>Chỉ mất một phút để bắt đầu.</p>
+      </div>
+    </div>
     <form id="edit-form" action="" method="post" class="form-area">
       {% csrf_token %}
 
@@ -89,6 +95,7 @@
       <button style="float:right;" type="submit" class="action-btn">{{ _('Register!') }}</button>
     </form>
   </div>
+  </section>
 
   <div class="map-wrap registration-form">
     <div class="map-inset">

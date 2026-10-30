@@ -244,7 +244,13 @@
   <div class="cppro-problem-header">
     <div class="cppro-header-left">
       <span class="cppro-radio-icon"></span>
-      <h1 class="cppro-problem-title">{{ title }}</h1>
+      <div class="cppro-title-stack">
+        <span class="cppro-problem-eyebrow">
+          <i class="fa fa-code"></i> {% if LANGUAGE_CODE == 'vi' %}Bài tập{% else %}Problem{% endif %}
+          <em>{{ problem.code }}</em>
+        </span>
+        <h1 class="cppro-problem-title">{{ title }}</h1>
+      </div>
       {% if not problem.is_public %}
         <span class="pf-private-tag" title="{% if LANGUAGE_CODE == 'vi' %}Bài tập riêng tư (không công khai){% else %}Private problem{% endif %}">
           <i class="fa fa-lock"></i> {% if LANGUAGE_CODE == 'vi' %}Riêng tư{% else %}Private{% endif %}

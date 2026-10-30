@@ -51,6 +51,12 @@
             <div class="pf-hero-stat"><b>{{ home_stats.submissions }}</b><span>Bài nộp</span></div>
           </div>
         {% endif %}
+        <div class="pf-hero-chips">
+          <span class="pf-hero-chip"><i class="fa fa-bolt"></i> Chấm &lt; 1 giây</span>
+          <span class="pf-hero-chip"><i class="fa fa-server"></i> 4 máy chấm</span>
+          <span class="pf-hero-chip"><i class="fa fa-shield-halved"></i> Thi đấu công bằng</span>
+          <span class="pf-hero-chip"><i class="fa fa-wand-magic-sparkles"></i> Trợ lý AI</span>
+        </div>
       </div>
       <div class="pf-hero-code" aria-hidden="true">
         <div class="pf-code-head"><i></i><i></i><i></i><em>solution.cpp</em></div>
@@ -73,6 +79,28 @@
       <a class="pf-quicklink" href="{{ url('all_submissions') }}"><i class="fa fa-code"></i> Bài nộp</a>
       <a class="pf-quicklink" href="{{ url('problem_random') }}"><i class="fa fa-shuffle"></i> Bài ngẫu nhiên</a>
     </nav>
+    <section class="pf-feature-strip" aria-label="Điểm nổi bật của ADTWALF OJ">
+      <a class="pf-feature" href="{{ url('problem_list') }}">
+        <span class="pf-feature-ico"><i class="fa fa-bolt"></i></span>
+        <span class="pf-feature-body"><b>Chấm bài siêu tốc</b><span>Kết quả từng test rõ ràng, phản hồi gần như tức thì.</span></span>
+        <i class="fa fa-arrow-right pf-feature-arrow" aria-hidden="true"></i>
+      </a>
+      <a class="pf-feature" href="{{ url('status_all') }}">
+        <span class="pf-feature-ico cyan"><i class="fa fa-server"></i></span>
+        <span class="pf-feature-body"><b>4 máy chấm</b><span>Chấm song song với hàng đợi thông minh, không phải chờ lâu.</span></span>
+        <i class="fa fa-arrow-right pf-feature-arrow" aria-hidden="true"></i>
+      </a>
+      <a class="pf-feature" href="{{ url('problem_random') }}">
+        <span class="pf-feature-ico violet"><i class="fa fa-wand-magic-sparkles"></i></span>
+        <span class="pf-feature-body"><b>Trợ lý AI</b><span>Gợi ý hướng giải, sinh code mẫu và giải thích thuật toán.</span></span>
+        <i class="fa fa-arrow-right pf-feature-arrow" aria-hidden="true"></i>
+      </a>
+      <a class="pf-feature" href="{{ url('contest_list') }}">
+        <span class="pf-feature-ico gold"><i class="fa fa-trophy"></i></span>
+        <span class="pf-feature-body"><b>Thi đấu &amp; xếp hạng</b><span>Kỳ thi định kỳ, bảng xếp hạng rating minh bạch.</span></span>
+        <i class="fa fa-arrow-right pf-feature-arrow" aria-hidden="true"></i>
+      </a>
+    </section>
     {% if feed_items %}
       {% include "home/feed-content.html" %}
     {% else %}
