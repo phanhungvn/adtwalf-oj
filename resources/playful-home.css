@@ -1,0 +1,191 @@
+/* CPPro-style Playful EdTech homepage (v2) - light theme */
+#page-container {
+  background-color: #f2f5fb;
+  background-image: radial-gradient(#d7e1f5 1.3px, transparent 1.3px);
+  background-size: 22px 22px;
+}
+/* ---- floating pill navbar (homepage only) ---- */
+#navigation {
+  position: sticky !important; top: 0; z-index: 200;
+  background: transparent !important;
+  background-color: transparent !important;
+  background-image: none !important;
+  padding: 12px 18px 12px !important;
+}
+#nav-shadow { display: none !important; }
+#nav-container {
+  background: #ffffff !important; border-radius: 18px !important;
+  box-shadow: 0 8px 24px rgba(30, 64, 175, .10) !important;
+  max-width: 1320px; margin: 0 auto !important; height: 60px;
+  display: flex; align-items: center; padding: 0 14px !important;
+  border: 1px solid #e6edf9;
+}
+#navicon { display: none !important; }
+#nav-list { display: flex !important; align-items: center; gap: 2px; flex: 1; }
+#nav-list .home-nav-element a { font-weight: 800; color: #2f7bff; font-size: 1.05rem; }
+#nav-list .home-menu-item .nav-home {
+  background: #2f7bff; color: #fff !important; border-radius: 10px;
+  padding: .4rem .8rem; font-weight: 800; display: inline-flex; gap: .35rem; align-items: center;
+}
+#nav-list .nav-icon-link {
+  border-radius: 10px !important; padding: .4rem .6rem !important;
+  display: inline-flex !important; align-items: center; gap: .35rem; margin: 0 1px !important;
+}
+#nav-list .nav-icon-link:hover { background: #eef3ff !important; }
+#nav-list .pf-nav-label { font-size: .86rem; font-weight: 700; color: #3c4763; white-space: nowrap; }
+#nav-list .nav-icon-link.active { background: #2f7bff !important; }
+#nav-list .nav-icon-link.active .pf-nav-label, #nav-list .nav-icon-link.active i { color: #fff !important; }
+.nav-problems i { color: #22c55e !important; } .nav-contest i { color: #8b5cf6 !important; }
+.nav-courses i { color: #f59e0b !important; } .nav-group i { color: #ec4899 !important; }
+.nav-user i { color: #3b82f6 !important; } .nav-submit i { color: #06b6d4 !important; }
+.nav-quiz i { color: #14b8a6 !important; }
+.navbar-icon { background: #f1f5f9; border-radius: 10px; width: 38px; height: 38px; display: inline-flex !important; align-items: center; justify-content: center; }
+/* ---- 2-col layout ---- */
+#three-col-container .left-sidebar { display: none !important; }
+#three-col-container .middle-right-content {
+  margin-left: auto !important; margin-right: auto !important;
+  max-width: 1320px; padding: 14px 18px 30px;
+  display: grid !important; grid-template-columns: minmax(0,1fr) 372px;
+  gap: 1.2rem; align-items: start;
+}
+#three-col-container .middle-content { min-width: 0; width: 100% !important; }
+.pf-wrap { width: 100%; min-width: 0; }
+/* ---- cards ---- */
+.pf-card {
+  background: #fff; border: 1px solid #e6edf9; border-radius: 20px;
+  box-shadow: 0 10px 26px rgba(30, 64, 175, .08); padding: 1.1rem 1.2rem; margin-bottom: 1.2rem;
+}
+.pf-card-head { display: flex; align-items: center; gap: .6rem; margin-bottom: .9rem; }
+.pf-card-head h3 { margin: 0; color: #17233f; font-size: 1.08rem; font-weight: 800; flex: 1; }
+.pf-ico { width: 36px; height: 36px; border-radius: 11px; display: inline-flex; align-items: center; justify-content: center; color: #fff; font-size: 1rem; flex: none; }
+.pf-ico.blue { background: linear-gradient(135deg,#3b82f6,#1d4ed8); }
+.pf-ico.green { background: linear-gradient(135deg,#4ade80,#16a34a); }
+.pf-ico.purple { background: linear-gradient(135deg,#8b5cf6,#6d28d9); }
+.pf-link { color: #2f7bff; font-weight: 700; font-size: .85rem; white-space: nowrap; }
+/* filter pills */
+.pf-pills { display: flex; flex-wrap: wrap; gap: .5rem; margin-bottom: .7rem; }
+.pf-pill { border: none; cursor: default; font-weight: 700; font-size: .83rem; padding: .45rem .95rem; border-radius: 999px; background: #f1f5f9; color: #5b6b8c; display: inline-flex; gap: .35rem; align-items: center; }
+.pf-pill.on { background: #2f7bff; color: #fff; box-shadow: 0 4px 10px rgba(47,123,255,.35); }
+.pf-subtabs { display: flex; flex-wrap: wrap; gap: 1.1rem; border-bottom: 1px solid #edf1f8; padding-bottom: .1rem; }
+.pf-subtab { background: none; border: none; font-weight: 700; font-size: .88rem; color: #7b88ad; padding: .5rem .1rem; cursor: default; border-bottom: 2.5px solid transparent; margin-bottom: -1px; }
+.pf-subtab.on { color: #2f7bff; border-bottom-color: #2f7bff; }
+/* ---- post cards ---- */
+.blog-box {
+  background: #fff !important; border: 1px solid #e6edf9 !important; border-radius: 20px !important;
+  box-shadow: 0 10px 26px rgba(30,64,175,.08) !important; padding: 1.2rem 1.3rem !important; margin-bottom: 1.2rem;
+}
+.blog-box h2.title { margin: .55rem 0 .6rem; }
+.blog-box h2.title a { color: #17233f !important; font-weight: 800; font-size: 1.02rem; line-height: 1.5; }
+.post-authors a { font-weight: 800; color: #17233f; }
+.blog-description .show-more, button.show-more { color: #2f7bff !important; font-weight: 700; background: none; border: none; cursor: pointer; padding: 0; }
+/* ---- contest rows ---- */
+.pf-live { color: #16a34a; font-weight: 800; font-size: .74rem; letter-spacing: .06em; margin: 0 0 .6rem; }
+.pf-contest-row {
+  display: flex; gap: .6rem; align-items: center; background: #eefbf0;
+  border: 1px solid #c9ecd2; border-radius: 14px; padding: .65rem .75rem; margin-bottom: .6rem;
+}
+.pf-contest-row .bolt { color: #16a34a; font-size: 1rem; flex: none; }
+.pf-contest-row .info { flex: 1; min-width: 0; }
+.pf-contest-row .info a.name { font-weight: 800; color: #17233f; font-size: .87rem; display: block; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.pf-contest-row .info small { color: #7b88ad; font-size: .76rem; }
+.pf-join { background: #e3edff; color: #2f7bff !important; font-weight: 800; font-size: .8rem; border-radius: 999px; padding: .35rem .85rem; white-space: nowrap; }
+.pf-empty { color: #7b88ad; font-size: .87rem; margin: 0; }
+/* ---- leaderboard rows ---- */
+.pf-lb-row { display: flex; align-items: center; gap: .65rem; background: #f7f9fe; border: 1px solid #e9eefb; border-radius: 14px; padding: .55rem .75rem; margin-bottom: .55rem; }
+.pf-lb-row .rk { width: 26px; text-align: center; color: #8a97b5; font-weight: 800; font-size: .85rem; flex: none; }
+.pf-lb-row .rk.gold { color: #f59e0b; } .pf-lb-row .rk.silver { color: #8a97b5; } .pf-lb-row .rk.bronze { color: #c2703d; }
+.pf-lb-row img.user-img { width: 34px; height: 34px; border-radius: 50%; flex: none; }
+.pf-lb-row .who { flex: 1; min-width: 0; }
+.pf-lb-row .who a { font-weight: 800; font-size: .86rem; }
+.pf-lb-row .num { text-align: right; font-weight: 800; color: #f59e0b; font-size: .92rem; line-height: 1.2; }
+.pf-lb-row .num small { display: block; color: #8a97b5; font-weight: 600; font-size: .72rem; }
+.pf-lb-row:nth-child(3) .num { color: #a855f7; } .pf-lb-row:nth-child(4) .num { color: #a855f7; }
+.pf-badge { display: inline-block; font-size: .66rem; font-weight: 800; border-radius: 999px; padding: .12rem .5rem; margin-left: .3rem; vertical-align: middle; border: 1px solid #f3c860; color: #b45309; background: #fef6e0; }
+/* right sidebar width guard */
+.right-sidebar.feed-right-sidebar { width: 100% !important; margin: 0 !important; min-width: 0; }
+.feed-sidebar-toggle, .feed-sidebar-backdrop, .feed-sidebar-close { display: none !important; }
+@media (max-width: 1020px) {
+  #three-col-container .middle-right-content { grid-template-columns: minmax(0,1fr); }
+  #nav-list .pf-nav-label { display: none; }
+  #navigation { padding: 8px 10px 2px !important; }
+}
+
+/* ---- v5 fixes: beat base.scss constraints ---- */
+#three-col-container { display: block !important; }
+#three-col-container .middle-right-content {
+  display: grid !important; grid-template-columns: minmax(0,1fr) 372px;
+  gap: 1.2rem; align-items: start; width: 100%;
+}
+#three-col-container .middle-content,
+#three-col-container .right-sidebar {
+  flex: none !important; max-width: none !important; margin: 0 !important;
+  min-width: 0;
+}
+#three-col-container .middle-content { width: auto !important; }
+#three-col-container .right-sidebar { width: 372px !important; }
+.pf-card-head h3 { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.pf-card-head .pf-ico { flex: none; }
+.pf-card-head .pf-link { flex: none; }
+.pf-wrap, .blog-box, .pf-card { min-width: 0; }
+.blog-box .content-description img, .blog-description img { max-width: 100%; height: auto; }
+
+/* ---- v7: full-bleed background (no seam around navbar) ---- */
+html, body {
+  background-color: #f2f5fb !important;
+  background-image: radial-gradient(#d7e1f5 1.3px, transparent 1.3px) !important;
+  background-size: 22px 22px !important;
+}
+#navigation { margin-bottom: 18px !important; }
+#nav-shadow, #page-container, #content {
+  background: transparent !important;
+  background-color: transparent !important;
+  background-image: none !important;
+  border: none !important;
+  box-shadow: none !important;
+}
+#content { margin: 0 auto !important; padding-top: 0 !important; width: 100% !important; }
+/* card mau trang noi tren nen cham bi */
+#content.wrapper { background: transparent !important; padding: 0 !important; }
+
+/* ---- v7b: dark mode support (html.pf-dark set from template) ---- */
+html.pf-dark, html.pf-dark body {
+  background-color: #0f1420 !important;
+  background-image: radial-gradient(#232c44 1.3px, transparent 1.3px) !important;
+  background-size: 22px 22px !important;
+  color: #e6eaf2;
+}
+html.pf-dark #navigation { background: transparent !important; background-color: transparent !important; background-image: none !important; }
+html.pf-dark #nav-container { background: #161d2e !important; border-color: #2a3550; }
+html.pf-dark #nav-list .pf-nav-label { color: #c6d0e4; }
+html.pf-dark #nav-list .nav-icon-link:hover { background: #222c46 !important; }
+html.pf-dark .pf-card, html.pf-dark .blog-box {
+  background: #161d2e !important; border-color: #2a3550 !important; color: #e6eaf2;
+  box-shadow: 0 10px 26px rgba(0,0,0,.35) !important;
+}
+html.pf-dark .blog-box h2.title a, html.pf-dark .post-authors a,
+html.pf-dark .pf-contest-row .info a.name, html.pf-dark .pf-card-head h3 { color: #eef2fa !important; }
+html.pf-dark .pf-pills .pf-pill { background: #222c46; color: #aeb9d2; }
+html.pf-dark .pf-subtab { color: #8d99b5; }
+html.pf-dark .pf-contest-row { background: #14261a; border-color: #1f4d2e; }
+html.pf-dark .pf-lb-row { background: #1a2236; border-color: #2a3550; }
+html.pf-dark .pf-lb-row .who a { color: #dbe4ff; }
+html.pf-dark .navbar-icon { background: #222c46; color: #c6d0e4; }
+
+/* fix faded right icons in darkmode */
+html.pf-dark .navbar-icon { background: #2a3550 !important; color: #eef2fa !important; opacity: 1 !important; }
+html.pf-dark #chat-icon, html.pf-dark #notification, html.pf-dark #nav-lang-icon, html.pf-dark #nav-darkmode-icon { color: #eef2fa !important; opacity: 1 !important; }
+html.pf-dark .nav-right-text, html.pf-dark h4.nav-right-text, html.pf-dark #nav-lang-icon h4 { color: #eef2fa !important; opacity: 1 !important; }
+html.pf-dark #user-links, html.pf-dark #user-links i { color: #eef2fa !important; opacity: 1 !important; }
+html.pf-dark .navbar-icon:hover { background: #354165 !important; }
+
+/* tat tooltip CSS goc (da co nhan inline qua JS) */
+#nav-list .nav-icon-link::after, #nav-list .nav-icon-link::before { display: none !important; content: none !important; }
+
+/* single unified page background - no split */
+html { background-color: #f2f5fb !important; background-image: radial-gradient(#d7e1f5 1.3px, transparent 1.3px) !important; background-size: 22px 22px !important; background-attachment: fixed !important; }
+html body, html body #page-container, html body #content, html body footer, html body #announcement { background: transparent !important; background-color: transparent !important; background-image: none !important; border: none !important; box-shadow: none !important; }
+html.pf-dark { background-color: #0f1420 !important; background-image: radial-gradient(#232c44 1.3px, transparent 1.3px) !important; background-size: 22px 22px !important; background-attachment: fixed !important; }
+html.pf-dark body, html.pf-dark body #page-container, html.pf-dark body #content, html.pf-dark body footer, html.pf-dark body #announcement { background: transparent !important; background-color: transparent !important; background-image: none !important; border: none !important; box-shadow: none !important; }
+
+.pf-flag-icon { overflow: hidden; }
+.pf-flag-svg { width: 26px; height: 19px; border-radius: 5px; display: block; box-shadow: 0 1px 3px rgba(0,0,0,.25); }

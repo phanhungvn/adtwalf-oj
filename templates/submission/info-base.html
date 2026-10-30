@@ -1,4 +1,8 @@
 {% extends "common-content.html" %}
+{% block meta %}
+  
+  {% if use_darkmode %}<script>document.documentElement.classList.add('pf-dark');</script>{% endif %}
+{% endblock %}
 
 {% block header %}
   <span class="submission-info">

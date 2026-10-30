@@ -1,0 +1,825 @@
+/* ============================================================
+   ADTWALF OJ — CPPro-inspired refresh (v3, 2026-10-29)
+   Light-first: Source Sans 3, xanh #1890ff, surface trắng bo lớn,
+   hero gradient + sọc chéo, dark parity đầy đủ.
+   Load sau playful-premium-v4.css.
+   ============================================================ */
+
+/* ============ 1. Tokens ============ */
+:root {
+  --pf-bg: #f4f5f7;
+  --pf-dot: #dde4ee;
+  --pf-card: #ffffff;
+  --pf-card-2: #f8fafc;
+  --pf-border: #e6eaf2;
+  --pf-border-2: #eef2f7;
+  --pf-text: #1a2b4c;
+  --pf-body: #475569;
+  --pf-muted: #7c8aa5;
+  --pf-primary: #1890ff;
+  --pf-primary-deep: #2563eb;
+  --pf-green: #16a34a;
+  --pf-amber: #d97706;
+  --pf-rose: #ef4444;
+  --pf-purple: #7c3aed;
+  --pf-shadow: 0 1px 2px rgba(15, 23, 42, .04), 0 18px 40px -26px rgba(37, 99, 235, .35);
+  --pf-shadow-sm: 0 1px 2px rgba(15, 23, 42, .05), 0 8px 20px -14px rgba(37, 99, 235, .28);
+  --pf-radius: 22px;
+  --pf-grad-brand: linear-gradient(135deg, #1890ff 0%, #2563eb 58%, #1d4ed8 100%);
+  --pf-grad-soft: linear-gradient(135deg, rgba(24, 144, 255, .10), rgba(37, 99, 235, .07));
+  --pf-font: "Source Sans 3", "Be Vietnam Pro", "Segoe UI", system-ui, -apple-system, sans-serif;
+  --pf-mono: "JetBrains Mono", "Fira Code", ui-monospace, SFMono-Regular, monospace;
+}
+
+/* ============ 2. Canvas ============ */
+@layer pf-base {
+  html {
+    background-color: #f4f5f7 !important;
+    background-image: radial-gradient(circle, #dde4ee 1.1px, transparent 1.2px) !important;
+    background-size: 26px 26px !important;
+    background-repeat: repeat !important;
+    background-position: 0 0 !important;
+    background-attachment: scroll !important;
+    scrollbar-color: #c9d5e6 transparent;
+  }
+  html.pf-dark,
+  html.pf-dark.pf-dark,
+  html.pf-dark.pf-dark.pf-dark {
+    background-color: #0b1220 !important;
+    background-image: radial-gradient(circle, #1e2c46 1.1px, transparent 1.2px) !important;
+    background-size: 26px 26px !important;
+    background-repeat: repeat !important;
+    background-position: 0 0 !important;
+    background-attachment: scroll !important;
+    scrollbar-color: #253654 transparent;
+  }
+}
+
+html body {
+  font-family: var(--pf-font) !important;
+  font-size: 15.5px;
+  color: var(--pf-body) !important;
+  line-height: 1.62;
+}
+h1, h2, h3, h4, h5, .cppro-problem-title, .pf-card-head h3,
+.post-full .post-title, .contest-list-title {
+  font-family: var(--pf-font) !important;
+  color: var(--pf-text) !important;
+  font-weight: 900 !important;
+  letter-spacing: -.02em !important;
+}
+code, pre, kbd, samp, .pcode, .pf-pcode-tag, .cppro-meta-val, .submission-code {
+  font-family: var(--pf-mono) !important;
+}
+a { color: var(--pf-primary-deep); }
+::selection { background: #cfe4ff; color: #10224a; }
+
+/* ============ 3. Navbar ============ */
+#navigation {
+  padding: 12px 16px 0 !important;
+  margin-bottom: 16px !important;
+}
+#nav-container {
+  background: #ffffff !important;
+  border: 1px solid var(--pf-border) !important;
+  border-radius: 18px !important;
+  box-shadow: 0 1px 2px rgba(15, 23, 42, .05), 0 18px 38px -30px rgba(37, 99, 235, .55) !important;
+  padding: 8px 12px !important;
+}
+#nav-container .cppro-nav-btn {
+  border-radius: 12px !important;
+  font-weight: 700 !important;
+  font-size: 13.5px !important;
+  color: #50607e !important;
+  background: transparent !important;
+  border: 1px solid transparent !important;
+  padding: 8px 13px !important;
+  transition: background .15s ease, color .15s ease, transform .15s ease !important;
+}
+#nav-container .cppro-nav-btn i { color: #8aa0c0 !important; opacity: 1 !important; }
+#nav-container .cppro-nav-btn:hover {
+  background: #f1f5fb !important;
+  color: var(--pf-text) !important;
+  border-color: transparent !important;
+  transform: translateY(-1px);
+}
+#nav-container .cppro-nav-btn:hover i { color: var(--pf-primary-deep) !important; }
+#nav-container .cppro-nav-btn.active,
+#nav-container .cppro-nav-btn.nav-home.active,
+#nav-container .cppro-nav-btn.nav-problems.active,
+#nav-container .cppro-nav-btn.nav-contests.active,
+#nav-container .cppro-nav-btn.nav-users.active,
+#nav-container .cppro-nav-btn.nav-submissions.active,
+#nav-container .cppro-nav-btn.nav-orgs.active {
+  background: var(--pf-grad-brand) !important;
+  color: #fff !important;
+  border-color: transparent !important;
+  box-shadow: 0 10px 20px -12px rgba(37, 99, 235, .85) !important;
+}
+#nav-container .cppro-nav-btn.active i { color: #fff !important; }
+.cppro-icon-btn {
+  background: #fff !important;
+  border: 1px solid var(--pf-border) !important;
+  border-radius: 12px !important;
+  color: #50607e !important;
+  transition: border-color .15s ease, color .15s ease, transform .15s ease !important;
+}
+.cppro-icon-btn:hover {
+  border-color: #bcd6fb !important;
+  color: var(--pf-primary-deep) !important;
+  transform: translateY(-1px);
+}
+.cppro-user-pill {
+  border-radius: 999px !important;
+  border: 1px solid var(--pf-border) !important;
+  background: #f8fafc !important;
+  padding: 4px 10px 4px 4px !important;
+}
+.cppro-user-pill:hover { border-color: #bcd6fb !important; }
+.cppro-badge-count {
+  background: var(--pf-grad-brand) !important;
+  box-shadow: 0 4px 10px -4px rgba(37, 99, 235, .8) !important;
+}
+
+/* ============ 4. Hero (trang chủ) ============ */
+.pf-hero {
+  position: relative;
+  overflow: hidden;
+  display: grid;
+  grid-template-columns: minmax(0, 1.25fr) minmax(280px, .75fr);
+  align-items: center;
+  gap: 34px;
+  padding: 40px 44px;
+  margin: 0 0 22px;
+  border-radius: 26px;
+  background: linear-gradient(135deg, #1890ff 0%, #2563eb 55%, #1d4ed8 100%);
+  box-shadow: 0 30px 60px -34px rgba(24, 144, 255, .75);
+  color: #fff;
+}
+.pf-hero::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image: repeating-linear-gradient(135deg, transparent 0 14px, rgba(255, 255, 255, .055) 14px 28px);
+  pointer-events: none;
+}
+.pf-hero::after {
+  content: "";
+  position: absolute;
+  top: -180px;
+  right: -100px;
+  width: 420px;
+  height: 420px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(255, 255, 255, .28), transparent 62%);
+  pointer-events: none;
+}
+.pf-hero-inner { position: relative; z-index: 2; min-width: 0; }
+.pf-hero-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 13px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, .16);
+  border: 1px solid rgba(255, 255, 255, .3);
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+  color: #fff;
+}
+.pf-hero-title {
+  margin: 16px 0 10px;
+  font-size: clamp(26px, 3.5vw, 41px);
+  line-height: 1.1;
+  font-weight: 900 !important;
+  color: #fff !important;
+  letter-spacing: -.025em !important;
+}
+.pf-hero-sub {
+  margin: 0 0 22px;
+  max-width: 560px;
+  font-size: 15px;
+  line-height: 1.65;
+  color: rgba(255, 255, 255, .88);
+}
+.pf-hero-actions { display: flex; flex-wrap: wrap; gap: 10px; }
+.pf-hero-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 11px 21px;
+  border-radius: 999px;
+  font-size: 14px;
+  font-weight: 800;
+  text-decoration: none !important;
+  transition: transform .15s ease, box-shadow .15s ease, background .15s ease;
+}
+.pf-hero-btn.solid {
+  background: #fff;
+  color: #1d4ed8 !important;
+  box-shadow: 0 12px 24px -14px rgba(6, 24, 64, .75);
+}
+.pf-hero-btn.ghost {
+  border: 1.5px solid rgba(255, 255, 255, .72);
+  color: #fff !important;
+}
+.pf-hero-btn.solid:hover { transform: translateY(-1px); box-shadow: 0 16px 28px -14px rgba(6, 24, 64, .85); }
+.pf-hero-btn.ghost:hover { background: rgba(255, 255, 255, .12); transform: translateY(-1px); }
+.pf-hero-stats { display: flex; flex-wrap: wrap; gap: 28px; margin-top: 26px; }
+.pf-hero-stat b {
+  display: block;
+  font-size: 23px;
+  font-weight: 900;
+  line-height: 1.1;
+  color: #fff;
+  font-variant-numeric: tabular-nums;
+}
+.pf-hero-stat span {
+  display: block;
+  margin-top: 3px;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, .7);
+}
+
+/* Cửa sổ code trang trí */
+.pf-hero-code {
+  position: relative;
+  z-index: 2;
+  border-radius: 18px;
+  overflow: hidden;
+  background: rgba(8, 17, 36, .46);
+  border: 1px solid rgba(255, 255, 255, .22);
+  box-shadow: 0 22px 40px -24px rgba(4, 14, 38, .9);
+}
+.pf-code-head {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 10px 14px;
+  background: rgba(255, 255, 255, .09);
+}
+.pf-code-head i { display: block; width: 9px; height: 9px; border-radius: 50%; background: #fb7185; }
+.pf-code-head i:nth-child(2) { background: #fbbf24; }
+.pf-code-head i:nth-child(3) { background: #34d399; }
+.pf-code-head em {
+  margin-left: auto;
+  font-family: var(--pf-mono);
+  font-style: normal;
+  font-size: 11px;
+  color: rgba(255, 255, 255, .62);
+}
+.pf-hero-code pre {
+  margin: 0;
+  padding: 14px 16px 16px;
+  font-family: var(--pf-mono) !important;
+  font-size: 11.5px;
+  line-height: 1.75;
+  color: #dbeafe;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+.pf-hero-code .tok-k { color: #93c5fd; }
+.pf-hero-code .tok-f { color: #c4b5fd; }
+.pf-hero-code .tok-s { color: #86efac; }
+.pf-hero-code .tok-c { color: #93a4c3; }
+.pf-hero-verdict {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 15px;
+  border-top: 1px solid rgba(255, 255, 255, .13);
+  background: rgba(16, 185, 129, .16);
+  color: #a7f3d0;
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: .02em;
+}
+
+/* Truy cập nhanh dưới hero */
+.pf-quicklinks {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin: 0 0 18px;
+}
+.pf-quicklink {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  padding: 9px 15px;
+  border-radius: 12px;
+  background: #fff;
+  border: 1px solid var(--pf-border);
+  box-shadow: var(--pf-shadow-sm);
+  color: #41506e !important;
+  font-size: 13px;
+  font-weight: 700;
+  text-decoration: none !important;
+  transition: transform .15s ease, border-color .15s ease, color .15s ease;
+}
+.pf-quicklink i { color: var(--pf-primary); }
+.pf-quicklink:hover {
+  transform: translateY(-1px);
+  border-color: #bcd6fb;
+  color: var(--pf-primary-deep) !important;
+}
+
+/* ============ 5. Surfaces ============ */
+.pf-card, .post-full, .blog-box, .sidebox, .blog-sidebox.sidebox,
+.list-contest, .contest-list-page .list-contest, .cppro-side-card {
+  background: var(--pf-card) !important;
+  border: 1px solid var(--pf-border) !important;
+  border-radius: var(--pf-radius) !important;
+  box-shadow: var(--pf-shadow) !important;
+}
+.post-full { padding: 1.45rem 1.55rem !important; margin-bottom: 1.1rem !important; }
+.pf-card { padding: 1.15rem 1.2rem !important; }
+.pf-card-head { gap: .65rem !important; margin-bottom: .85rem !important; }
+.pf-card-head h3 { font-size: 1rem !important; font-weight: 800 !important; }
+.pf-ico {
+  display: inline-grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 12px !important;
+  background: var(--pf-grad-soft) !important;
+  color: var(--pf-primary-deep) !important;
+  box-shadow: inset 0 0 0 1px rgba(24, 144, 255, .12);
+  font-size: .95rem;
+}
+.pf-ico.green { background: linear-gradient(135deg, rgba(22, 163, 74, .14), rgba(16, 185, 129, .09)) !important; color: #15803d !important; box-shadow: inset 0 0 0 1px rgba(22, 163, 74, .16); }
+.pf-ico.purple { background: linear-gradient(135deg, rgba(124, 58, 237, .14), rgba(139, 92, 246, .09)) !important; color: #6d28d9 !important; box-shadow: inset 0 0 0 1px rgba(124, 58, 237, .16); }
+.pf-ico.amber { background: linear-gradient(135deg, rgba(217, 119, 6, .15), rgba(245, 158, 11, .1)) !important; color: #b45309 !important; box-shadow: inset 0 0 0 1px rgba(217, 119, 6, .16); }
+.pf-ico.rose { background: linear-gradient(135deg, rgba(239, 68, 68, .14), rgba(244, 63, 94, .09)) !important; color: #be123c !important; box-shadow: inset 0 0 0 1px rgba(239, 68, 68, .16); }
+
+/* ============ 6. Buttons ============ */
+.action-btn, .btn, button[type="submit"].action-btn, .submit-btn,
+.pf-join, .cppro-main-submit-btn {
+  background: var(--pf-grad-brand) !important;
+  color: #fff !important;
+  border: none !important;
+  border-radius: 12px !important;
+  font-weight: 800 !important;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .3), 0 10px 22px -12px rgba(37, 99, 235, .7) !important;
+  transition: transform .14s ease, box-shadow .14s ease, filter .14s ease !important;
+}
+.action-btn:hover, .btn:hover, .submit-btn:hover, .cppro-main-submit-btn:hover {
+  filter: brightness(1.05);
+  transform: translateY(-1px);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .32), 0 14px 26px -12px rgba(37, 99, 235, .8) !important;
+}
+.action-btn:active, .btn:active, .submit-btn:active { transform: translateY(0) scale(.985); }
+.pf-join { border-radius: 999px !important; font-size: .76rem !important; }
+.cppro-main-submit-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  padding: 12px 16px !important;
+  border-radius: 14px !important;
+  font-size: 14px !important;
+}
+
+/* ============ 7. Pills / tabs / badges ============ */
+.pf-pill, #tab-container a, .submission-tabs a {
+  background: #fff !important;
+  border: 1px solid var(--pf-border) !important;
+  border-radius: 999px !important;
+  color: #5a6b89 !important;
+  font-weight: 700 !important;
+  transition: background .15s ease, border-color .15s ease, color .15s ease, transform .15s ease !important;
+}
+.pf-pill:hover, #tab-container a:hover, .submission-tabs a:hover {
+  border-color: #bcd6fb !important;
+  color: var(--pf-primary-deep) !important;
+  transform: translateY(-1px);
+}
+.pf-pill.on, .pf-pill.active, #tab-container a.active, .submission-tabs a.active {
+  background: var(--pf-grad-brand) !important;
+  border-color: transparent !important;
+  color: #fff !important;
+  box-shadow: 0 10px 20px -12px rgba(37, 99, 235, .85) !important;
+}
+.pf-badge-counter {
+  background: #eef6ff !important;
+  border: 1px solid #d6e7ff !important;
+  border-radius: 999px !important;
+  color: var(--pf-primary-deep) !important;
+  font-weight: 800 !important;
+}
+
+/* ============ 8. Tables ============ */
+.table, #problem-table, .testcases-table { border-collapse: separate !important; border-spacing: 0 !important; width: 100% !important; }
+.table thead th, #problem-table thead th {
+  background: #f8fafc !important;
+  color: #7c8aa5 !important;
+  font-size: 10.5px !important;
+  font-weight: 800 !important;
+  letter-spacing: .09em !important;
+  text-transform: uppercase !important;
+  border: none !important;
+  border-bottom: 1px solid var(--pf-border) !important;
+  padding: 11px 14px !important;
+  white-space: nowrap;
+}
+.table thead th a { color: inherit !important; }
+.table tbody td {
+  border: none !important;
+  border-bottom: 1px solid var(--pf-border-2) !important;
+  padding: 12px 14px !important;
+  font-size: 14px !important;
+  vertical-align: middle !important;
+}
+.table tbody tr:last-child td { border-bottom: none !important; }
+.table.striped tbody tr:nth-child(2n) { background: transparent !important; }
+.table tbody tr { transition: background .12s ease !important; }
+.table tbody tr:hover { background: #f5f9ff !important; }
+.table tbody tr:hover td a { color: var(--pf-primary-deep) !important; }
+#problem-table td.problem a { font-weight: 700 !important; color: var(--pf-text) !important; }
+.pf-pcode-tag {
+  background: #eef6ff !important;
+  border: 1px solid #d9e9ff !important;
+  color: #1d68d8 !important;
+  border-radius: 8px !important;
+  padding: 3px 8px !important;
+  font-size: 11.5px !important;
+  font-weight: 700 !important;
+}
+.pf-point-badge {
+  background: #f1f5f9 !important;
+  border-radius: 999px !important;
+  color: #33415c !important;
+  font-weight: 800 !important;
+  padding: 3px 10px !important;
+  font-size: 12px !important;
+}
+.pf-ac-rate { color: var(--pf-green) !important; font-weight: 800 !important; }
+.pf-users-count { color: var(--pf-muted) !important; }
+.problem-pagination a, .pagination a {
+  border-radius: 10px !important;
+  border: 1px solid var(--pf-border) !important;
+  background: #fff !important;
+  color: #5a6b89 !important;
+  font-weight: 700 !important;
+  padding: 6px 11px !important;
+}
+.problem-pagination a.active-page, .pagination a.active-page {
+  background: var(--pf-grad-brand) !important;
+  border-color: transparent !important;
+  color: #fff !important;
+}
+
+/* ============ 9. Trang bài tập / problem detail ============ */
+.cppro-problem-title { font-size: clamp(22px, 2.4vw, 30px); }
+.cppro-side-card {
+  padding: 14px !important;
+  border-radius: 18px !important;
+  margin-bottom: 12px !important;
+}
+.cppro-side-item {
+  border-radius: 11px !important;
+  font-weight: 700 !important;
+  color: #50607e !important;
+}
+.cppro-side-item:hover { background: #f2f8ff !important; color: var(--pf-primary-deep) !important; }
+.cppro-meta-row {
+  border-radius: 13px !important;
+  background: #f8fafc !important;
+  border: 1px solid var(--pf-border-2) !important;
+  padding: 10px 12px !important;
+}
+.cppro-meta-head { color: #7c8aa5 !important; font-weight: 800 !important; letter-spacing: .06em; }
+.cppro-meta-val { color: var(--pf-text) !important; font-weight: 800 !important; }
+.cppro-lang-pill {
+  border-radius: 8px !important;
+  background: #eef6ff !important;
+  color: #1d68d8 !important;
+  border: 1px solid #d9e9ff !important;
+  font-weight: 700 !important;
+}
+#content-left .content-description { font-size: 15.5px; line-height: 1.75; }
+.content-description h1, .content-description h2, .content-description h3 { margin-top: 1.35em; }
+
+/* ============ 10. Contest / feed / sidebar ============ */
+.list-contest { transition: transform .15s ease, box-shadow .15s ease !important; }
+.list-contest:hover { transform: translateY(-2px); box-shadow: 0 20px 40px -26px rgba(37, 99, 235, .5) !important; }
+.pf-contest-row, .pf-lb-row { border-radius: 12px !important; }
+.pf-contest-row:hover, .pf-lb-row:hover { background: #f5f9ff !important; }
+.pf-live { color: var(--pf-green) !important; font-weight: 800 !important; }
+.pf-judge-ping { border-radius: 999px !important; font-weight: 700 !important; }
+
+/* ============ 11. Forms ============ */
+input[type="text"], input[type="password"], input[type="email"], input[type="number"],
+input[type="url"], input[type="search"], textarea, select, .select2-container--default .select2-selection--single {
+  background: #fff !important;
+  border: 1px solid #dfe6f0 !important;
+  border-radius: 11px !important;
+  color: var(--pf-text) !important;
+  transition: border-color .15s ease, box-shadow .15s ease !important;
+}
+input[type="text"]:focus, input[type="password"]:focus, input[type="email"]:focus,
+input[type="number"]:focus, textarea:focus, select:focus {
+  border-color: #8fc3ff !important;
+  box-shadow: 0 0 0 4px rgba(24, 144, 255, .14) !important;
+  outline: none !important;
+}
+.form-submit input, input[type="submit"] {
+  background: var(--pf-grad-brand) !important;
+  border: none !important;
+  border-radius: 11px !important;
+  color: #fff !important;
+  font-weight: 800 !important;
+  padding: 9px 18px !important;
+  cursor: pointer;
+}
+
+/* ============ 12. Footer ============ */
+#footer, footer {
+  color: var(--pf-muted) !important;
+  font-size: 12.5px !important;
+}
+#footer a, footer a { color: #5a6b89 !important; font-weight: 600; }
+
+/* ============ 13. Dark parity ============ */
+html.pf-dark body { color: #c7d3e8 !important; }
+html.pf-dark h1, html.pf-dark h2, html.pf-dark h3, html.pf-dark h4,
+html.pf-dark .pf-card-head h3, html.pf-dark .post-full .post-title,
+html.pf-dark .cppro-problem-title, html.pf-dark .contest-list-title { color: #e8eefb !important; }
+html.pf-dark #nav-container {
+  background: #111a2c !important;
+  border-color: #22304a !important;
+  box-shadow: 0 1px 0 rgba(255, 255, 255, .04) inset, 0 22px 40px -30px #000 !important;
+}
+html.pf-dark #nav-container .cppro-nav-btn { color: #9fb0cc !important; background: transparent !important; }
+html.pf-dark #nav-container .cppro-nav-btn i { color: #7c90b0 !important; }
+html.pf-dark #nav-container .cppro-nav-btn:hover { background: #1a2740 !important; color: #e8eefb !important; }
+html.pf-dark #nav-container .cppro-nav-btn.active,
+html.pf-dark #nav-container .cppro-nav-btn.nav-home.active,
+html.pf-dark #nav-container .cppro-nav-btn.nav-problems.active,
+html.pf-dark #nav-container .cppro-nav-btn.nav-contests.active,
+html.pf-dark #nav-container .cppro-nav-btn.nav-users.active,
+html.pf-dark #nav-container .cppro-nav-btn.nav-submissions.active,
+html.pf-dark #nav-container .cppro-nav-btn.nav-orgs.active {
+  background: var(--pf-grad-brand) !important;
+  color: #fff !important;
+}
+html.pf-dark #nav-container .cppro-nav-btn.active i { color: #fff !important; }
+html.pf-dark .cppro-icon-btn,
+html.pf-dark .cppro-user-pill { background: #16233a !important; border-color: #26354f !important; color: #9fb0cc !important; }
+html.pf-dark .pf-card, html.pf-dark .post-full, html.pf-dark .blog-box,
+html.pf-dark .sidebox, html.pf-dark .list-contest, html.pf-dark .cppro-side-card {
+  background: #111a2c !important;
+  border-color: #22304a !important;
+  box-shadow: 0 1px 0 rgba(255, 255, 255, .03) inset, 0 20px 44px -30px #000 !important;
+}
+html.pf-dark .pf-pill, html.pf-dark #tab-container a, html.pf-dark .submission-tabs a {
+  background: #16233a !important;
+  border-color: #26354f !important;
+  color: #9fb0cc !important;
+}
+html.pf-dark .pf-badge-counter { background: #14243d !important; border-color: #24405f !important; color: #7cc0ff !important; }
+html.pf-dark .table thead th, html.pf-dark #problem-table thead th {
+  background: #0e1727 !important;
+  color: #8195b5 !important;
+  border-bottom-color: #22304a !important;
+}
+html.pf-dark .table tbody td { border-bottom-color: #1b2740 !important; }
+html.pf-dark .table tbody tr:hover { background: #16233a !important; }
+html.pf-dark #problem-table td.problem a { color: #e8eefb !important; }
+html.pf-dark .pf-pcode-tag { background: #14243d !important; border-color: #24405f !important; color: #7cc0ff !important; }
+html.pf-dark .pf-point-badge { background: #1a2740 !important; color: #c7d3e8 !important; }
+html.pf-dark .problem-pagination a, html.pf-dark .pagination a { background: #16233a !important; border-color: #26354f !important; color: #9fb0cc !important; }
+html.pf-dark .cppro-side-item { color: #9fb0cc !important; }
+html.pf-dark .cppro-side-item:hover { background: #1a2740 !important; color: #7cc0ff !important; }
+html.pf-dark .cppro-meta-row { background: #0e1727 !important; border-color: #1e2c44 !important; }
+html.pf-dark .cppro-meta-val { color: #e8eefb !important; }
+html.pf-dark .cppro-lang-pill { background: #14243d !important; border-color: #24405f !important; color: #7cc0ff !important; }
+html.pf-dark input[type="text"], html.pf-dark input[type="password"], html.pf-dark input[type="email"],
+html.pf-dark input[type="number"], html.pf-dark input[type="url"], html.pf-dark input[type="search"],
+html.pf-dark textarea, html.pf-dark select,
+html.pf-dark .select2-container--default .select2-selection--single {
+  background: #0e1727 !important;
+  border-color: #26354f !important;
+  color: #e8eefb !important;
+}
+html.pf-dark .pf-quicklink {
+  background: #111a2c !important;
+  border-color: #22304a !important;
+  color: #9fb0cc !important;
+  box-shadow: 0 10px 24px -20px #000 !important;
+}
+html.pf-dark .pf-quicklink:hover { border-color: #2f4a70 !important; color: #7cc0ff !important; }
+html.pf-dark .pf-contest-row:hover, html.pf-dark .pf-lb-row:hover { background: #1a2740 !important; }
+html.pf-dark #footer, html.pf-dark footer { color: #7386a5 !important; }
+html.pf-dark #footer a, html.pf-dark footer a { color: #9fb0cc !important; }
+
+/* ============ 14. Responsive ============ */
+@media (max-width: 980px) {
+  .pf-hero { grid-template-columns: 1fr; padding: 30px 26px; gap: 22px; }
+  .pf-hero-code { display: none; }
+}
+@media (max-width: 640px) {
+  #navigation { padding: 10px 10px 0 !important; }
+  #nav-container { border-radius: 15px !important; padding: 6px 8px !important; }
+  .pf-hero { border-radius: 20px; padding: 24px 20px; }
+  .pf-hero-stats { gap: 18px; }
+  .pf-hero-stat b { font-size: 19px; }
+  .pf-card { padding: 1rem !important; }
+  .post-full { padding: 1.1rem !important; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .pf-hero-btn, .list-contest, .cppro-nav-btn, .cppro-icon-btn { transition: none !important; }
+}
+
+/* ============ 15. v3 polish — sample I/O, auth, contest ============ */
+/* 15.1 Sample test blocks: kill inline code chips, readable light canvas */
+html .md-typeset details pre code,
+html .content-description pre code,
+html pre.no-border code {
+  background: transparent !important;
+  color: inherit !important;
+  padding: 0 !important;
+  border-radius: 0 !important;
+  font-size: inherit !important;
+}
+html:not(.pf-dark) .md-typeset .admonition.question,
+html:not(.pf-dark) .content-description .admonition.question {
+  background: #ffffff !important;
+  border: 1px solid var(--pf-border) !important;
+  border-radius: 16px !important;
+  overflow: hidden !important;
+  box-shadow: 0 16px 36px -30px rgba(37, 99, 235, .38) !important;
+}
+html:not(.pf-dark) .md-typeset .admonition.question .admonition-title {
+  background: linear-gradient(90deg, #eef5ff, #f7faff) !important;
+  color: #1e4fd6 !important;
+  font-weight: 800 !important;
+  font-size: .82rem !important;
+  border-bottom: 1px solid #e6eefb !important;
+}
+html:not(.pf-dark) .md-typeset details summary {
+  background: #f7f9fd !important;
+  color: #465b82 !important;
+  font-weight: 800 !important;
+  font-size: .8rem !important;
+  border-top: 1px solid #eef2f9 !important;
+}
+html:not(.pf-dark) .md-typeset details.success > summary {
+  background: #f3fbf6 !important;
+  color: #137a3d !important;
+  border-top-color: #e4f4ea !important;
+}
+html:not(.pf-dark) .md-typeset details pre,
+html:not(.pf-dark) .md-typeset pre.no-border,
+html:not(.pf-dark) .content-description pre {
+  background: #f7f9fd !important;
+  color: #16233c !important;
+  border: 1px solid #e6ecf6 !important;
+  border-radius: 12px !important;
+  box-shadow: none !important;
+}
+html.pf-dark .md-typeset details pre,
+html.pf-dark .md-typeset pre.no-border {
+  background: #0d1728 !important;
+  border: 1px solid #22304a !important;
+  border-radius: 12px !important;
+  color: #d6e2f6 !important;
+  box-shadow: none !important;
+}
+
+/* 15.2 Auth pages */
+.auth-layout {
+  position: relative;
+}
+.auth-layout::before {
+  content: "" !important;
+  position: fixed !important;
+  inset: 90px 0 0 !important;
+  pointer-events: none !important;
+  background:
+    radial-gradient(560px 320px at 22% 18%, rgba(24, 144, 255, .10), transparent 70%),
+    radial-gradient(520px 300px at 80% 26%, rgba(124, 58, 237, .07), transparent 72%) !important;
+  z-index: 0;
+}
+.auth-card {
+  position: relative !important;
+  z-index: 1 !important;
+  max-width: 460px !important;
+  padding: 36px 38px 30px !important;
+  border-radius: 26px !important;
+  border: 1px solid var(--pf-border) !important;
+  box-shadow: 0 30px 70px -42px rgba(37, 99, 235, .55), 0 1px 2px rgba(15, 23, 42, .04) !important;
+}
+.auth-icon {
+  width: 52px !important;
+  height: 52px !important;
+  flex-basis: 52px !important;
+  border-radius: 16px !important;
+  background: var(--pf-grad-soft) !important;
+  color: var(--pf-primary-deep) !important;
+  font-size: 1.25rem !important;
+}
+.auth-submit {
+  border-radius: 13px !important;
+  min-height: 46px !important;
+  letter-spacing: .01em !important;
+}
+html.pf-dark .auth-layout::before {
+  background:
+    radial-gradient(560px 320px at 22% 18%, rgba(37, 99, 235, .18), transparent 70%),
+    radial-gradient(520px 300px at 80% 26%, rgba(124, 58, 237, .12), transparent 72%) !important;
+}
+html.pf-dark .auth-card {
+  background: #111a2c !important;
+  border-color: #22304a !important;
+}
+
+/* 15.3 Contest cards: brand rail + hover */
+.list-contest {
+  position: relative !important;
+  overflow: hidden !important;
+  transition: transform .18s ease, box-shadow .18s ease, border-color .18s ease !important;
+}
+.list-contest::before {
+  content: "" !important;
+  position: absolute !important;
+  left: 0 !important;
+  top: 18px !important;
+  bottom: 18px !important;
+  width: 4px !important;
+  border-radius: 0 4px 4px 0 !important;
+  background: var(--pf-grad-brand) !important;
+  opacity: .85 !important;
+}
+.list-contest:hover {
+  transform: translateY(-2px) !important;
+  border-color: #d5e3fb !important;
+  box-shadow: 0 26px 50px -34px rgba(37, 99, 235, .55) !important;
+}
+html.pf-dark .list-contest:hover { border-color: #2f4a70 !important; }
+
+/* 15.4 Tiny contrast fixes */
+html:not(.pf-dark) .cppro-pdf-btn {
+  background: #fff1f3 !important;
+  color: #d62a4a !important;
+  border: 1px solid #ffd8e0 !important;
+  border-radius: 10px !important;
+  font-weight: 700 !important;
+}
+html:not(.pf-dark) .problem-detail-page .content-description h4,
+html:not(.pf-dark) .md-typeset h4 {
+  color: #142647 !important;
+  font-weight: 800 !important;
+  letter-spacing: -.01em !important;
+}
+
+/* ============ 16. Mobile nav — replace legacy fixed overlay menu ============ */
+@media (max-width: 900px) {
+  #navigation { padding: 8px 8px 0 !important; margin-bottom: 12px !important; }
+  #nav-container {
+    flex-wrap: wrap !important;
+    row-gap: 4px !important;
+    padding: 8px 10px !important;
+    border-radius: 16px !important;
+  }
+  .cppro-nav-left { flex: 1 1 auto !important; gap: 10px !important; }
+  .cppro-nav-right { margin-left: auto !important; gap: 6px !important; }
+  #nav-list {
+    position: static !important;
+    inset: auto !important;
+    flex: 1 1 100% !important;
+    display: flex !important;
+    flex-wrap: nowrap !important;
+    width: 100% !important;
+    height: auto !important;
+    max-height: none !important;
+    min-height: 0 !important;
+    margin: 2px 0 0 !important;
+    padding: 2px 0 4px !important;
+    gap: 4px !important;
+    background: transparent !important;
+    border: 0 !important;
+    box-shadow: none !important;
+    transform: none !important;
+    overflow-x: auto !important;
+    overflow-y: hidden !important;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+  }
+  #nav-list::-webkit-scrollbar { display: none; }
+  #nav-list li { flex: 0 0 auto !important; margin: 0 !important; padding: 0 !important; }
+  #nav-list .cppro-nav-btn { white-space: nowrap !important; }
+  #nav-container .cppro-nav-btn span { display: inline !important; }
+  #nav-container .cppro-nav-btn {
+    padding: 7px 11px !important;
+    font-size: 12.5px !important;
+    border-radius: 10px !important;
+  }
+  #nav-container .cppro-nav-btn i { font-size: 12.5px !important; }
+  .cppro-icon-btn { width: 36px !important; height: 36px !important; }
+}

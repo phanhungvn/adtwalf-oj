@@ -1,0 +1,505 @@
+
+/* ============================================================
+   CPPro Full UI Design System - Pixel Perfect Matching (v10)
+   ============================================================ */
+
+:root {
+  --cppro-bg: #0f1422;
+  --cppro-card-bg: #172033;
+  --cppro-card-border: #23314a;
+  --cppro-primary: #2563eb;
+  --cppro-primary-hover: #1d4ed8;
+  --cppro-text-heading: #f8fafc;
+  --cppro-text-body: #cbd5e1;
+  --cppro-text-muted: #64748b;
+  --cppro-green: #22c55e;
+  --cppro-red: #ef4444;
+  --cppro-cyan: #38bdf8;
+}
+
+/* Background & Global Resets */
+html, body {
+  background-color: var(--cppro-bg) !important;
+  color: var(--cppro-text-body) !important;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif !important;
+  -webkit-font-smoothing: antialiased !important;
+}
+
+#content {
+  max-width: 1400px !important;
+  margin: 20px auto !important;
+  padding: 0 24px !important;
+  background: transparent !important;
+}
+
+/* Hide legacy sidebar & duplicate wrappers on Submissions page */
+.three-column-content .left-sidebar, 
+.three-column-content > .left-sidebar,
+.three-column-content .left-column {
+  display: none !important;
+}
+
+.middle-right-content {
+  margin-left: 0 !important;
+  margin-right: 0 !important;
+  width: 100% !important;
+  display: grid !important;
+  grid-template-columns: minmax(0, 1fr) 320px !important;
+  gap: 24px !important;
+  align-items: start !important;
+}
+
+.middle-right-content .middle-content {
+  width: 100% !important;
+  padding: 0 !important;
+}
+
+.middle-right-content .right-sidebar {
+  width: 100% !important;
+  padding: 0 !important;
+}
+
+/* Submissions Topbar (Title + Pill Tabs on the right) */
+.cppro-subs-topbar {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  margin-bottom: 20px !important;
+  flex-wrap: wrap !important;
+  gap: 16px !important;
+}
+
+.cppro-subs-heading {
+  font-size: 1.35rem !important;
+  font-weight: 700 !important;
+  color: var(--cppro-text-heading) !important;
+  margin: 0 !important;
+}
+.cppro-subs-heading span.cyan {
+  color: var(--cppro-cyan) !important;
+}
+
+.cppro-pill-tabs {
+  display: inline-flex !important;
+  align-items: center !important;
+  background: var(--cppro-card-bg) !important;
+  border: 1px solid var(--cppro-card-border) !important;
+  border-radius: 10px !important;
+  padding: 4px !important;
+  gap: 4px !important;
+}
+
+.cppro-pill-tabs a {
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 6px !important;
+  padding: 7px 16px !important;
+  border-radius: 7px !important;
+  font-size: 0.85rem !important;
+  font-weight: 600 !important;
+  color: var(--cppro-text-muted) !important;
+  text-decoration: none !important;
+  transition: all 0.15s !important;
+}
+
+.cppro-pill-tabs a:hover {
+  background: #1e293b !important;
+  color: #f8fafc !important;
+}
+
+.cppro-pill-tabs a.active {
+  background: #1e293b !important;
+  color: #f8fafc !important;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.3) !important;
+}
+
+/* Submissions Table & Exact CPPro Row */
+#submissions-table {
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 12px !important;
+}
+
+.submission-row {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  background: var(--cppro-card-bg) !important;
+  border: 1px solid var(--cppro-card-border) !important;
+  border-radius: 12px !important;
+  padding: 12px 18px !important;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.2) !important;
+  gap: 16px !important;
+  transition: border-color 0.15s, transform 0.15s !important;
+}
+.submission-row:hover {
+  border-color: #3b82f6 !important;
+  transform: translateY(-1px) !important;
+}
+
+/* Left Score Badge */
+.cppro-sub-badge {
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: center !important;
+  justify-content: center !important;
+  padding: 8px 14px !important;
+  border-radius: 8px !important;
+  min-width: 82px !important;
+  text-align: center !important;
+}
+.cppro-sub-badge.ac {
+  background: var(--cppro-green) !important;
+  color: #ffffff !important;
+}
+.cppro-sub-badge.wa {
+  background: var(--cppro-red) !important;
+  color: #ffffff !important;
+}
+.cppro-sub-badge.partial {
+  background: #eab308 !important;
+  color: #ffffff !important;
+}
+
+.cppro-sub-score {
+  font-size: 1rem !important;
+  font-weight: 800 !important;
+  line-height: 1.2 !important;
+}
+
+.cppro-sub-status {
+  font-size: 0.72rem !important;
+  font-weight: 700 !important;
+  opacity: 0.95 !important;
+  margin-top: 2px !important;
+}
+
+/* Center user & info */
+.cppro-sub-info {
+  flex: 1 !important;
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 4px !important;
+}
+
+.cppro-sub-user-row {
+  display: flex !important;
+  align-items: center !important;
+  gap: 8px !important;
+  flex-wrap: wrap !important;
+}
+
+.cppro-sub-user a {
+  color: var(--cppro-text-heading) !important;
+  font-weight: 700 !important;
+  font-size: 0.95rem !important;
+  text-decoration: none !important;
+}
+
+.cppro-sub-tag {
+  font-size: 0.72rem !important;
+  padding: 2px 7px !important;
+  border-radius: 4px !important;
+  font-weight: 600 !important;
+}
+.cppro-sub-tag.c-admin {
+  background: #1e293b !important;
+  color: #94a3b8 !important;
+  border: 1px solid #334155 !important;
+}
+.cppro-sub-tag.c-time {
+  color: var(--cppro-text-muted) !important;
+  background: transparent !important;
+}
+
+.cppro-sub-prob-row a {
+  color: var(--cppro-cyan) !important;
+  font-size: 0.88rem !important;
+  font-weight: 600 !important;
+  text-decoration: none !important;
+}
+
+/* Right execution metrics & action links */
+.cppro-sub-right {
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: flex-end !important;
+  gap: 6px !important;
+}
+
+.cppro-sub-metrics {
+  display: flex !important;
+  align-items: center !important;
+  gap: 10px !important;
+  font-size: 0.82rem !important;
+  color: var(--cppro-text-muted) !important;
+  font-weight: 600 !important;
+}
+
+.cppro-sub-actions {
+  display: flex !important;
+  align-items: center !important;
+  gap: 6px !important;
+}
+
+.act-btn {
+  background: #1e293b !important;
+  color: var(--cppro-cyan) !important;
+  padding: 3px 8px !important;
+  border-radius: 6px !important;
+  font-size: 0.78rem !important;
+  font-weight: 600 !important;
+  text-decoration: none !important;
+  transition: all 0.15s !important;
+}
+.act-btn:hover {
+  background: var(--cppro-primary) !important;
+  color: #ffffff !important;
+}
+
+/* Sidebar Filter Form Card */
+.right-sidebar .sidebox {
+  background: var(--cppro-card-bg) !important;
+  border: 1px solid var(--cppro-card-border) !important;
+  border-radius: 14px !important;
+  padding: 18px 20px !important;
+  margin-bottom: 16px !important;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.2) !important;
+}
+
+.right-sidebar .sidebox h3 {
+  font-size: 0.95rem !important;
+  font-weight: 700 !important;
+  color: var(--cppro-text-heading) !important;
+  margin: 0 0 16px 0 !important;
+  display: flex !important;
+  align-items: center !important;
+  gap: 8px !important;
+}
+
+.filter-form-group label {
+  font-size: 0.75rem !important;
+  font-weight: 700 !important;
+  color: var(--cppro-text-muted) !important;
+  text-transform: uppercase !important;
+  letter-spacing: 0.5px !important;
+  margin-bottom: 6px !important;
+  display: block !important;
+}
+
+.filter-form-group select, .filter-form-group input {
+  width: 100% !important;
+  background: #0f172a !important;
+  border: 1px solid var(--cppro-card-border) !important;
+  border-radius: 8px !important;
+  color: #f1f5f9 !important;
+  padding: 9px 12px !important;
+  font-size: 0.88rem !important;
+}
+
+.form-submit-group .action-btn {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  width: 100% !important;
+  background: var(--cppro-primary) !important;
+  color: #ffffff !important;
+  font-weight: 700 !important;
+  font-size: 0.9rem !important;
+  padding: 10px !important;
+  border-radius: 8px !important;
+  cursor: pointer !important;
+  border: none !important;
+  box-sizing: border-box !important;
+  transition: background 0.15s !important;
+}
+.form-submit-group .action-btn:hover {
+  background: var(--cppro-primary-hover) !important;
+}
+
+/* ============================================================
+   Problem Detail Page (Image 1)
+   ============================================================ */
+#common-content {
+  display: grid !important;
+  grid-template-columns: minmax(0, 1fr) 320px !important;
+  gap: 24px !important;
+  align-items: start !important;
+}
+
+#content-left {
+  order: 1 !important;
+  grid-column: 1 !important;
+  background: var(--cppro-card-bg) !important;
+  border: 1px solid var(--cppro-card-border) !important;
+  border-radius: 16px !important;
+  padding: 28px 32px !important;
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.25) !important;
+}
+
+#content-right {
+  order: 2 !important;
+  grid-column: 2 !important;
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 16px !important;
+  width: 100% !important;
+}
+
+.cppro-problem-header {
+  display: flex !important;
+  flex-wrap: wrap !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  gap: 12px !important;
+  padding-bottom: 20px !important;
+  margin-bottom: 24px !important;
+  border-bottom: 1px solid var(--cppro-card-border) !important;
+}
+
+.cppro-title-left {
+  display: flex !important;
+  align-items: center !important;
+  gap: 12px !important;
+}
+
+.cppro-radio-icon {
+  width: 16px !important;
+  height: 16px !important;
+  border: 2px solid #64748b !important;
+  border-radius: 50% !important;
+  display: inline-block !important;
+}
+
+.cppro-problem-title {
+  font-size: 1.35rem !important;
+  font-weight: 700 !important;
+  color: var(--cppro-text-heading) !important;
+  margin: 0 !important;
+}
+
+.cppro-pdf-btn {
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 6px !important;
+  color: #f87171 !important;
+  font-size: 0.85rem !important;
+  font-weight: 600 !important;
+  text-decoration: none !important;
+}
+
+.cppro-main-submit-btn {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 10px !important;
+  background: var(--cppro-primary) !important;
+  background-image: linear-gradient(135deg, #3b82f6 0%, #1d4ed8 100%) !important;
+  color: #ffffff !important;
+  font-size: 1rem !important;
+  font-weight: 700 !important;
+  padding: 13px 20px !important;
+  border-radius: 12px !important;
+  box-shadow: 0 4px 14px rgba(37, 99, 235, 0.4) !important;
+  text-decoration: none !important;
+  width: 100% !important;
+  box-sizing: border-box !important;
+  border: none !important;
+  cursor: pointer !important;
+}
+
+.cppro-side-card {
+  background: var(--cppro-card-bg) !important;
+  border: 1px solid var(--cppro-card-border) !important;
+  border-radius: 14px !important;
+  padding: 10px !important;
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 4px !important;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.2) !important;
+}
+
+.cppro-side-card a.cppro-menu-item {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  padding: 12px 14px !important;
+  border-radius: 8px !important;
+  color: var(--cppro-text-body) !important;
+  font-size: 0.9rem !important;
+  font-weight: 500 !important;
+  text-decoration: none !important;
+  transition: background 0.15s ease, color 0.15s ease !important;
+}
+
+.cppro-side-card a.cppro-menu-item:hover {
+  background: #1e293b !important;
+  color: var(--cppro-cyan) !important;
+}
+
+.cppro-menu-item .cppro-menu-left {
+  display: flex !important;
+  align-items: center !important;
+  gap: 12px !important;
+}
+
+.cppro-menu-item .cppro-menu-icon {
+  font-size: 1.05rem !important;
+  color: var(--cppro-text-muted) !important;
+  width: 18px !important;
+  text-align: center !important;
+}
+
+.cppro-meta-card {
+  background: var(--cppro-card-bg) !important;
+  border: 1px solid var(--cppro-card-border) !important;
+  border-radius: 14px !important;
+  padding: 18px 20px !important;
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 16px !important;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.2) !important;
+}
+
+.cppro-meta-row {
+  display: flex !important;
+  align-items: flex-start !important;
+  gap: 14px !important;
+  padding-bottom: 12px !important;
+  border-bottom: 1px solid #1e293b !important;
+}
+
+.cppro-meta-row:last-child {
+  border-bottom: none !important;
+  padding-bottom: 0 !important;
+}
+
+.cppro-meta-icon {
+  color: var(--cppro-text-muted) !important;
+  font-size: 1.05rem !important;
+  margin-top: 2px !important;
+}
+
+.cppro-meta-body {
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 2px !important;
+}
+
+.cppro-meta-label {
+  font-size: 0.72rem !important;
+  font-weight: 700 !important;
+  color: var(--cppro-text-muted) !important;
+  text-transform: uppercase !important;
+  letter-spacing: 0.6px !important;
+}
+
+.cppro-meta-val {
+  font-size: 0.92rem !important;
+  font-weight: 600 !important;
+  color: #f1f5f9 !important;
+}
+
+.cppro-meta-val.cyan {
+  color: var(--cppro-cyan) !important;
+}

@@ -1,0 +1,307 @@
+/* ============================================================
+   ADTWALF OJ — Premium layer v1 (2026-10-29)
+   Nâng cấp thị giác toàn diện: aurora background, brand gradient,
+   surface nổi khối, typography tinh chỉnh, medal hạng, dark parity.
+   Chỉ dùng gradient tĩnh + transition transform/opacity — không blur,
+   không animation loop (giữ nguyên hiệu năng từ playful-perf).
+   ============================================================ */
+
+/* ============ 1. Design tokens ============ */
+:root {
+  --pf-bg: #f2f6fd;
+  --pf-dot: #d8e3f6;
+  --pf-card: #ffffff;
+  --pf-card-2: #f7faff;
+  --pf-border: #e1e9f7;
+  --pf-border-2: #edf2fb;
+  --pf-text: #101c33;
+  --pf-body: #41506e;
+  --pf-muted: #7d8bab;
+  --pf-primary: #3b6cf6;
+  --pf-primary-deep: #274fd8;
+  --pf-green: #10a45c;
+  --pf-amber: #d98305;
+  --pf-rose: #e11d48;
+  --pf-purple: #7c3aed;
+  --pf-shadow: 0 1px 2px rgba(16, 26, 51, .05), 0 12px 30px -12px rgba(39, 79, 216, .18);
+  --pf-shadow-sm: 0 1px 2px rgba(16, 26, 51, .05), 0 6px 18px -8px rgba(39, 79, 216, .13);
+  --pf-radius: 20px;
+  --pf-grad-brand: linear-gradient(135deg, #4a6cf7 0%, #2f5ce8 48%, #6d4af0 100%);
+  --pf-grad-soft: linear-gradient(135deg, rgba(74, 108, 247, .09), rgba(109, 74, 240, .09));
+}
+
+/* ============ 2. Aurora canvas ============ */
+html {
+  background-color: #f2f6fd !important;
+  background-image:
+    radial-gradient(1100px 520px at 8% -8%, rgba(99, 102, 241, .10), transparent 62%),
+    radial-gradient(920px 480px at 100% 0%, rgba(14, 165, 233, .085), transparent 58%),
+    radial-gradient(900px 520px at 50% 108%, rgba(168, 85, 247, .06), transparent 62%),
+    radial-gradient(#d5e1f5 1.2px, transparent 1.2px) !important;
+  background-size: auto, auto, auto, 24px 24px !important;
+  background-attachment: scroll !important;
+  scrollbar-color: #c3d3ee transparent;
+}
+html.pf-dark {
+  background-color: #0a1120 !important;
+  background-image:
+    radial-gradient(1100px 520px at 8% -8%, rgba(74, 108, 247, .17), transparent 62%),
+    radial-gradient(920px 480px at 100% 0%, rgba(6, 182, 212, .11), transparent 58%),
+    radial-gradient(900px 520px at 50% 108%, rgba(139, 92, 246, .11), transparent 62%),
+    radial-gradient(#1b2742 1.2px, transparent 1.2px) !important;
+  background-size: auto, auto, auto, 24px 24px !important;
+  scrollbar-color: #2a3a5c transparent;
+}
+
+/* ============ 3. Typography ============ */
+h1, h2, h3, h4 { letter-spacing: -.02em !important; }
+.title-row { position: relative; padding-bottom: .15rem; }
+.title-row::after {
+  content: "";
+  display: block;
+  width: 54px;
+  height: 4px;
+  border-radius: 99px;
+  background: var(--pf-grad-brand);
+  margin-top: .55rem;
+  opacity: .9;
+}
+.blog-box h2.title a, .post-full .post-title, .contest-list-title { letter-spacing: -.015em; }
+
+/* ============ 4. Navbar ============ */
+#nav-container {
+  background: linear-gradient(180deg, #ffffff, #fbfdff) !important;
+  border: 1px solid rgba(203, 216, 240, .8) !important;
+  box-shadow:
+    0 1px 0 rgba(255, 255, 255, .95) inset,
+    0 0 0 1px rgba(99, 102, 241, .07),
+    0 18px 40px -22px rgba(24, 52, 150, .38) !important;
+}
+.cppro-nav-btn { transition: background .15s ease, color .15s ease, transform .15s ease !important; }
+.cppro-nav-btn.active {
+  background: var(--pf-grad-brand) !important;
+  box-shadow: 0 8px 18px -6px rgba(47, 92, 232, .55), inset 0 1px 0 rgba(255, 255, 255, .3) !important;
+}
+.adtwalf-brand > div:first-child {
+  background: linear-gradient(135deg, #4a6cf7, #7c3aed 55%, #06b6d4) !important;
+  box-shadow: 0 1px 0 rgba(255, 255, 255, .35) inset, 0 6px 16px -4px rgba(74, 108, 247, .55) !important;
+}
+.cppro-icon-btn, .navbar-icon { transition: background .15s ease, border-color .15s ease, transform .15s ease !important; }
+.cppro-icon-btn:hover, .navbar-icon:hover { border-color: #c7d7f8 !important; transform: translateY(-1px); }
+
+/* ============ 5. Buttons ============ */
+.action-btn, .btn, button[type="submit"].action-btn, .submit-btn, .pf-join {
+  background: var(--pf-grad-brand) !important;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, .28),
+    0 10px 22px -8px rgba(47, 92, 232, .5) !important;
+  transition: transform .14s ease, box-shadow .14s ease, filter .14s ease !important;
+}
+.action-btn:hover, .btn:hover, .submit-btn:hover {
+  filter: brightness(1.05);
+  transform: translateY(-1px);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, .3),
+    0 14px 28px -10px rgba(47, 92, 232, .6) !important;
+}
+.action-btn:active, .btn:active, .submit-btn:active { transform: translateY(0) scale(.98); }
+.pf-join { background: linear-gradient(135deg, #34d399, #0f9d58) !important; }
+
+/* ============ 6. Surfaces (cards) ============ */
+.pf-card, .post-full, .blog-box, .sidebox, .blog-sidebox.sidebox, .list-contest, .contest-list-page .list-contest {
+  background-color: var(--pf-card) !important;
+  background-image: linear-gradient(180deg, rgba(74, 108, 247, .035), rgba(74, 108, 247, 0) 130px) !important;
+  border: 1px solid var(--pf-border) !important;
+  box-shadow: var(--pf-shadow) !important;
+}
+.blog-box, .list-contest, .post-full { position: relative; }
+.blog-box::before, .post-full::before {
+  content: "";
+  position: absolute;
+  top: -1px;
+  left: 26px;
+  right: 26px;
+  height: 2px;
+  border-radius: 99px;
+  background: linear-gradient(90deg, transparent, rgba(74, 108, 247, .55), rgba(139, 92, 246, .55), transparent);
+  opacity: 0;
+  transition: opacity .2s ease;
+  pointer-events: none;
+}
+@media (hover: hover) {
+  .blog-box:hover::before, .post-full:hover::before { opacity: 1; }
+  .blog-box:hover, .contest-list-page .list-contest:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 2px 4px rgba(16, 26, 51, .04), 0 26px 50px -20px rgba(39, 79, 216, .30) !important;
+    border-color: rgba(139, 155, 235, .45) !important;
+  }
+}
+.pf-ico {
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .35), 0 6px 14px -5px rgba(37, 99, 235, .4) !important;
+}
+
+/* ============ 7. Tables ============ */
+table.table { border-radius: 18px !important; box-shadow: var(--pf-shadow-sm) !important; }
+table.table thead th {
+  background: linear-gradient(180deg, #f8faff, #eef4ff) !important;
+  color: #6b7da4 !important;
+  border-bottom: 1px solid #dde8f8 !important;
+  letter-spacing: .06em !important;
+}
+table.table tbody td { font-variant-numeric: tabular-nums; }
+table.table tbody tr:hover td { background: #f3f8ff !important; }
+#users-table tbody tr:nth-child(1) .rank-td,
+#users-table tbody tr:nth-child(2) .rank-td,
+#users-table tbody tr:nth-child(3) .rank-td { font-weight: 900 !important; font-size: .92rem !important; }
+.pf-lb-row .num, .pf-contest-row .info small { font-variant-numeric: tabular-nums; }
+.pf-lb-row .rk.gold, .pf-lb-row .rk.silver, .pf-lb-row .rk.bronze {
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  color: #fff !important;
+  font-size: .68rem;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .4), 0 3px 8px -2px rgba(15, 23, 42, .35);
+}
+.pf-lb-row .rk.gold { background: linear-gradient(135deg, #f7c948, #e09c00); }
+.pf-lb-row .rk.silver { background: linear-gradient(135deg, #cbd5e1, #94a3b8); }
+.pf-lb-row .rk.bronze { background: linear-gradient(135deg, #e0a176, #b46a3c); }
+.pf-lb-row:hover { background: #f4f8ff !important; }
+
+/* ============ 8. Pagination ============ */
+ul.pagination li a, .pagination a, .pagination span, .list-pages a {
+  transition: border-color .13s ease, color .13s ease, transform .13s ease !important;
+}
+ul.pagination li a:hover, .list-pages a:hover { transform: translateY(-1px); }
+ul.pagination li.active a, ul.pagination li.active-page a, .pagination .active {
+  background: var(--pf-grad-brand) !important;
+  box-shadow: 0 8px 18px -6px rgba(47, 92, 232, .5) !important;
+}
+
+/* ============ 9. Forms ============ */
+input[type="text"], input[type="search"], input[type="email"], input[type="password"],
+input[type="number"], input[type="url"], input[type="tel"], input:not([type]),
+select, textarea, .select2-selection {
+  background: #f7f9fd !important;
+  border-color: #dde6f5 !important;
+  border-radius: 12px !important;
+}
+input:focus, select:focus, textarea:focus, .select2-selection:focus,
+.select2-container--focus .select2-selection {
+  background: #fff !important;
+  border-color: #4a6cf7 !important;
+  box-shadow: 0 0 0 4px rgba(74, 108, 247, .15) !important;
+}
+.noUi-connect { background: var(--pf-grad-brand) !important; }
+
+/* ============ 10. Sidebar ============ */
+.sidebox > h3, .blog-sidebox.sidebox > h3 {
+  background: linear-gradient(135deg, #f0f5ff, #f5f0ff) !important;
+  border-bottom: 1px solid #e4ebf9 !important;
+}
+.pf-contest-row {
+  background: linear-gradient(180deg, #f8fcfa, #f4fbf7) !important;
+  border-color: #e4f3ea !important;
+}
+.pf-live i { filter: none !important; }
+
+/* ============ 11. Contest banner ============ */
+#banner.contest-banner {
+  background: linear-gradient(135deg, #2743d8 0%, #5b4ff0 55%, #8b5cf6 100%) !important;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, .25),
+    0 24px 48px -22px rgba(59, 60, 220, .55) !important;
+}
+#banner.contest-banner::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: radial-gradient(620px 220px at 82% -30%, rgba(255, 255, 255, .18), transparent 62%);
+  pointer-events: none;
+}
+
+/* ============ 12. Code blocks ============ */
+.content-description pre, pre {
+  border-radius: 14px !important;
+  background: #0c1526 !important;
+  border-color: #1c2a48 !important;
+  font-family: "Fira Code", ui-monospace, SFMono-Regular, Menlo, monospace !important;
+}
+.content-description code, code { background: #eaf1ff !important; color: #2b4fd8 !important; }
+
+/* ============ 13. Footer / scrollbar / focus ============ */
+footer { border-top: 1px solid var(--pf-border) !important; margin-top: 2.2rem !important; }
+::-webkit-scrollbar { width: 11px; height: 11px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg, #c9d7f0, #b3c6ea);
+  border-radius: 99px;
+  border: 2px solid #f2f6fd;
+}
+::-webkit-scrollbar-thumb:hover { background: #9fb8e4; }
+::selection { background: #cfe0ff; color: #101c33; }
+a:focus-visible, button:focus-visible, .action-btn:focus-visible {
+  outline: 2px solid rgba(74, 108, 247, .55);
+  outline-offset: 2px;
+}
+
+/* ============ 14. Dark mode parity ============ */
+html.pf-dark body { color: #c6d2ea !important; }
+html.pf-dark a { color: #8ab4ff; }
+html.pf-dark #nav-container {
+  background: linear-gradient(180deg, #16203a, #121b30) !important;
+  border-color: rgba(148, 163, 184, .14) !important;
+  box-shadow:
+    0 1px 0 rgba(255, 255, 255, .06) inset,
+    0 24px 48px -24px rgba(0, 0, 0, .65) !important;
+}
+html.pf-dark .pf-card,
+html.pf-dark .post-full,
+html.pf-dark .blog-box,
+html.pf-dark .sidebox,
+html.pf-dark .blog-sidebox.sidebox,
+html.pf-dark .list-contest {
+  background-color: #121b2e !important;
+  background-image: linear-gradient(180deg, rgba(96, 132, 255, .05), rgba(96, 132, 255, 0) 130px) !important;
+  border-color: #22304d !important;
+}
+html.pf-dark table.table { background: #121b2e !important; border-color: #22304d !important; }
+html.pf-dark table.table thead th {
+  background: linear-gradient(180deg, #182440, #141f36) !important;
+  color: #8fa2c3 !important;
+  border-bottom-color: #22304d !important;
+}
+html.pf-dark table.table tbody td { border-bottom-color: #1b2740 !important; color: #c6d2ea !important; }
+html.pf-dark table.table tbody tr:hover td { background: #18233d !important; }
+html.pf-dark input[type="text"], html.pf-dark input[type="search"], html.pf-dark input[type="email"],
+html.pf-dark input[type="password"], html.pf-dark input[type="number"], html.pf-dark input[type="url"],
+html.pf-dark input[type="tel"], html.pf-dark input:not([type]), html.pf-dark select, html.pf-dark textarea,
+html.pf-dark .select2-selection {
+  background: #101a2e !important;
+  border-color: #26344f !important;
+  color: #e6edfb !important;
+}
+html.pf-dark input:focus, html.pf-dark select:focus, html.pf-dark textarea:focus {
+  background: #0e1729 !important;
+  border-color: #5b8cff !important;
+  box-shadow: 0 0 0 4px rgba(96, 165, 250, .18) !important;
+}
+html.pf-dark .sidebox > h3, html.pf-dark .blog-sidebox.sidebox > h3 {
+  background: linear-gradient(135deg, #16213a, #1a1633) !important;
+  border-bottom-color: #22304d !important;
+}
+html.pf-dark .pf-contest-row { background: #0f1a2c !important; border-color: #1d2b45 !important; }
+html.pf-dark .pf-contest-row .info .name { color: #dbe6ff !important; }
+html.pf-dark .pf-lb-row:hover { background: #16213a !important; }
+html.pf-dark .left-sidebar-item:hover { background: #18233d !important; }
+html.pf-dark code { background: #1b2b4a !important; color: #9cc4ff !important; }
+html.pf-dark footer { border-top-color: #1c2740 !important; color: #7d8aa8 !important; }
+html.pf-dark ::-webkit-scrollbar-thumb { background: #2a3a5c; border-color: #0a1120; }
+html.pf-dark ::-webkit-scrollbar-thumb:hover { background: #36496f; }
+html.pf-dark ::selection { background: #2c4a8a; color: #f1f5ff; }
+html.pf-dark ul.pagination li a, html.pf-dark .pagination a, html.pf-dark .pagination span {
+  background: #121b2e !important;
+  border-color: #22304d !important;
+  color: #a9bde0 !important;
+}
+html.pf-dark ul.pagination li.active a { color: #fff !important; border-color: transparent !important; }

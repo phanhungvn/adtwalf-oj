@@ -1,55 +1,15 @@
 {% extends "blog/list.html" %}
 {% set middle_right_class = 'feed-drawer-layout home-feed-layout' %}
-{% block before_posts %}
-  {% if i18n_config.home_page_top %}
-    {{ render_django(i18n_config.home_page_top, request=request, user_count=user_count, problem_count=problem_count, submission_count=submission_count, language_count=language_count, perms=perms) }}
-  {% endif %}
+
+{% block three_col_media %}
+  {{ super() }}
+  
+  {% if use_darkmode %}<script>document.documentElement.classList.add('pf-dark');</script>{% endif %}
 {% endblock %}
 
-{% block left_sidebar %}
-  <div class="left-sidebar {% if request.user.is_authenticated %}home-sidebar-loggedin{% endif %}">
-    {% if request.user.is_authenticated %}
-      {% if recent_organizations %}
-        <div class="left-sidebar-header">{{ _('Recent groups') }}</div>
-        {% for org in recent_organizations %}
-          <a class="left-sidebar-item" href="{{ url('organization_home', org.pk, org.slug) }}">
-            {% if org.get_organization_image_url() %}
-              <img class="org-logo user-img" loading="lazy" src="{{ org.get_organization_image_url() }}">
-            {% else %}
-              <img class="org-logo" loading="lazy" src="{{ static('icons/icon.svg') }}">
-            {% endif %}
-            <span class="sidebar-text">{{ org.name }}</span>
-          </a>
-        {% endfor %}
-      {% endif %}
-      {% if my_organizations %}
-        <div class="left-sidebar-header">{{ _('My groups') }}</div>
-        {% for org in my_organizations %}
-          <a class="left-sidebar-item" href="{{ url('organization_home', org.pk, org.slug) }}">
-            {% if org.get_organization_image_url() %}
-              <img class="org-logo user-img" loading="lazy" src="{{ org.get_organization_image_url() }}">
-            {% else %}
-              <img class="org-logo" loading="lazy" src="{{ static('icons/icon.svg') }}">
-            {% endif %}
-            <span class="sidebar-text">{{ org.name }}</span>
-          </a>
-        {% endfor %}
-      {% endif %}
-      <a class="left-sidebar-item" href="{{ url('organization_list') }}">
-        <span class="sidebar-icon"><i class="fa fa-compass"></i></span>
-        <span class="sidebar-text">{{ _('Explore groups') }}</span>
-      </a>
-    {% else %}
-      {{ make_tab_item('about', 'fa fa-info-circle', url('about'), _('About')) }}
-      {{ make_tab_item('problems', 'fa fa-puzzle-piece', url('problem_list'), _('Problems')) }}
-      {{ make_tab_item('contests', 'fa fa-trophy', url('contest_list'), _('Contests')) }}
-      {{ make_tab_item('courses', 'fa fa-book', url('course_list'), _('Courses')) }}
-      {{ make_tab_item('groups', 'fa fa-building-columns', url('organization_list'), _('Groups')) }}
-    {% endif %}
-  </div>
-{% endblock %}
+{% block before_posts %}{% endblock %}
+{% block left_sidebar %}{% endblock %}
 
-{# Simplified homepage: no tabs, no sort dropdown, just the feed #}
 {% block js_media %}
   {% include "comments/editor-libs-js.html" %}
   {% include "actionbar/media-js.html" %}
@@ -57,53 +17,72 @@
   {% include "feed/mobile-sidebar-js.html" %}
   <script type="text/javascript">
     $(function () {
-      $('.time-remaining').each(function () {
-        count_down($(this));
-      });
+      $('.time-remaining').each(function () { count_down($(this)); });
     });
   </script>
 {% endblock %}
 
 {% block right_sidebar %}
-  <button id="home-sidebar-toggle" class="feed-sidebar-toggle home-sidebar-toggle" type="button"
-          aria-controls="home-feed-sidebar" aria-expanded="false"
-          aria-label="{{ _('Open sidebar') }}" title="{{ _('Open sidebar') }}">
-    <i class="fa fa-chevron-left" aria-hidden="true"></i>
-  </button>
-  <button id="home-sidebar-backdrop" class="feed-sidebar-backdrop home-sidebar-backdrop" type="button"
-          aria-label="{{ _('Close sidebar') }}"></button>
   <aside id="home-feed-sidebar" class="right-sidebar feed-right-sidebar home-feed-sidebar">
-    <button id="home-sidebar-close" class="feed-sidebar-close home-sidebar-close" type="button">
-      <i class="fa fa-chevron-right" aria-hidden="true"></i>{{ _('Close sidebar') }}
-    </button>
-    {% include 'profile-table.html' %}
-    {% include 'contests-countdown.html' %}
-    {% include 'top-users.html' %}
+    {% include 'home/right-judges.html' %}
+    {% include 'home/right-contests.html' %}
+    {% include 'home/right-leaderboard.html' %}
   </aside>
 {% endblock %}
 
 {% block middle_content %}
-  {% if feed_items %}
-    {% include "home/feed-content.html" %}
-  {% else %}
-    {% include "blog/content.html" %}
-  {% endif %}
+  <div class="pf-wrap">
+    <section class="pf-hero">
+      <div class="pf-hero-inner">
+        <span class="pf-hero-eyebrow"><i class="fa fa-bolt"></i> ADTWALF · Competitive Arena</span>
+        <h1 class="pf-hero-title">Nâng tầm tư duy lập trình cùng ADTWALF</h1>
+        <p class="pf-hero-sub">
+          Hơn một nghìn bài luyện thuật toán, kỳ thi xếp hạng và hệ thống chấm bài tự động 24/7 —
+          tất cả trong một đấu trường dành cho học sinh Việt Nam.
+        </p>
+        <div class="pf-hero-actions">
+          <a class="pf-hero-btn solid" href="{{ url('problem_list') }}"><i class="fa fa-code"></i> Luyện bài ngay</a>
+          <a class="pf-hero-btn ghost" href="{{ url('contest_list') }}"><i class="fa fa-trophy"></i> Xem kỳ thi</a>
+        </div>
+        {% if home_stats %}
+          <div class="pf-hero-stats">
+            <div class="pf-hero-stat"><b>{{ home_stats.problems }}</b><span>Bài tập</span></div>
+            <div class="pf-hero-stat"><b>{{ home_stats.users }}</b><span>Thành viên</span></div>
+            <div class="pf-hero-stat"><b>{{ home_stats.submissions }}</b><span>Bài nộp</span></div>
+          </div>
+        {% endif %}
+      </div>
+      <div class="pf-hero-code" aria-hidden="true">
+        <div class="pf-code-head"><i></i><i></i><i></i><em>solution.cpp</em></div>
+        <pre><span class="tok-c">// ADTWALF Online Judge</span>
+<span class="tok-k">#include</span> <span class="tok-s">&lt;bits/stdc++.h&gt;</span>
+<span class="tok-k">using</span> namespace std;
+
+<span class="tok-k">int</span> <span class="tok-f">main</span>() {
+  ios::sync_with_stdio(<span class="tok-k">false</span>);
+  cin.tie(<span class="tok-k">nullptr</span>);
+  <span class="tok-k">return</span> <span class="tok-s">0</span>;
+}</pre>
+        <div class="pf-hero-verdict"><i class="fa fa-circle-check"></i> Accepted · 0.03s · 2.1 MB</div>
+      </div>
+    </section>
+    <nav class="pf-quicklinks" aria-label="Truy cập nhanh">
+      <a class="pf-quicklink" href="{{ url('problem_list') }}"><i class="fa fa-list-check"></i> Bài tập</a>
+      <a class="pf-quicklink" href="{{ url('contest_list') }}"><i class="fa fa-trophy"></i> Kỳ thi</a>
+      <a class="pf-quicklink" href="{{ url('user_list') }}"><i class="fa fa-ranking-star"></i> Bảng xếp hạng</a>
+      <a class="pf-quicklink" href="{{ url('all_submissions') }}"><i class="fa fa-code"></i> Bài nộp</a>
+      <a class="pf-quicklink" href="{{ url('problem_random') }}"><i class="fa fa-shuffle"></i> Bài ngẫu nhiên</a>
+    </nav>
+    {% if feed_items %}
+      {% include "home/feed-content.html" %}
+    {% else %}
+      {% include "blog/content.html" %}
+    {% endif %}
+  </div>
 {% endblock %}
 
 {% block meta %}
   {% if i18n_config.meta_description %}
     <meta name="description" content="{{ i18n_config['meta_description'] }}">
   {% endif %}
-  <script type="application/ld+json">
-    {
-      "@context": "https://schema.org",
-      "@type": "WebSite",
-      "url": "{{ DMOJ_SCHEME }}://{{ site.domain }}/",
-      "potentialAction": {
-        "@type": "SearchAction",
-        "target": "{{ DMOJ_SCHEME }}://{{ site.domain }}/problems/?search={search_term_string}",
-        "query-input": "required name=search_term_string"
-      }
-    }
-  </script>
 {% endblock %}

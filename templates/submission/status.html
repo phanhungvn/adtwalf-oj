@@ -106,6 +106,25 @@
       return submissionResultJsonRequest;
     }
 
+    function truncateTokens(text, maxTokens) {
+      if (!text || typeof text !== 'string') return text;
+      var re = /\S+/g;
+      var count = 0;
+      var lastIndex = 0;
+      var match;
+      while ((match = re.exec(text)) !== null) {
+        count++;
+        if (count === maxTokens) {
+          lastIndex = re.lastIndex;
+          break;
+        }
+      }
+      if (count >= maxTokens && lastIndex < text.trimEnd().length) {
+        return text.substring(0, lastIndex) + '\n...';
+      }
+      return text;
+    }
+
     function render_case_detail($container, caseData) {
       function addBlock(label, value, alwaysShow) {
         if (!alwaysShow && (value === undefined || value === null || value === '')) {
@@ -114,7 +133,8 @@
         if (label) {
           $('<strong>').text(label).appendTo($container);
         }
-        $('<pre>').addClass('case-output').text(value || '').appendTo($container);
+        var displayValue = truncateTokens(value || '', 100);
+        $('<pre>').addClass('case-output').text(displayValue).appendTo($container);
       }
 
       $container.empty();
@@ -265,22 +285,28 @@
 {% block body %}
   <div style="clear: both"></div>
   <br>
-  <div style="width: fit-content;">
+  <div class="adt-submission-action-bar">
     {% if request.profile == submission.user or perms.judge.resubmit_other %}
-      <div class="link-row"><a href="{{ url('problem_submit', submission.problem.code, submission.id) }}">
-        <i class="fa fa-upload"></i>{{ _('Resubmit') }}</a></div>
+      <a href="{{ url('problem_submit', submission.problem.code, submission.id) }}" class="adt-resubmit-btn">
+        <i class="fa fa-redo-alt"></i>
+        <span>{{ _('Nộp lại bài giải') }}</span>
+      </a>
     {% endif %}
     {% if perms.judge.rejudge_submission %}
-      <div class="link-row">
-        <form action="{{ url('submission_rejudge') }}" method="post">
-          {% csrf_token %}
-          <a href="#" onclick="parentNode.submit()">
-            <i class="fa fa-rotate-right"></i>{{ _('Rejudge') }}</a>
-          <input type="hidden" name="id" value="{{ submission.id }}">
-          <input type="hidden" name="path" value="{{ url('submission_status', submission.id) }}">
-        </form>
-      </div>
+      <form action="{{ url('submission_rejudge') }}" method="post" style="display: inline-block; margin: 0;">
+        {% csrf_token %}
+        <button type="submit" class="adt-rejudge-btn">
+          <i class="fa fa-sync-alt"></i>
+          <span>{{ _('Chấm lại bài') }}</span>
+        </button>
+        <input type="hidden" name="id" value="{{ submission.id }}">
+        <input type="hidden" name="path" value="{{ url('submission_status', submission.id) }}">
+      </form>
     {% endif %}
+    <a href="{{ url('problem_detail', submission.problem.code) }}" class="adt-back-prob-btn">
+      <i class="fa fa-book-open"></i>
+      <span>{{ _('Xem lại đề bài') }}</span>
+    </a>
   </div>
 
   <br>

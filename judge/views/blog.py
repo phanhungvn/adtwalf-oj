@@ -1,5 +1,7 @@
 from django.contrib import messages
+from django.contrib.auth import get_user_model
 from django.contrib.auth.mixins import LoginRequiredMixin
+from django.core.cache import cache
 from django.http import Http404
 from django.shortcuts import render
 from django.urls import reverse
@@ -13,7 +15,7 @@ from django.views.generic.detail import SingleObjectMixin
 from reversion import revisions
 
 from judge.forms import BlogPostEditForm
-from judge.models import BlogPost
+from judge.models import BlogPost, Problem, Submission
 from judge.utils.feed import build_home_feed
 from judge.utils.views import TitleMixin, generic_message
 from judge.views.bookmark import BookMarkDetailView
@@ -68,6 +70,18 @@ class PostList(HomeFeedView):
             self.feed_content_template_name = "blog/content.html"
         return super().get(request, *args, **kwargs)
 
+    @staticmethod
+    def get_home_stats():
+        stats = cache.get("home_stats_v1")
+        if stats is None:
+            stats = {
+                "problems": Problem.objects.filter(is_public=True, is_organization_private=False).count(),
+                "users": get_user_model().objects.filter(is_active=True).count(),
+                "submissions": Submission.objects.count(),
+            }
+            cache.set("home_stats_v1", stats, 300)
+        return stats
+
     def get_queryset(self):
         """Queryset for logged-out users (simple post pagination)."""
         queryset = BlogPost.objects.filter(
@@ -82,6 +96,7 @@ class PostList(HomeFeedView):
         context["title"] = self.title or _("Home")
         context["page_type"] = "blog"
         context["show_organization_private_icon"] = True
+        context["home_stats"] = self.get_home_stats()
 
         # For logged-in users: use pre-built feed result
         if hasattr(self, "feed_result") and self.feed_result:

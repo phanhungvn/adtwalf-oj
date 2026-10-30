@@ -218,6 +218,43 @@ hr { border: none !important; border-top: 1px solid var(--pf-border) !important;
 }
 .dropdown-item { padding: .55rem .9rem !important; font-size: .86rem !important; color: var(--pf-body) !important; }
 .dropdown-item:hover { background: #eef3ff !important; }
+#userlink_dropdown.dropdown {
+  min-width: 195px !important;
+  padding: 6px !important;
+  border-radius: 16px !important;
+  box-shadow: 0 12px 36px rgba(0, 0, 0, 0.15) !important;
+}
+#userlink_dropdown a {
+  text-decoration: none !important;
+  display: block !important;
+}
+#userlink_dropdown .dropdown-item {
+  display: flex !important;
+  align-items: center !important;
+  gap: 10px !important;
+  padding: 8px 12px !important;
+  font-size: 0.88rem !important;
+  font-weight: 600 !important;
+  border-top: none !important;
+  border-radius: 10px !important;
+  white-space: nowrap !important;
+  transition: all 0.15s ease !important;
+}
+#userlink_dropdown .dropdown-item i {
+  width: 18px !important;
+  text-align: center !important;
+  font-size: 0.95rem !important;
+  opacity: 0.85;
+}
+#userlink_dropdown .dropdown-item:hover {
+  background: #edf4ff !important;
+  color: #2563eb !important;
+  transform: translateX(2px);
+}
+#userlink_dropdown .dropdown-item:hover i {
+  opacity: 1;
+  color: #2563eb !important;
+}
 #nav-list .nav-icon-link::after, #nav-list .nav-icon-link::before { display: none !important; content: none !important; }
 
 /* ---------- page layout ---------- */
@@ -318,6 +355,88 @@ hr { border: none !important; border-top: 1px solid var(--pf-border) !important;
   box-shadow: 0 5px 14px rgba(47, 123, 255, .28);
 }
 .left-sidebar-item .sidebar-icon { width: 18px; text-align: center; font-size: .92rem; opacity: .95; }
+
+
+/* ========================================
+   SIDEBAR TAB ICON COLORS (per tab type)
+   Light mode: icon + text color per tab
+   ======================================== */
+
+/* Thông tin / Info / Detail */
+.left-sidebar-item.tab-detail:not(.active) .sidebar-icon,
+.left-sidebar-item.tab-info:not(.active) .sidebar-icon { color: #3b82f6; }
+
+/* Bài tập / Problems */
+.left-sidebar-item.tab-problems:not(.active) .sidebar-icon { color: #f59e0b; }
+
+/* Bài nộp / Submissions / Code */
+.left-sidebar-item.tab-submissions:not(.active) .sidebar-icon { color: #10b981; }
+
+/* Bảng xếp hạng / Rankings */
+.left-sidebar-item.tab-ranking:not(.active) .sidebar-icon,
+.left-sidebar-item.tab-final_ranking:not(.active) .sidebar-icon { color: #f59e0b; }
+
+/* Lần tham gia / Participation */
+.left-sidebar-item.tab-participation:not(.active) .sidebar-icon { color: #8b5cf6; }
+
+/* Thống kê / Statistics */
+.left-sidebar-item.tab-stats:not(.active) .sidebar-icon { color: #06b6d4; }
+
+/* Nhân bản / Clone */
+.left-sidebar-item.tab-clone:not(.active) .sidebar-icon { color: #6366f1; }
+
+/* Chỉnh sửa / Edit */
+.left-sidebar-item.tab-edit:not(.active) .sidebar-icon { color: #f97316; }
+
+/* Lịch sử / History/Log */
+.left-sidebar-item.tab-log:not(.active) .sidebar-icon { color: #64748b; }
+
+/* Xem xét / Review */
+.left-sidebar-item.tab-review:not(.active) .sidebar-icon { color: #22c55e; }
+
+/* Admin */
+.left-sidebar-item.tab-admin:not(.active) .sidebar-icon { color: #ef4444; }
+
+/* MOSS */
+.left-sidebar-item.tab-moss:not(.active) .sidebar-icon { color: #dc2626; }
+
+/* Resolver */
+.left-sidebar-item.tab-resolver:not(.active) .sidebar-icon { color: #0ea5e9; }
+
+/* ==============================
+   DARK MODE sidebar icon colors
+   ============================== */
+html.pf-dark .left-sidebar-item.tab-detail:not(.active) .sidebar-icon,
+html.pf-dark .left-sidebar-item.tab-info:not(.active) .sidebar-icon { color: #60a5fa; }
+
+html.pf-dark .left-sidebar-item.tab-problems:not(.active) .sidebar-icon { color: #fbbf24; }
+
+html.pf-dark .left-sidebar-item.tab-submissions:not(.active) .sidebar-icon { color: #34d399; }
+
+html.pf-dark .left-sidebar-item.tab-ranking:not(.active) .sidebar-icon,
+html.pf-dark .left-sidebar-item.tab-final_ranking:not(.active) .sidebar-icon { color: #fbbf24; }
+
+html.pf-dark .left-sidebar-item.tab-participation:not(.active) .sidebar-icon { color: #a78bfa; }
+
+html.pf-dark .left-sidebar-item.tab-stats:not(.active) .sidebar-icon { color: #22d3ee; }
+
+html.pf-dark .left-sidebar-item.tab-clone:not(.active) .sidebar-icon { color: #818cf8; }
+
+html.pf-dark .left-sidebar-item.tab-edit:not(.active) .sidebar-icon { color: #fb923c; }
+
+html.pf-dark .left-sidebar-item.tab-log:not(.active) .sidebar-icon { color: #94a3b8; }
+
+html.pf-dark .left-sidebar-item.tab-review:not(.active) .sidebar-icon { color: #4ade80; }
+
+html.pf-dark .left-sidebar-item.tab-admin:not(.active) .sidebar-icon { color: #f87171; }
+
+html.pf-dark .left-sidebar-item.tab-moss:not(.active) .sidebar-icon { color: #fca5a5; }
+
+html.pf-dark .left-sidebar-item.tab-resolver:not(.active) .sidebar-icon { color: #38bdf8; }
+
+/* Icon size: slightly larger for visual clarity */
+.left-sidebar-item .sidebar-icon i { font-size: 1rem !important; transition: color .15s; }
+.left-sidebar-item:not(.active):hover .sidebar-icon i { filter: brightness(1.15); }
 
 /* ---------- surfaces ---------- */
 .pf-card,
@@ -1375,6 +1494,22 @@ html.pf-dark .cppro-btn-signup { background: linear-gradient(135deg, #4a8dff, #2
 html.pf-dark .dropdown { background: #182136 !important; border-color: #2a3752 !important; }
 html.pf-dark .dropdown-item { color: #c5d2ea !important; }
 html.pf-dark .dropdown-item:hover { background: #222e48 !important; }
+html.pf-dark #userlink_dropdown.dropdown {
+  background: #182236 !important;
+  border-color: #263550 !important;
+  box-shadow: 0 12px 36px rgba(0, 0, 0, 0.45) !important;
+}
+html.pf-dark #userlink_dropdown .dropdown-item {
+  color: #cbd5e1 !important;
+  border-top: none !important;
+}
+html.pf-dark #userlink_dropdown .dropdown-item:hover {
+  background: #22314e !important;
+  color: #60a5fa !important;
+}
+html.pf-dark #userlink_dropdown .dropdown-item:hover i {
+  color: #60a5fa !important;
+}
 
 html.pf-dark .pf-card, html.pf-dark .post-full, html.pf-dark .blog-box,
 html.pf-dark .blog-sidebox.sidebox, html.pf-dark .sidebox, html.pf-dark .list-contest,

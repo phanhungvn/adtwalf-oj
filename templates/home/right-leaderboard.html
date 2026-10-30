@@ -1,0 +1,21 @@
+{% if top_rated or top_scorer %}
+<section class="pf-card">
+  <div class="pf-card-head">
+    <span class="pf-ico purple"><i class="fa fa-chart-column"></i></span>
+    <h3>{{ _('Leaderboard') }}</h3>
+    <a class="pf-link" href="{{ url('user_list') }}">{{ _('View all') }} &rsaquo;</a>
+  </div>
+  {% set lb = top_rated or top_scorer %}
+  {% for user in lb[:5] %}
+    <div class="pf-lb-row">
+      {% if loop.index == 1 %}<span class="rk gold"><i class="fa fa-crown"></i></span>
+      {% elif loop.index == 2 %}<span class="rk silver"><i class="fa fa-medal"></i></span>
+      {% elif loop.index == 3 %}<span class="rk bronze"><i class="fa fa-medal"></i></span>
+      {% else %}<span class="rk">#{{ loop.index }}</span>{% endif %}
+      <img class="user-img" src="{{ gravatar(user.id, 64) }}" loading="lazy" alt="">
+      <div class="who">{{ link_user(user) }}</div>
+      <div class="num">{{ user.rating or (user.performance_points|floatformat(0) if user.performance_points is defined else '_') }}<small>{{ (user.performance_points|floatformat(0) if user.performance_points is defined else '') + ' ' + _('points') if user.performance_points is defined else '' }}</small></div>
+    </div>
+  {% endfor %}
+</section>
+{% endif %}

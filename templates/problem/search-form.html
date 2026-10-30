@@ -1,33 +1,37 @@
-<div class="sidebox">
-  <h3 class="colored-text"><i class="fa fa-search"></i>{{ _('Problem search') }}</h3>
+<section class="pf-card">
+  <div class="pf-card-head">
+    <span class="pf-ico purple"><i class="fa fa-filter"></i></span>
+    <h3>{{ _('Problem search') }}</h3>
+  </div>
   <div class="sidebox-content">
     <form id="filter-form" name="form" action="" method="get">
-      <div>
+      <div class="pf-filter-group">
         <input id="search" type="text" name="search" value="{{ search_query or '' }}"
+               class="pf-input-search"
                placeholder="{{ _('Search problems...') }}">
       </div>
       {% if request.user.is_authenticated %}
-        <div>
+        <div class="pf-checkbox-row">
           <input id="hide_solved" type="checkbox" name="hide_solved" value="1"
                  {% if hide_solved %}checked{% endif %}>
           <label for="hide_solved">{{ _('Hide solved problems') }}</label>
         </div>
       {% endif %}
-      <div>
+      <div class="pf-checkbox-row">
         <input id="show_types" type="checkbox" name="show_types" value="1"
                {% if show_types %} checked{% endif %}>
         <label for="show_types">{{ _('Show problem types') }}</label>
       </div>
       {% if has_show_editorial_option %}
-        <div>
+        <div class="pf-checkbox-row">
           <input id="show_editorial" type="checkbox" name="show_editorial" value="1"
                  {% if show_editorial %} checked{% endif %}>
           <label for="show_editorial">{{ _('Show editorial') }}</label>
         </div>
       {% endif %}
       {% if organizations %}
-        <div class="filter-form-group">
-          <label class="bold-text margin-label" for="type"><i class="non-italics">{{ _('Group') }}</i></label>
+        <div class="pf-filter-group">
+          <label class="pf-group-label" for="search-org">{{ _('Group') }}</label>
           <select id="search-org" name="orgs" multiple>
             {% for org in organizations %}
               <option value="{{ org.id }}"{% if org.id in org_query %} selected{% endif %}>
@@ -37,8 +41,8 @@
           </select>
         </div>
       {% endif %}
-      <div class="filter-form-group">
-        <label class="bold-text margin-label" for="search-author"><i class="non-italics">{{ _('Author') }}</i></label>
+      <div class="pf-filter-group">
+        <label class="pf-group-label" for="search-author">{{ _('Author') }}</label>
         <select id="search-author" name="authors" multiple>
           {% for author in author_query %}
             <option value="{{ author.id }}" selected>
@@ -48,8 +52,8 @@
         </select>
       </div>
       {% if show_types %}
-        <div class="filter-form-group">
-          <label class="bold-text margin-label" for="type"><i class="non-italics">{{ _('Problem types') }}</i></label>
+        <div class="pf-filter-group">
+          <label class="pf-group-label" for="types">{{ _('Problem types') }}</label>
           <select id="types" name="type" multiple>
             {% for type in problem_types %}
               <option value="{{ type.id }}"{% if type.id in selected_types %} selected{% endif %}>
@@ -59,8 +63,8 @@
           </select>
         </div>
       {% endif %}
-      <div class="filter-form-group">
-        <label class="bold-text margin-label" for="category"><i class="non-italics">{{ _('Category') }}</i></label>
+      <div class="pf-filter-group">
+        <label class="pf-group-label" for="category">{{ _('Category') }}</label>
         <select id="category" name="category">
           {% if category %}
             <option value="" selected="selected">{{ _('All') }}</option>
@@ -75,17 +79,17 @@
         </select>
       </div>
       {% if point_values %}
-        <div class="filter-form-group">
-          <div class="bold-text margin-label" class="form-label">{{ _('Point range') }}</div>
+        <div class="pf-filter-group">
+          <label class="pf-group-label">{{ _('Point range') }}</label>
           <div id="point-slider"></div>
         </div>
       {% endif %}
       <input id="point-start" type="hidden" name="point_start" {% if point_start and point_start != point_values.min %}value="{{ point_start }}"{% else %}disabled{% endif %}>
       <input id="point-end" type="hidden" name="point_end" {% if point_end and point_end != point_values.max %}value="{{ point_end }}"{% else %}disabled{% endif %}>
-      <div class="form-submit-group">
-        <button id="go" type="submit" class="action-btn">{{ _('Apply') }}</button>
-        <button id="random" type="button" class="action-btn">{{ _('Random') }}</button>
+      <div class="pf-btn-row">
+        <button id="go" type="submit" class="pf-btn-apply"><i class="fa fa-check"></i> {{ _('Apply') }}</button>
+        <button id="random" type="button" class="pf-btn-random"><i class="fa fa-dice"></i> {{ _('Random') }}</button>
       </div>
     </form>
   </div>
-</div>
+</section>

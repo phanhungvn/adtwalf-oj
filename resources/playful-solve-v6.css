@@ -1,0 +1,970 @@
+/* ==========================================================================
+   CPPRO-INSPIRED ULTRA MODERN PLAYFUL SOLVE V4
+   Full CSS Implementation for Problem Detail, Submit, and Submissions List
+   ========================================================================== */
+
+/* 1. Global Page Background & Canvas */
+html:not(.pf-dark), html:not(.pf-dark) body {
+  background-color: #f2f5fb !important;
+  background-image: radial-gradient(#d7e1f5 1.3px, transparent 1.3px) !important;
+  background-size: 22px 22px !important;
+  background-attachment: fixed !important;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif !important;
+}
+
+html.pf-dark, html.pf-dark body {
+  background-color: #0b111e !important;
+  background-image: radial-gradient(#1f293d 1.3px, transparent 1.3px) !important;
+  background-size: 22px 22px !important;
+  background-attachment: fixed !important;
+  color: #e2e8f0 !important;
+}
+
+/* 2. Container Unification */
+main#content,
+main#content.wrapper,
+#content.wrapper,
+#content {
+  background: transparent !important;
+  box-shadow: none !important;
+  border: none !important;
+  max-width: 1440px !important;
+  margin: 0 auto 50px !important;
+  padding: 10px 20px 40px !important;
+  width: 100% !important;
+  box-sizing: border-box !important;
+}
+
+#common-content {
+  display: grid !important;
+  grid-template-columns: 1fr 340px !important;
+  gap: 24px !important;
+  align-items: start !important;
+}
+
+@media (max-width: 1024px) {
+  #common-content {
+    grid-template-columns: 1fr !important;
+  }
+}
+
+/* Explicit order: left statement first, right sidebar second */
+#content-left.split-common-content,
+#content-left {
+  order: 1 !important;
+  grid-column: 1 !important;
+  min-width: 0 !important;
+  width: 100% !important;
+}
+
+#content-right.problem-content-right,
+#content-right {
+  order: 2 !important;
+  grid-column: 2 !important;
+  width: 340px !important;
+  min-width: 340px !important;
+  max-width: 340px !important;
+}
+
+@media (max-width: 1024px) {
+  #content-right.problem-content-right,
+  #content-right {
+    grid-column: 1 !important;
+    width: 100% !important;
+    min-width: 100% !important;
+    max-width: 100% !important;
+  }
+}
+
+/* 3. Problem Detail Main Card (Left) */
+#content-left .content-description.screen {
+  background: #ffffff !important;
+  border: 1.5px solid #eef2f6 !important;
+  border-radius: 20px !important;
+  padding: 2.2rem 2.6rem !important;
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.04) !important;
+  margin-bottom: 2rem !important;
+}
+
+html.pf-dark #content-left .content-description.screen {
+  background: #111827 !important;
+  border-color: #1f2a3f !important;
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.35) !important;
+  color: #e2e8f0 !important;
+}
+
+/* Hide legacy title and legacy colored specs box */
+.problem-title,
+#problem-title,
+.new-problem-info {
+  display: none !important;
+}
+
+/* CPPro Modern Clean Header */
+.cppro-problem-header {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  flex-wrap: wrap !important;
+  gap: 14px !important;
+  padding-bottom: 1.5rem !important;
+  margin-bottom: 1.8rem !important;
+  border-bottom: 1px solid #f1f5f9 !important;
+}
+
+html.pf-dark .cppro-problem-header {
+  border-bottom-color: #1f2a3f !important;
+}
+
+.cppro-header-left {
+  display: flex !important;
+  align-items: center !important;
+  gap: 14px !important;
+  flex-wrap: wrap !important;
+}
+
+.cppro-problem-title {
+  margin: 0 !important;
+  font-size: 1.65rem !important;
+  font-weight: 800 !important;
+  color: #0f172a !important;
+  letter-spacing: -0.02em !important;
+}
+
+html.pf-dark .cppro-problem-title {
+  color: #f1f5f9 !important;
+}
+
+.cppro-fileio-badge {
+  background: #fffbeb !important;
+  color: #b45309 !important;
+  border: 1px solid #fef3c7 !important;
+  padding: 5px 12px !important;
+  border-radius: 8px !important;
+  font-size: 0.82rem !important;
+  font-weight: 700 !important;
+  font-family: ui-monospace, SFMono-Regular, monospace !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 6px !important;
+}
+
+html.pf-dark .cppro-fileio-badge {
+  background: #2d2208 !important;
+  color: #fcd34d !important;
+  border-color: #45340a !important;
+}
+
+.cppro-pdf-btn {
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 6px !important;
+  color: #ef4444 !important;
+  font-weight: 700 !important;
+  font-size: 0.88rem !important;
+  text-decoration: none !important;
+  transition: all 0.2s ease !important;
+  padding: 6px 12px !important;
+  border-radius: 8px !important;
+}
+
+.cppro-pdf-btn:hover {
+  background: #fef2f2 !important;
+}
+
+html.pf-dark .cppro-pdf-btn:hover {
+  background: #2a151b !important;
+}
+
+/* Headings in Problem Body */
+#content-left .content-description h3,
+#content-left .content-description h4 {
+  font-size: 1.25rem !important;
+  font-weight: 800 !important;
+  color: #0f172a !important;
+  margin-top: 2rem !important;
+  margin-bottom: 0.75rem !important;
+  letter-spacing: -0.01em !important;
+}
+
+html.pf-dark #content-left .content-description h3,
+html.pf-dark #content-left .content-description h4 {
+  color: #f1f5f9 !important;
+}
+
+#content-left .content-description p,
+#content-left .content-description li {
+  font-size: 1rem !important;
+  line-height: 1.7 !important;
+  color: #334155 !important;
+}
+
+html.pf-dark #content-left .content-description p,
+html.pf-dark #content-left .content-description li {
+  color: #cbd5e1 !important;
+}
+
+/* 4. Right Sidebar: CPPro Design */
+#content-right .info-float {
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 16px !important;
+}
+
+/* Top Action Button: Gửi bài giải */
+.cppro-main-submit-btn {
+  background: linear-gradient(135deg, #1d4ed8, #2563eb) !important;
+  color: #ffffff !important;
+  border-radius: 14px !important;
+  padding: 14px 20px !important;
+  font-weight: 800 !important;
+  font-size: 1.05rem !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 10px !important;
+  box-shadow: 0 4px 14px rgba(37, 99, 235, 0.3) !important;
+  border: none !important;
+  text-decoration: none !important;
+  width: 100% !important;
+  box-sizing: border-box !important;
+  cursor: pointer !important;
+  transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1) !important;
+}
+
+.cppro-main-submit-btn:hover {
+  transform: translateY(-2px) !important;
+  box-shadow: 0 6px 20px rgba(37, 99, 235, 0.45) !important;
+  color: #ffffff !important;
+}
+
+.cppro-main-submit-btn.disabled {
+  background: #94a3b8 !important;
+  cursor: not-allowed !important;
+  box-shadow: none !important;
+  transform: none !important;
+}
+
+/* CPPro Side Cards (Menu & Specs) */
+.cppro-side-card {
+  background: #ffffff !important;
+  border: 1.5px solid #eef2f6 !important;
+  border-radius: 18px !important;
+  padding: 8px !important;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.03) !important;
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 4px !important;
+}
+
+html.pf-dark .cppro-side-card {
+  background: #111827 !important;
+  border-color: #1f2a3f !important;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.25) !important;
+}
+
+/* CPPro Menu Item Links */
+.cppro-side-item {
+  display: flex !important;
+  align-items: center !important;
+  padding: 11px 16px !important;
+  border-radius: 12px !important;
+  color: #334155 !important;
+  font-weight: 700 !important;
+  font-size: 0.93rem !important;
+  text-decoration: none !important;
+  transition: all 0.15s ease !important;
+}
+
+.cppro-side-item i {
+  color: #3b82f6 !important;
+  font-size: 1rem !important;
+  width: 22px !important;
+  text-align: center !important;
+  margin-right: 12px !important;
+}
+
+.cppro-side-item span {
+  flex: 1 !important;
+}
+
+.cppro-side-item::after {
+  content: "\f054" !important;
+  font-family: "Font Awesome 6 Free", "FontAwesome" !important;
+  font-weight: 900 !important;
+  font-size: 0.75rem !important;
+  color: #94a3b8 !important;
+  margin-left: auto !important;
+}
+
+.cppro-side-item:hover {
+  background: #f1f5f9 !important;
+  color: #1d4ed8 !important;
+}
+
+html.pf-dark .cppro-side-item {
+  color: #cbd5e1 !important;
+}
+
+html.pf-dark .cppro-side-item:hover {
+  background: #19243a !important;
+  color: #60a5fa !important;
+}
+
+/* Specs & Metadata Card */
+.cppro-meta-card {
+  padding: 18px 20px !important;
+  gap: 0 !important;
+}
+
+.cppro-meta-row {
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 4px !important;
+  padding: 10px 0 !important;
+  border-bottom: 1px solid #f1f5f9 !important;
+}
+
+html.pf-dark .cppro-meta-row {
+  border-bottom-color: #1e293b !important;
+}
+
+.cppro-meta-row:last-child {
+  border-bottom: none !important;
+}
+
+.cppro-meta-head {
+  display: flex !important;
+  align-items: center !important;
+  gap: 8px !important;
+  font-size: 0.76rem !important;
+  font-weight: 800 !important;
+  text-transform: uppercase !important;
+  color: #64748b !important;
+  letter-spacing: 0.05em !important;
+}
+
+html.pf-dark .cppro-meta-head {
+  color: #94a3b8 !important;
+}
+
+.cppro-meta-head i {
+  color: #3b82f6 !important;
+  font-size: 0.88rem !important;
+}
+
+.cppro-meta-val {
+  font-size: 0.98rem !important;
+  font-weight: 700 !important;
+  color: #0f172a !important;
+  padding-left: 24px !important;
+}
+
+html.pf-dark .cppro-meta-val {
+  color: #f1f5f9 !important;
+}
+
+.cppro-lang-pill {
+  display: inline-block !important;
+  background: #f1f5f9 !important;
+  color: #475569 !important;
+  padding: 4px 10px !important;
+  border-radius: 8px !important;
+  font-size: 0.82rem !important;
+  font-weight: 600 !important;
+}
+
+html.pf-dark .cppro-lang-pill {
+  background: #1e293b !important;
+  color: #94a3b8 !important;
+}
+
+/* 5. Submissions List View (Image 3) */
+.submission-list-page,
+#submissions-table-container {
+  max-width: 1440px !important;
+  margin: 0 auto 50px !important;
+}
+
+/* ============================================================
+   CPPro Modern Submissions & Submit Page Styling
+   ============================================================ */
+
+/* Common container cleanup */
+.submission, #submissions-table, .three-column-content {
+  font-family: inherit;
+}
+
+/* Page heading */
+.page-heading {
+  font-size: 1.35rem !important;
+  font-weight: 700 !important;
+  color: #1e293b !important;
+  margin: 0 0 16px 0 !important;
+  display: flex !important;
+  align-items: center !important;
+  gap: 8px !important;
+}
+html.pf-dark .page-heading {
+  color: #f1f5f9 !important;
+}
+
+/* Tabs base styling (pills) */
+#tab-container {
+  display: flex !important;
+  gap: 8px !important;
+  margin-bottom: 20px !important;
+  border-bottom: none !important;
+}
+#tab-container a {
+  padding: 8px 16px !important;
+  border-radius: 9999px !important;
+  font-weight: 600 !important;
+  font-size: 0.85rem !important;
+  text-decoration: none !important;
+  color: #64748b !important;
+  background: #f1f5f9 !important;
+  border: 1px solid transparent !important;
+  transition: all 0.2s ease !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 6px !important;
+}
+#tab-container a:hover {
+  background: #e2e8f0 !important;
+  color: #1e293b !important;
+}
+#tab-container a.active {
+  background: #2563eb !important;
+  color: #ffffff !important;
+}
+html.pf-dark #tab-container a {
+  background: #1e293b !important;
+  color: #94a3b8 !important;
+}
+html.pf-dark #tab-container a:hover {
+  background: #334155 !important;
+  color: #f8fafc !important;
+}
+html.pf-dark #tab-container a.active {
+  background: #3b82f6 !important;
+  color: #ffffff !important;
+}
+
+/* Left sidebar tabs */
+.left-sidebar {
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 6px !important;
+  background: transparent !important;
+  border: none !important;
+  padding: 0 !important;
+}
+.left-sidebar a {
+  padding: 10px 14px !important;
+  border-radius: 8px !important;
+  font-weight: 500 !important;
+  font-size: 0.9rem !important;
+  color: #475569 !important;
+  text-decoration: none !important;
+  display: flex !important;
+  align-items: center !important;
+  gap: 10px !important;
+  background: transparent !important;
+  border: none !important;
+  transition: all 0.15s !important;
+}
+.left-sidebar a:hover {
+  background: #f1f5f9 !important;
+  color: #1e293b !important;
+}
+.left-sidebar a.active {
+  background: #eff6ff !important;
+  color: #2563eb !important;
+  font-weight: 600 !important;
+}
+html.pf-dark .left-sidebar a {
+  color: #94a3b8 !important;
+}
+html.pf-dark .left-sidebar a:hover {
+  background: #1e293b !important;
+  color: #f1f5f9 !important;
+}
+html.pf-dark .left-sidebar a.active {
+  background: #1e3a8a !important;
+  color: #60a5fa !important;
+}
+
+/* Submission Rows (Card style like CPPro Image 3) */
+#submissions-table {
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 12px !important;
+}
+.submission-row {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  background: #ffffff !important;
+  border: 1px solid #e2e8f0 !important;
+  border-radius: 12px !important;
+  padding: 14px 18px !important;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04) !important;
+  transition: transform 0.15s ease, box-shadow 0.15s ease !important;
+}
+.submission-row:hover {
+  transform: translateY(-1px) !important;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08) !important;
+}
+html.pf-dark .submission-row {
+  background: #161f30 !important;
+  border-color: #243048 !important;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.2) !important;
+}
+html.pf-dark .submission-row:hover {
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.35) !important;
+}
+
+/* Row internal layout */
+.sub-user-img {
+  width: 38px !important;
+  height: 38px !important;
+  border-radius: 50% !important;
+  margin-right: 14px !important;
+  border: 1px solid #cbd5e1 !important;
+}
+html.pf-dark .sub-user-img {
+  border-color: #334155 !important;
+}
+
+.sub-details {
+  flex: 1 !important;
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 4px !important;
+}
+.sub-info {
+  display: flex !important;
+  align-items: center !important;
+  gap: 8px !important;
+  font-size: 0.95rem !important;
+}
+.sub-user a {
+  font-weight: 600 !important;
+  color: #1e293b !important;
+  text-decoration: none !important;
+}
+html.pf-dark .sub-user a {
+  color: #f1f5f9 !important;
+}
+.sub-problem a {
+  color: #64748b !important;
+  font-size: 0.85rem !important;
+  text-decoration: none !important;
+}
+html.pf-dark .sub-problem a {
+  color: #94a3b8 !important;
+}
+
+/* CPPro result pill: Green AC / Red WA badge */
+.sub-result {
+  display: flex !important;
+  align-items: center !important;
+  gap: 8px !important;
+  flex-wrap: wrap !important;
+}
+.sub-result .state {
+  display: inline-flex !important;
+  align-items: center !important;
+  padding: 4px 10px !important;
+  border-radius: 6px !important;
+  font-weight: 700 !important;
+  font-size: 0.8rem !important;
+  letter-spacing: 0.5px !important;
+}
+.sub-result .state.AC {
+  background: #dcfce7 !important;
+  color: #15803d !important;
+}
+.sub-result .state.WA, .sub-result .state.TLE, .sub-result .state.MLE, .sub-result .state.RTE, .sub-result .state.IR {
+  background: #fee2e2 !important;
+  color: #b91c1c !important;
+}
+.sub-result .state.CE {
+  background: #fef3c7 !important;
+  color: #b45309 !important;
+}
+html.pf-dark .sub-result .state.AC {
+  background: rgba(34, 197, 94, 0.2) !important;
+  color: #4ade80 !important;
+  border: 1px solid rgba(34, 197, 94, 0.4) !important;
+}
+html.pf-dark .sub-result .state.WA, html.pf-dark .sub-result .state.TLE, html.pf-dark .sub-result .state.MLE, html.pf-dark .sub-result .state.RTE, html.pf-dark .sub-result .state.IR {
+  background: rgba(239, 68, 68, 0.2) !important;
+  color: #f87171 !important;
+  border: 1px solid rgba(239, 68, 68, 0.4) !important;
+}
+html.pf-dark .sub-result .state.CE {
+  background: rgba(245, 158, 11, 0.2) !important;
+  color: #fbbf24 !important;
+  border: 1px solid rgba(245, 158, 11, 0.4) !important;
+}
+
+.sub-result .score {
+  font-weight: 700 !important;
+  font-size: 0.88rem !important;
+  color: #334155 !important;
+}
+html.pf-dark .sub-result .score {
+  color: #cbd5e1 !important;
+}
+
+.sub-result .language {
+  background: #f1f5f9 !important;
+  color: #475569 !important;
+  padding: 2px 8px !important;
+  border-radius: 4px !important;
+  font-size: 0.75rem !important;
+  font-weight: 600 !important;
+}
+html.pf-dark .sub-result .language {
+  background: #1e293b !important;
+  color: #94a3b8 !important;
+}
+
+.sub-result .time {
+  font-size: 0.8rem !important;
+  color: #94a3b8 !important;
+  margin-left: 6px !important;
+}
+
+/* sub-usage (Memory, time, view links) */
+.sub-usage {
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: flex-end !important;
+  gap: 4px !important;
+}
+.sub-usage .time, .sub-usage .memory {
+  font-size: 0.8rem !important;
+  color: #64748b !important;
+  font-weight: 500 !important;
+}
+html.pf-dark .sub-usage .time, html.pf-dark .sub-usage .memory {
+  color: #94a3b8 !important;
+}
+.sub-prop a {
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 4px !important;
+  font-size: 0.82rem !important;
+  color: #2563eb !important;
+  font-weight: 600 !important;
+  text-decoration: none !important;
+  padding: 4px 8px !important;
+  border-radius: 6px !important;
+  background: #eff6ff !important;
+  transition: all 0.15s !important;
+}
+.sub-prop a:hover {
+  background: #dbeafe !important;
+  color: #1d4ed8 !important;
+}
+html.pf-dark .sub-prop a {
+  background: #1e293b !important;
+  color: #60a5fa !important;
+}
+html.pf-dark .sub-prop a:hover {
+  background: #2563eb !important;
+  color: #ffffff !important;
+}
+
+/* Sidebox on Submissions list */
+.right-sidebar .sidebox {
+  background: #ffffff !important;
+  border: 1px solid #e2e8f0 !important;
+  border-radius: 12px !important;
+  padding: 16px !important;
+  margin-bottom: 16px !important;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04) !important;
+}
+html.pf-dark .right-sidebar .sidebox {
+  background: #161f30 !important;
+  border-color: #243048 !important;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.2) !important;
+}
+.right-sidebar .sidebox h3 {
+  font-size: 0.95rem !important;
+  font-weight: 700 !important;
+  color: #1e293b !important;
+  margin-top: 0 !important;
+  margin-bottom: 12px !important;
+  display: flex !important;
+  align-items: center !important;
+  gap: 8px !important;
+}
+html.pf-dark .right-sidebar .sidebox h3 {
+  color: #f1f5f9 !important;
+}
+.filter-form-group {
+  margin-bottom: 12px !important;
+}
+.filter-form-group label {
+  display: block !important;
+  font-size: 0.8rem !important;
+  font-weight: 600 !important;
+  color: #64748b !important;
+  margin-bottom: 4px !important;
+  text-transform: uppercase !important;
+  letter-spacing: 0.5px !important;
+}
+html.pf-dark .filter-form-group label {
+  color: #94a3b8 !important;
+}
+.filter-form-group select {
+  width: 100% !important;
+  padding: 8px 12px !important;
+  border: 1px solid #cbd5e1 !important;
+  border-radius: 8px !important;
+  background: #f8fafc !important;
+  color: #1e293b !important;
+  font-size: 0.85rem !important;
+}
+html.pf-dark .filter-form-group select {
+  border-color: #334155 !important;
+  background: #0f172a !important;
+  color: #f1f5f9 !important;
+}
+.form-submit-group .action-btn {
+  display: block !important;
+  width: 100% !important;
+  text-align: center !important;
+  background: #2563eb !important;
+  color: #ffffff !important;
+  font-weight: 600 !important;
+  font-size: 0.9rem !important;
+  padding: 10px !important;
+  border-radius: 8px !important;
+  cursor: pointer !important;
+  transition: background 0.15s !important;
+}
+.form-submit-group .action-btn:hover {
+  background: #1d4ed8 !important;
+}
+
+/* ============================================================
+   CPPro Standalone Submit Page (/problem/<code>/submit)
+   ============================================================ */
+body.page-problem-submit #problem_submit {
+  max-width: 900px !important;
+  margin: 30px auto !important;
+  background: #ffffff !important;
+  border: 1px solid #e2e8f0 !important;
+  border-radius: 14px !important;
+  padding: 24px !important;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.06) !important;
+}
+html.pf-dark body.page-problem-submit #problem_submit {
+  background: #161f30 !important;
+  border-color: #243048 !important;
+  box-shadow: 0 4px 24px rgba(0, 0, 0, 0.4) !important;
+}
+#submit-wrapper {
+  border-radius: 8px !important;
+  overflow: hidden !important;
+}
+#editor {
+  border: 1px solid #cbd5e1 !important;
+  border-radius: 8px !important;
+  overflow: hidden !important;
+  min-height: 400px !important;
+}
+html.pf-dark #editor {
+  border-color: #334155 !important;
+}
+.submit-bar {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: flex-end !important;
+  gap: 12px !important;
+  margin-top: 16px !important;
+}
+.submit-btn {
+  background: #2563eb !important;
+  color: #ffffff !important;
+  font-weight: 600 !important;
+  padding: 10px 24px !important;
+  border-radius: 8px !important;
+  border: none !important;
+  cursor: pointer !important;
+  font-size: 0.95rem !important;
+  transition: all 0.15s !important;
+}
+.submit-btn:hover {
+  background: #1d4ed8 !important;
+}
+
+/* ============================================================
+   Submission Status / Result Page (CPPro style)
+   ============================================================ */
+.submission-info {
+  background: #ffffff !important;
+  border: 1px solid #e2e8f0 !important;
+  border-radius: 10px !important;
+  padding: 12px 18px !important;
+  display: inline-block !important;
+  margin-bottom: 16px !important;
+  color: #334155 !important;
+}
+html.pf-dark .submission-info {
+  background: #161f30 !important;
+  border-color: #243048 !important;
+  color: #cbd5e1 !important;
+}
+.testcases-table {
+  border-collapse: separate !important;
+  border-spacing: 0 8px !important;
+  width: 100% !important;
+}
+.testcases-table tr {
+  background: #ffffff !important;
+  border-radius: 8px !important;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04) !important;
+}
+html.pf-dark .testcases-table tr {
+  background: #161f30 !important;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.2) !important;
+}
+.testcases-table td, .testcases-table th {
+  padding: 10px 14px !important;
+  border: none !important;
+}
+
+/* CPPro Submissions page fixes */
+.submission-tabs, #tab-container {
+  display: flex !important;
+  gap: 10px !important;
+  margin-bottom: 20px !important;
+  padding: 0 !important;
+  border-bottom: none !important;
+}
+.submission-tabs a, #tab-container a {
+  padding: 8px 18px !important;
+  border-radius: 9999px !important;
+  font-weight: 600 !important;
+  font-size: 0.85rem !important;
+  text-decoration: none !important;
+  color: #64748b !important;
+  background: #f1f5f9 !important;
+  border: 1px solid transparent !important;
+  transition: all 0.2s ease !important;
+}
+.submission-tabs a:hover, #tab-container a:hover {
+  background: #e2e8f0 !important;
+  color: #1e293b !important;
+}
+.submission-tabs a.active, #tab-container a.active {
+  background: #2563eb !important;
+  color: #ffffff !important;
+}
+html.pf-dark .submission-tabs a, html.pf-dark #tab-container a {
+  background: #1e293b !important;
+  color: #94a3b8 !important;
+}
+html.pf-dark .submission-tabs a:hover, html.pf-dark #tab-container a:hover {
+  background: #334155 !important;
+  color: #f8fafc !important;
+}
+html.pf-dark .submission-tabs a.active, html.pf-dark #tab-container a.active {
+  background: #3b82f6 !important;
+  color: #ffffff !important;
+}
+
+/* CPPro Status Page (Kết quả chấm bài) - Clean Card layout */
+#source-header, .submission-info, h3, h4, .toggle {
+  color: #1e293b !important;
+}
+html.pf-dark #source-header, html.pf-dark .submission-info, html.pf-dark h3, html.pf-dark h4, html.pf-dark .toggle {
+  color: #f1f5f9 !important;
+}
+
+/* Status header bar */
+.submission-info {
+  background: #ffffff !important;
+  border: 1px solid #e2e8f0 !important;
+  border-radius: 12px !important;
+  padding: 14px 20px !important;
+  margin-bottom: 20px !important;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05) !important;
+  display: block !important;
+}
+html.pf-dark .submission-info {
+  background: #161f30 !important;
+  border-color: #243048 !important;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.3) !important;
+}
+
+/* Testcases table styling */
+.testcases-table {
+  width: 100% !important;
+  border-collapse: separate !important;
+  border-spacing: 0 8px !important;
+  margin-top: 15px !important;
+}
+.testcases-table tbody {
+  background: #ffffff !important;
+  border: 1px solid #e2e8f0 !important;
+  border-radius: 10px !important;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04) !important;
+}
+html.pf-dark .testcases-table tbody {
+  background: #161f30 !important;
+  border-color: #243048 !important;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.25) !important;
+}
+.testcases-table tr {
+  background: transparent !important;
+}
+.testcases-table td, .testcases-table th {
+  padding: 12px 18px !important;
+  border: none !important;
+  font-size: 0.9rem !important;
+}
+.testcases-table tr:first-child td {
+  font-weight: 600 !important;
+}
+html.pf-dark .testcases-table td {
+  color: #e2e8f0 !important;
+}
+.testcases-table .green, .testcases-table td:nth-child(2) {
+  font-weight: 700 !important;
+  color: #16a34a !important;
+}
+html.pf-dark .testcases-table .green, html.pf-dark .testcases-table td:nth-child(2) {
+  color: #4ade80 !important;
+}
+
+/* Side actions on status page */
+.sidebox .action-list a {
+  display: flex !important;
+  align-items: center !important;
+  gap: 8px !important;
+  padding: 10px 14px !important;
+  border-radius: 8px !important;
+  color: #475569 !important;
+  text-decoration: none !important;
+  font-weight: 500 !important;
+  transition: all 0.15s !important;
+}
+.sidebox .action-list a:hover {
+  background: #f1f5f9 !important;
+  color: #1e293b !important;
+}
+html.pf-dark .sidebox .action-list a {
+  color: #94a3b8 !important;
+}
+html.pf-dark .sidebox .action-list a:hover {
+  background: #1e293b !important;
+  color: #f1f5f9 !important;
+}
+

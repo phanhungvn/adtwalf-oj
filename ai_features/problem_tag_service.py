@@ -187,20 +187,30 @@ class ProblemTagService:
         Returns:
             Dict with improvement results including 'success' and 'improved_markdown'
         """
-        if description_override:
-            statement = description_override
-        else:
-            statement = self.get_problem_statement(problem)
+        # PDF là nguồn chính: trích xuất TEXT thật (pdfplumber + OCR fallback)
+        # thay vì chỉ chèn link "[PDF Statement: ...](url)" mà LLM không đọc được —
+        # đây là lý do trước đây nút "Auto Improve Markdown" vô dụng với đề PDF-only.
+        pdf_text = ""
+        if problem.pdf_description and problem.pdf_description.name:
+            try:
+                from ai_features.pdf_extract import extract_pdf_text
 
-        # Always append PDF if it exists — PDF takes priority as primary content
-        if (
-            description_override
-            and problem.pdf_description
-            and problem.pdf_description.name
-        ):
-            pdf_url = problem.pdf_description.url
-            pdf_name = os.path.basename(problem.pdf_description.name)
-            statement = f"[PDF Statement: {pdf_name}]({pdf_url})\n\n{statement}"
+                pdf_text = extract_pdf_text(problem.pdf_description.path)
+            except Exception as e:
+                logger.warning(
+                    "improve_problem_markdown: PDF extraction failed for %s: %s",
+                    problem.code,
+                    e,
+                )
+
+        statement_parts = []
+        if pdf_text:
+            statement_parts.append(f"NỘI DUNG TỪ ĐỀ BÀI PDF:\n\n{pdf_text}")
+        desc = description_override or problem.description or ""
+        if desc.strip():
+            statement_parts.append(f"MÔ TẢ HIỆN TẠI:\n{desc.strip()}")
+
+        statement = "\n\n".join(statement_parts)
         if not statement:
             return {
                 "problem_code": problem.code,

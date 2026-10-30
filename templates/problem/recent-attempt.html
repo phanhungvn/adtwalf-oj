@@ -1,21 +1,24 @@
-{% if last_attempted_problems%}
-  <div class="sidebox">
-    <h3><i class="fa fa-bullseye"></i>{{ _('Last unsolved') }}</h3>
+{% if last_attempted_problems %}
+  <section class="pf-card">
+    <div class="pf-card-head">
+      <span class="pf-ico green"><i class="fa fa-bullseye"></i></span>
+      <h3>{{ _('Last unsolved') }}</h3>
+    </div>
     <div class="sidebox-content" style="padding: 0; border: 0">
-      <table class="table feed-table">
+      <table class="table feed-table" style="width: 100%; border: none;">
         <tbody>
           {% for problem in last_attempted_problems %}
-            <tr>
-              <td>
-                <a href="{{ url('problem_detail', problem.code) }}">{{ problem.name }}</a>
+            <tr style="border-bottom: 1px solid #f1f5f9;">
+              <td style="padding: 8px 4px;">
+                <a href="{{ url('problem_detail', problem.code) }}" style="font-weight: 700; color: #17233f; font-size: 0.9rem;">{{ problem.name }}</a>
               </td>
-              <td>
-                <a href="{{ url('submission_status', problem.last_submission) }}">{{ problem.last_submission }}</a>
+              <td style="padding: 8px 4px; text-align: right;">
+                <a href="{{ url('submission_status', problem.last_submission) }}" class="pf-pcode-tag">{{ problem.last_submission }}</a>
               </td>
             </tr>
           {% endfor %}
         </tbody>
       </table>
     </div>
-  </div>
+  </section>
 {% endif %}

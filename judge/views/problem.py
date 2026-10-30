@@ -115,6 +115,7 @@ from reversion.models import Version
 from judge.tasks import rescore_problem
 from judge.tasks.llm import (
     generate_solution_task,
+    auto_improve_problem_markdown_task,
     improve_markdown_task,
     tag_problem_task,
 )
@@ -1270,6 +1271,7 @@ def problem_submit(request, problem, submission=None):
             "can_submit_to_problem": can_submit_to_problem,
             "ACE_URL": settings.ACE_URL,
             "default_lang": default_lang,
+            "problem": problem,
             "problem_id": problem.id,
             "output_only": (
                 problem.data_files.output_only
@@ -1402,6 +1404,12 @@ class ProblemEdit(
         # Add the current user as a curator if they're not already an author/curator
         if not problem.is_editor(self.request.profile):
             problem.curators.add(self.request.profile)
+
+        # Auto-trigger markdown improvement if description or PDF was updated
+        if form.changed_data and any(f in form.changed_data for f in ("description", "pdf_description")):
+            transaction.on_commit(
+                lambda: auto_improve_problem_markdown_task.delay(problem.id, user_id=self.request.user.id)
+            )
 
         # Rescore if necessary fields changed
         if form.changed_data and any(
@@ -1953,6 +1961,11 @@ class ProblemAdd(PermissionRequiredMixin, CreateView):
         problem.save()
 
         # Add success message
+        # Auto-trigger markdown improvement if description or PDF is present
+        transaction.on_commit(
+            lambda: auto_improve_problem_markdown_task.delay(problem.id, user_id=self.request.user.id)
+        )
+
         messages.success(
             self.request,
             _("Problem '%(name)s' has been created successfully!")

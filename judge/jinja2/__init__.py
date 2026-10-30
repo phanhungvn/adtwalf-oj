@@ -30,6 +30,8 @@ from . import (
 )
 from . import registry
 
+from judge.utils.catbox import file_public_url
+
 registry.function("str", str)
 registry.filter("str", str)
 registry.filter("json", json.dumps)
@@ -37,6 +39,9 @@ registry.filter("json_loads", json.loads)
 registry.filter("highlight", highlight_code)
 registry.filter("urlquote", quote)
 registry.filter("roundfloat", round)
+# Public URL for FileField/ImageField values that may hold an external
+# (catbox.moe) URL instead of a local media path.
+registry.filter("file_url", file_public_url)
 registry.function("inlinei18n", inlinei18n)
 registry.function("mptt_tree", get_cached_trees)
 registry.function("user_trans", gettext)

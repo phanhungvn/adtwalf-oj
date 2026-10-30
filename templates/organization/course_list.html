@@ -89,7 +89,7 @@
             <div class="course-image">
               <span class="course-image-initial">{{ course.name|first|upper }}</span>
               {% if course.course_image %}
-                <img src="{{ course.course_image.url }}" alt="{{ course.name }}" loading="lazy"
+                <img src="{{ course.course_image|file_url }}" alt="{{ course.name }}" loading="lazy"
                      onerror="this.remove();">
               {% endif %}
             </div>

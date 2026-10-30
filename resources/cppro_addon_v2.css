@@ -1,0 +1,129 @@
+
+/* CPPro Submissions page fixes */
+.submission-tabs, #tab-container {
+  display: flex !important;
+  gap: 10px !important;
+  margin-bottom: 20px !important;
+  padding: 0 !important;
+  border-bottom: none !important;
+}
+.submission-tabs a, #tab-container a {
+  padding: 8px 18px !important;
+  border-radius: 9999px !important;
+  font-weight: 600 !important;
+  font-size: 0.85rem !important;
+  text-decoration: none !important;
+  color: #64748b !important;
+  background: #f1f5f9 !important;
+  border: 1px solid transparent !important;
+  transition: all 0.2s ease !important;
+}
+.submission-tabs a:hover, #tab-container a:hover {
+  background: #e2e8f0 !important;
+  color: #1e293b !important;
+}
+.submission-tabs a.active, #tab-container a.active {
+  background: #2563eb !important;
+  color: #ffffff !important;
+}
+html.pf-dark .submission-tabs a, html.pf-dark #tab-container a {
+  background: #1e293b !important;
+  color: #94a3b8 !important;
+}
+html.pf-dark .submission-tabs a:hover, html.pf-dark #tab-container a:hover {
+  background: #334155 !important;
+  color: #f8fafc !important;
+}
+html.pf-dark .submission-tabs a.active, html.pf-dark #tab-container a.active {
+  background: #3b82f6 !important;
+  color: #ffffff !important;
+}
+
+/* CPPro Status Page (Kết quả chấm bài) - Clean Card layout */
+#source-header, .submission-info, h3, h4, .toggle {
+  color: #1e293b !important;
+}
+html.pf-dark #source-header, html.pf-dark .submission-info, html.pf-dark h3, html.pf-dark h4, html.pf-dark .toggle {
+  color: #f1f5f9 !important;
+}
+
+/* Status header bar */
+.submission-info {
+  background: #ffffff !important;
+  border: 1px solid #e2e8f0 !important;
+  border-radius: 12px !important;
+  padding: 14px 20px !important;
+  margin-bottom: 20px !important;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05) !important;
+  display: block !important;
+}
+html.pf-dark .submission-info {
+  background: #161f30 !important;
+  border-color: #243048 !important;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.3) !important;
+}
+
+/* Testcases table styling */
+.testcases-table {
+  width: 100% !important;
+  border-collapse: separate !important;
+  border-spacing: 0 8px !important;
+  margin-top: 15px !important;
+}
+.testcases-table tbody {
+  background: #ffffff !important;
+  border: 1px solid #e2e8f0 !important;
+  border-radius: 10px !important;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04) !important;
+}
+html.pf-dark .testcases-table tbody {
+  background: #161f30 !important;
+  border-color: #243048 !important;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.25) !important;
+}
+.testcases-table tr {
+  background: transparent !important;
+}
+.testcases-table td, .testcases-table th {
+  padding: 12px 18px !important;
+  border: none !important;
+  font-size: 0.9rem !important;
+}
+.testcases-table tr:first-child td {
+  font-weight: 600 !important;
+}
+html.pf-dark .testcases-table td {
+  color: #e2e8f0 !important;
+}
+.testcases-table .green, .testcases-table td:nth-child(2) {
+  font-weight: 700 !important;
+  color: #16a34a !important;
+}
+html.pf-dark .testcases-table .green, html.pf-dark .testcases-table td:nth-child(2) {
+  color: #4ade80 !important;
+}
+
+/* Side actions on status page */
+.sidebox .action-list a {
+  display: flex !important;
+  align-items: center !important;
+  gap: 8px !important;
+  padding: 10px 14px !important;
+  border-radius: 8px !important;
+  color: #475569 !important;
+  text-decoration: none !important;
+  font-weight: 500 !important;
+  transition: all 0.15s !important;
+}
+.sidebox .action-list a:hover {
+  background: #f1f5f9 !important;
+  color: #1e293b !important;
+}
+html.pf-dark .sidebox .action-list a {
+  color: #94a3b8 !important;
+}
+html.pf-dark .sidebox .action-list a:hover {
+  background: #1e293b !important;
+  color: #f1f5f9 !important;
+}
+

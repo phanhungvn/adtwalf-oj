@@ -15,6 +15,7 @@ from django.views import View
 from django.views.generic import TemplateView
 
 from judge.forms import ThemeBackgroundForm
+from judge.utils.catbox import file_public_url
 from judge.models import DYNAMIC_EFFECT_CHOICES, Profile
 from judge.utils.theme import (
     get_sample_backgrounds,
@@ -47,9 +48,7 @@ class ThemeSettingsView(LoginRequiredMixin, TemplateView):
                 "dynamic_effects": DYNAMIC_EFFECT_CHOICES,
                 "use_darkmode": self.request.session.get("darkmode", False),
                 "is_superuser": self.request.user.is_superuser,
-                "current_background_url": (
-                    profile.background_image.url if profile.background_image else None
-                ),
+                "current_background_url": file_public_url(profile.background_image),
             }
         )
         return context

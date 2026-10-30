@@ -23,6 +23,7 @@ from judge.models.runtime import Language
 from judge.models.official_school import OfficialSchool
 from judge.ratings import rating_class
 from judge.caching import cache_wrapper, CacheableModel
+from judge.utils.catbox import file_public_url
 from judge.utils.files import generate_secure_filename
 
 from typing import Optional
@@ -56,6 +57,12 @@ DYNAMIC_EFFECT_CHOICES = (
     ("rain", _("Rain")),
     ("fireflies", _("Fireflies")),
     ("lunar_new_year", _("Lunar New Year")),
+    ("shooting_stars", _("Shooting Stars")),
+    ("aurora", _("Aurora")),
+    ("twinkle_stars", _("Twinkle Stars")),
+    ("bubbles", _("Bubbles")),
+    ("matrix_rain", _("Matrix Rain")),
+    ("bokeh", _("Dreamy Bokeh")),
 )
 
 
@@ -996,9 +1003,7 @@ def _get_profile_batch(args_list):
             "mute": profile.mute,
             "first_name": profile.user.first_name or None,
             "last_name": profile.user.last_name or None,
-            "profile_image_url": (
-                profile.profile_image.url if profile.profile_image else None
-            ),
+            "profile_image_url": file_public_url(profile.profile_image),
             "display_rank": profile.display_rank,
             "rating": profile.rating,
             "points": profile.points,
@@ -1153,10 +1158,8 @@ def _get_organization_batch(args_list):
             "name": org.name,
             "slug": org.slug,
             "short_name": org.short_name,
-            "organization_image_url": (
-                org.organization_image.url if org.organization_image else None
-            ),
-            "cover_image_url": (org.cover_image.url if org.cover_image else None),
+            "organization_image_url": file_public_url(org.organization_image),
+            "cover_image_url": file_public_url(org.cover_image),
         }
         org_dict[org_id] = {k: v for k, v in org_dict[org_id].items() if v is not None}
 

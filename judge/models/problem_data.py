@@ -150,7 +150,7 @@ class ProblemData(models.Model):
     output_only = models.BooleanField(
         verbose_name=_("is output only"),
         help_text=_("Support output-only problem"),
-        null=True,
+        default=False,
     )
     binary_data = models.BooleanField(
         verbose_name=_("binary answer data"),
@@ -177,7 +177,7 @@ class ProblemData(models.Model):
     use_ioi_signature = models.BooleanField(
         verbose_name=_("is IOI signature"),
         help_text=_("Use IOI Signature"),
-        null=True,
+        default=False,
     )
     is_communication = models.BooleanField(
         verbose_name=_("Is communication"),

@@ -43,6 +43,11 @@ def error403(request, exception=None):
 
 
 def error500(request):
+    import traceback as _tb
+    try:
+        open('/tmp/error500.log','a').write('URL:'+request.path+' '+_tb.format_exc()+' END\n')
+    except Exception:
+        pass
     return error(
         request,
         {

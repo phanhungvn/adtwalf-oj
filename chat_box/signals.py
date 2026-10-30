@@ -207,9 +207,9 @@ def sync_organization_channel_metadata(sender, instance, update_fields=None, **k
             )
         )
     if organization_avatar_may_have_changed:
-        avatar_url = (
-            instance.organization_image.url if instance.organization_image else None
-        )
+        from judge.utils.catbox import file_public_url
+
+        avatar_url = file_public_url(instance.organization_image)
         transaction.on_commit(
             lambda: broadcast_room_event(
                 room.id,

@@ -3,6 +3,7 @@ API endpoints for direct file uploads (S3/R2 and local storage).
 """
 
 import json
+import logging
 
 import reversion
 from django.apps import apps
@@ -15,10 +16,18 @@ from django.utils.translation import gettext as _
 from django.views.decorators.csrf import csrf_exempt
 from django.views.decorators.http import require_POST
 
+from judge.utils.catbox import (
+    CatboxError,
+    is_external_url,
+    is_image_name,
+    upload_to_catbox,
+)
 from judge.utils.ratelimit import ratelimit
 from judge.utils.theme import is_sample_background_path
 from judge.utils.upload_handler import UploadHandler
 from judge.widgets.direct_upload import get_upload_token_data, UPLOAD_TOKEN_PREFIX
+
+logger = logging.getLogger("judge.catbox")
 
 PAGEDOWN_IMAGE_MAX_SIZE = getattr(
     settings, "PAGEDOWN_IMAGE_UPLOAD_MAX_SIZE", 5 * 1024 * 1024
@@ -26,6 +35,15 @@ PAGEDOWN_IMAGE_MAX_SIZE = getattr(
 PAGEDOWN_IMAGE_UPLOAD_PATH = getattr(
     settings, "PAGEDOWN_IMAGE_UPLOAD_PATH", "pagedown-uploads"
 )
+
+# Model fields whose images are hosted on catbox.moe. When a file uploaded via
+# the DirectUpload widget reaches save_to_model for one of these fields, the
+# file is forwarded to catbox and the field stores the public URL directly.
+CATBOX_IMAGE_FIELDS = {
+    "judge.Profile": {"profile_image", "background_image"},
+    "judge.Organization": {"organization_image", "cover_image"},
+    "judge.Course": {"course_image"},
+}
 
 
 @ratelimit(key="user", rate="60/m")
@@ -123,6 +141,50 @@ def local_upload(request):
         return JsonResponse({"error": _("Failed to save file")}, status=500)
 
 
+@ratelimit(key="user", rate="30/m")
+@login_required
+@require_POST
+def pagedown_image_upload_catbox(request):
+    """
+    Replacement for pagedown's legacy /pagedown/image-upload/ endpoint.
+
+    Instead of storing images in local media storage, the image bytes are
+    forwarded to catbox.moe and the public files.catbox.moe URL is returned.
+    The response shape matches the legacy endpoint ({"success": True, "url": ...})
+    so no frontend changes are required.
+    """
+    if not getattr(settings, "PAGEDOWN_IMAGE_UPLOAD_ENABLED", False):
+        return JsonResponse({"error": _("Image upload is disabled")}, status=400)
+
+    image = request.FILES.get("image")
+    if not image:
+        return JsonResponse({"error": _("No image provided")}, status=400)
+
+    content_type = (image.content_type or "").lower()
+    if not content_type.startswith("image/"):
+        # Some browsers report an empty content type for jfif/avif files; fall
+        # back to the extension.
+        if not is_image_name(image.name):
+            return JsonResponse({"error": _("Only image uploads are allowed")}, status=400)
+    if image.size > PAGEDOWN_IMAGE_MAX_SIZE:
+        return JsonResponse(
+            {"error": _("File size exceeds maximum allowed")}, status=400
+        )
+
+    try:
+        url = upload_to_catbox(image, image.name)
+    except CatboxError as e:
+        logger.error("Pagedown image upload to catbox failed: %s", e)
+        return JsonResponse(
+            {"error": _("Failed to upload image to external host")}, status=502
+        )
+    except Exception:
+        logger.exception("Unexpected error during catbox upload")
+        return JsonResponse({"error": _("Failed to upload image")}, status=500)
+
+    return JsonResponse({"success": True, "url": url})
+
+
 @login_required
 @require_POST
 def save_to_model(request):
@@ -190,6 +252,34 @@ def save_to_model(request):
 
     try:
         field_name = token_data["field_name"]
+
+        # Images destined for catbox.moe: forward the freshly uploaded local
+        # file to the image host and store the public URL as the field value.
+        if (
+            file_key
+            and field_name
+            in CATBOX_IMAGE_FIELDS.get(token_data["model_name"], ())
+            and not is_external_url(file_key)
+        ):
+            local_key = file_key
+            try:
+                with default_storage.open(local_key) as f:
+                    file_key = upload_to_catbox(f, local_key.rsplit("/", 1)[-1])
+            except CatboxError as e:
+                logger.error("Catbox forward for %s.%s failed: %s", type(obj).__name__, field_name, e)
+                return JsonResponse(
+                    {"error": _("Failed to upload image to external host")}, status=502
+                )
+            except Exception:
+                logger.exception("Unexpected error forwarding %s to catbox", local_key)
+                return JsonResponse(
+                    {"error": _("Failed to upload image to external host")}, status=500
+                )
+            try:
+                default_storage.delete(local_key)
+            except Exception:
+                pass
+
         old_file = getattr(obj, field_name, None)
         old_file_name = old_file.name if old_file else None
 
@@ -202,6 +292,28 @@ def save_to_model(request):
         else:
             setattr(obj, field_name, file_key)
             obj.save(update_fields=[field_name])
+
+        # Tự động "làm đẹp markdown" khi một PDF được gắn vào bài tập:
+        # đường upload trực tiếp này KHÔNG đi qua form save của edit view
+        # nên trước đây auto-improve không bao giờ được trigger.
+        if (
+            token_data["model_name"] == "judge.Problem"
+            and field_name == "pdf_description"
+            and file_key
+        ):
+            from django.db import transaction
+
+            from judge.tasks.llm import auto_improve_problem_markdown_task
+
+            # cache.add là nguyên tử — chống dispatch trùng khi widget gọi save
+            # nhiều lần cho CÙNG file; key kèm file_key nên lần upload khác
+            # (hay thử lại sau khi task lỗi) vẫn được trigger bình thường.
+            if cache.add(f"autoimprove-lock-{obj.pk}-{file_key}", 1, timeout=15):
+                transaction.on_commit(
+                    lambda pid=obj.pk, uid=request.user.id: auto_improve_problem_markdown_task.delay(
+                        pid, user_id=uid
+                    )
+                )
 
         if (
             old_file_name
@@ -221,6 +333,7 @@ def save_to_model(request):
         )
 
     except Exception:
+        logger.exception("save_to_model failed for %s.%s", token_data.get("model_name"), token_data.get("field_name"))
         return JsonResponse({"error": _("Failed to save file to model")}, status=500)
 
 

@@ -18,6 +18,7 @@ from judge.models.profile import (
 )
 from judge.models import ContestProblemClarification, Contest
 from judge.utils.users import get_awards
+from judge.views.status import get_judges
 
 
 class FeedView(InfinitePaginationMixin, ListView):
@@ -140,5 +141,41 @@ class HomeFeedView(FeedView):
         context["top_rated"] = get_top_rating_profile(org_id)
         context["top_scorer"] = get_top_score_profile(org_id)
         context["top_contributors"] = get_top_contribution_profile(org_id)
+
+        # Sidebar: judges (máy chấm) + ping, same visibility rules as /status/
+        see_all_judges, judges_qs = get_judges(self.request)
+        judges_data = []
+        online_count = 0
+        for judge in judges_qs[:10]:
+            online = judge.online
+            if online:
+                online_count += 1
+            ping_ms = int(round(judge.ping * 1000)) if judge.ping is not None else None
+            if not online:
+                ping_cls = ""
+            elif ping_ms is None:
+                ping_cls = "warn"
+            elif ping_ms < 120:
+                ping_cls = "good"
+            elif ping_ms < 400:
+                ping_cls = "warn"
+            else:
+                ping_cls = "bad"
+            judges_data.append(
+                {
+                    "name": judge.name,
+                    "online": online,
+                    "ping_ms": ping_ms,
+                    "load": judge.load,
+                    "cls": ping_cls,
+                }
+            )
+        context["judges_info"] = {
+            "judges": judges_data,
+            "online": online_count,
+            "total": judges_qs.count(),
+            "offline": max(0, judges_qs.count() - online_count),
+            "see_all": see_all_judges,
+        }
 
         return context

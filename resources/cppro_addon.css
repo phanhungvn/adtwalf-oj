@@ -1,0 +1,454 @@
+
+/* ============================================================
+   CPPro Modern Submissions & Submit Page Styling
+   ============================================================ */
+
+/* Common container cleanup */
+.submission, #submissions-table, .three-column-content {
+  font-family: inherit;
+}
+
+/* Page heading */
+.page-heading {
+  font-size: 1.35rem !important;
+  font-weight: 700 !important;
+  color: #1e293b !important;
+  margin: 0 0 16px 0 !important;
+  display: flex !important;
+  align-items: center !important;
+  gap: 8px !important;
+}
+html.pf-dark .page-heading {
+  color: #f1f5f9 !important;
+}
+
+/* Tabs base styling (pills) */
+#tab-container {
+  display: flex !important;
+  gap: 8px !important;
+  margin-bottom: 20px !important;
+  border-bottom: none !important;
+}
+#tab-container a {
+  padding: 8px 16px !important;
+  border-radius: 9999px !important;
+  font-weight: 600 !important;
+  font-size: 0.85rem !important;
+  text-decoration: none !important;
+  color: #64748b !important;
+  background: #f1f5f9 !important;
+  border: 1px solid transparent !important;
+  transition: all 0.2s ease !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 6px !important;
+}
+#tab-container a:hover {
+  background: #e2e8f0 !important;
+  color: #1e293b !important;
+}
+#tab-container a.active {
+  background: #2563eb !important;
+  color: #ffffff !important;
+}
+html.pf-dark #tab-container a {
+  background: #1e293b !important;
+  color: #94a3b8 !important;
+}
+html.pf-dark #tab-container a:hover {
+  background: #334155 !important;
+  color: #f8fafc !important;
+}
+html.pf-dark #tab-container a.active {
+  background: #3b82f6 !important;
+  color: #ffffff !important;
+}
+
+/* Left sidebar tabs */
+.left-sidebar {
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 6px !important;
+  background: transparent !important;
+  border: none !important;
+  padding: 0 !important;
+}
+.left-sidebar a {
+  padding: 10px 14px !important;
+  border-radius: 8px !important;
+  font-weight: 500 !important;
+  font-size: 0.9rem !important;
+  color: #475569 !important;
+  text-decoration: none !important;
+  display: flex !important;
+  align-items: center !important;
+  gap: 10px !important;
+  background: transparent !important;
+  border: none !important;
+  transition: all 0.15s !important;
+}
+.left-sidebar a:hover {
+  background: #f1f5f9 !important;
+  color: #1e293b !important;
+}
+.left-sidebar a.active {
+  background: #eff6ff !important;
+  color: #2563eb !important;
+  font-weight: 600 !important;
+}
+html.pf-dark .left-sidebar a {
+  color: #94a3b8 !important;
+}
+html.pf-dark .left-sidebar a:hover {
+  background: #1e293b !important;
+  color: #f1f5f9 !important;
+}
+html.pf-dark .left-sidebar a.active {
+  background: #1e3a8a !important;
+  color: #60a5fa !important;
+}
+
+/* Submission Rows (Card style like CPPro Image 3) */
+#submissions-table {
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 12px !important;
+}
+.submission-row {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  background: #ffffff !important;
+  border: 1px solid #e2e8f0 !important;
+  border-radius: 12px !important;
+  padding: 14px 18px !important;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04) !important;
+  transition: transform 0.15s ease, box-shadow 0.15s ease !important;
+}
+.submission-row:hover {
+  transform: translateY(-1px) !important;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08) !important;
+}
+html.pf-dark .submission-row {
+  background: #161f30 !important;
+  border-color: #243048 !important;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.2) !important;
+}
+html.pf-dark .submission-row:hover {
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.35) !important;
+}
+
+/* Row internal layout */
+.sub-user-img {
+  width: 38px !important;
+  height: 38px !important;
+  border-radius: 50% !important;
+  margin-right: 14px !important;
+  border: 1px solid #cbd5e1 !important;
+}
+html.pf-dark .sub-user-img {
+  border-color: #334155 !important;
+}
+
+.sub-details {
+  flex: 1 !important;
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 4px !important;
+}
+.sub-info {
+  display: flex !important;
+  align-items: center !important;
+  gap: 8px !important;
+  font-size: 0.95rem !important;
+}
+.sub-user a {
+  font-weight: 600 !important;
+  color: #1e293b !important;
+  text-decoration: none !important;
+}
+html.pf-dark .sub-user a {
+  color: #f1f5f9 !important;
+}
+.sub-problem a {
+  color: #64748b !important;
+  font-size: 0.85rem !important;
+  text-decoration: none !important;
+}
+html.pf-dark .sub-problem a {
+  color: #94a3b8 !important;
+}
+
+/* CPPro result pill: Green AC / Red WA badge */
+.sub-result {
+  display: flex !important;
+  align-items: center !important;
+  gap: 8px !important;
+  flex-wrap: wrap !important;
+}
+.sub-result .state {
+  display: inline-flex !important;
+  align-items: center !important;
+  padding: 4px 10px !important;
+  border-radius: 6px !important;
+  font-weight: 700 !important;
+  font-size: 0.8rem !important;
+  letter-spacing: 0.5px !important;
+}
+.sub-result .state.AC {
+  background: #dcfce7 !important;
+  color: #15803d !important;
+}
+.sub-result .state.WA, .sub-result .state.TLE, .sub-result .state.MLE, .sub-result .state.RTE, .sub-result .state.IR {
+  background: #fee2e2 !important;
+  color: #b91c1c !important;
+}
+.sub-result .state.CE {
+  background: #fef3c7 !important;
+  color: #b45309 !important;
+}
+html.pf-dark .sub-result .state.AC {
+  background: rgba(34, 197, 94, 0.2) !important;
+  color: #4ade80 !important;
+  border: 1px solid rgba(34, 197, 94, 0.4) !important;
+}
+html.pf-dark .sub-result .state.WA, html.pf-dark .sub-result .state.TLE, html.pf-dark .sub-result .state.MLE, html.pf-dark .sub-result .state.RTE, html.pf-dark .sub-result .state.IR {
+  background: rgba(239, 68, 68, 0.2) !important;
+  color: #f87171 !important;
+  border: 1px solid rgba(239, 68, 68, 0.4) !important;
+}
+html.pf-dark .sub-result .state.CE {
+  background: rgba(245, 158, 11, 0.2) !important;
+  color: #fbbf24 !important;
+  border: 1px solid rgba(245, 158, 11, 0.4) !important;
+}
+
+.sub-result .score {
+  font-weight: 700 !important;
+  font-size: 0.88rem !important;
+  color: #334155 !important;
+}
+html.pf-dark .sub-result .score {
+  color: #cbd5e1 !important;
+}
+
+.sub-result .language {
+  background: #f1f5f9 !important;
+  color: #475569 !important;
+  padding: 2px 8px !important;
+  border-radius: 4px !important;
+  font-size: 0.75rem !important;
+  font-weight: 600 !important;
+}
+html.pf-dark .sub-result .language {
+  background: #1e293b !important;
+  color: #94a3b8 !important;
+}
+
+.sub-result .time {
+  font-size: 0.8rem !important;
+  color: #94a3b8 !important;
+  margin-left: 6px !important;
+}
+
+/* sub-usage (Memory, time, view links) */
+.sub-usage {
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: flex-end !important;
+  gap: 4px !important;
+}
+.sub-usage .time, .sub-usage .memory {
+  font-size: 0.8rem !important;
+  color: #64748b !important;
+  font-weight: 500 !important;
+}
+html.pf-dark .sub-usage .time, html.pf-dark .sub-usage .memory {
+  color: #94a3b8 !important;
+}
+.sub-prop a {
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 4px !important;
+  font-size: 0.82rem !important;
+  color: #2563eb !important;
+  font-weight: 600 !important;
+  text-decoration: none !important;
+  padding: 4px 8px !important;
+  border-radius: 6px !important;
+  background: #eff6ff !important;
+  transition: all 0.15s !important;
+}
+.sub-prop a:hover {
+  background: #dbeafe !important;
+  color: #1d4ed8 !important;
+}
+html.pf-dark .sub-prop a {
+  background: #1e293b !important;
+  color: #60a5fa !important;
+}
+html.pf-dark .sub-prop a:hover {
+  background: #2563eb !important;
+  color: #ffffff !important;
+}
+
+/* Sidebox on Submissions list */
+.right-sidebar .sidebox {
+  background: #ffffff !important;
+  border: 1px solid #e2e8f0 !important;
+  border-radius: 12px !important;
+  padding: 16px !important;
+  margin-bottom: 16px !important;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04) !important;
+}
+html.pf-dark .right-sidebar .sidebox {
+  background: #161f30 !important;
+  border-color: #243048 !important;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.2) !important;
+}
+.right-sidebar .sidebox h3 {
+  font-size: 0.95rem !important;
+  font-weight: 700 !important;
+  color: #1e293b !important;
+  margin-top: 0 !important;
+  margin-bottom: 12px !important;
+  display: flex !important;
+  align-items: center !important;
+  gap: 8px !important;
+}
+html.pf-dark .right-sidebar .sidebox h3 {
+  color: #f1f5f9 !important;
+}
+.filter-form-group {
+  margin-bottom: 12px !important;
+}
+.filter-form-group label {
+  display: block !important;
+  font-size: 0.8rem !important;
+  font-weight: 600 !important;
+  color: #64748b !important;
+  margin-bottom: 4px !important;
+  text-transform: uppercase !important;
+  letter-spacing: 0.5px !important;
+}
+html.pf-dark .filter-form-group label {
+  color: #94a3b8 !important;
+}
+.filter-form-group select {
+  width: 100% !important;
+  padding: 8px 12px !important;
+  border: 1px solid #cbd5e1 !important;
+  border-radius: 8px !important;
+  background: #f8fafc !important;
+  color: #1e293b !important;
+  font-size: 0.85rem !important;
+}
+html.pf-dark .filter-form-group select {
+  border-color: #334155 !important;
+  background: #0f172a !important;
+  color: #f1f5f9 !important;
+}
+.form-submit-group .action-btn {
+  display: block !important;
+  width: 100% !important;
+  text-align: center !important;
+  background: #2563eb !important;
+  color: #ffffff !important;
+  font-weight: 600 !important;
+  font-size: 0.9rem !important;
+  padding: 10px !important;
+  border-radius: 8px !important;
+  cursor: pointer !important;
+  transition: background 0.15s !important;
+}
+.form-submit-group .action-btn:hover {
+  background: #1d4ed8 !important;
+}
+
+/* ============================================================
+   CPPro Standalone Submit Page (/problem/<code>/submit)
+   ============================================================ */
+body.page-problem-submit #problem_submit {
+  max-width: 900px !important;
+  margin: 30px auto !important;
+  background: #ffffff !important;
+  border: 1px solid #e2e8f0 !important;
+  border-radius: 14px !important;
+  padding: 24px !important;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.06) !important;
+}
+html.pf-dark body.page-problem-submit #problem_submit {
+  background: #161f30 !important;
+  border-color: #243048 !important;
+  box-shadow: 0 4px 24px rgba(0, 0, 0, 0.4) !important;
+}
+#submit-wrapper {
+  border-radius: 8px !important;
+  overflow: hidden !important;
+}
+#editor {
+  border: 1px solid #cbd5e1 !important;
+  border-radius: 8px !important;
+  overflow: hidden !important;
+  min-height: 400px !important;
+}
+html.pf-dark #editor {
+  border-color: #334155 !important;
+}
+.submit-bar {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: flex-end !important;
+  gap: 12px !important;
+  margin-top: 16px !important;
+}
+.submit-btn {
+  background: #2563eb !important;
+  color: #ffffff !important;
+  font-weight: 600 !important;
+  padding: 10px 24px !important;
+  border-radius: 8px !important;
+  border: none !important;
+  cursor: pointer !important;
+  font-size: 0.95rem !important;
+  transition: all 0.15s !important;
+}
+.submit-btn:hover {
+  background: #1d4ed8 !important;
+}
+
+/* ============================================================
+   Submission Status / Result Page (CPPro style)
+   ============================================================ */
+.submission-info {
+  background: #ffffff !important;
+  border: 1px solid #e2e8f0 !important;
+  border-radius: 10px !important;
+  padding: 12px 18px !important;
+  display: inline-block !important;
+  margin-bottom: 16px !important;
+  color: #334155 !important;
+}
+html.pf-dark .submission-info {
+  background: #161f30 !important;
+  border-color: #243048 !important;
+  color: #cbd5e1 !important;
+}
+.testcases-table {
+  border-collapse: separate !important;
+  border-spacing: 0 8px !important;
+  width: 100% !important;
+}
+.testcases-table tr {
+  background: #ffffff !important;
+  border-radius: 8px !important;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04) !important;
+}
+html.pf-dark .testcases-table tr {
+  background: #161f30 !important;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.2) !important;
+}
+.testcases-table td, .testcases-table th {
+  padding: 10px 14px !important;
+  border: none !important;
+}

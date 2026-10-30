@@ -1,0 +1,46 @@
+/* playful-perf-v1 — tối ưu hiệu năng animation cho máy yếu (2026-10-29)
+   1) Navbar/modal: bỏ backdrop-filter — paint nặng trên GPU yếu mỗi frame khi cuộn
+   2) body: background-attachment scroll thay vì fixed — hết repaint toàn trang khi cuộn
+   3) Danh sách dài: bỏ entrance animation từng dòng/phần tử (bảng, bài nộp, comment...)
+   4) html.pf-lite (JS tự bật khi máy yếu): tắt toàn bộ animation + transition
+*/
+
+/* ---------- 1) navbar & modal: bỏ blur, nền gần đặc ---------- */
+#nav-container {
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+  background: rgba(255, 255, 255, .97) !important;
+}
+html.pf-dark #nav-container { background: rgba(19, 27, 45, .97) !important; }
+
+#generator-script-modal,
+#testcase-json-modal,
+#cppro-submit-modal,
+.cppro-modal-close {
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+}
+
+/* ---------- 2) nền không repaint khi cuộn ---------- */
+html, body { background-attachment: scroll !important; }
+
+/* ---------- 3) danh sách dài: không animate từng phần tử khi load ---------- */
+table.table tbody tr,
+.submission,
+.comment-wrapper,
+.pf-contest-row,
+.pf-lb-row,
+.blog-box,
+.organization-card,
+.contest-list-page .list-contest {
+  animation: none !important;
+}
+
+/* ---------- 4) chế độ máy yếu ---------- */
+html.pf-lite *,
+html.pf-lite *::before,
+html.pf-lite *::after {
+  animation: none !important;
+  transition: none !important;
+}
+html.pf-lite { scroll-behavior: auto !important; }

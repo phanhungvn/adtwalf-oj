@@ -1,6 +1,7 @@
 from collections import defaultdict
 from functools import partial
 
+from django.http import JsonResponse
 from django.shortcuts import render
 from django.utils.translation import gettext as _
 from packaging import version
@@ -8,7 +9,7 @@ from packaging.version import InvalidVersion
 
 from judge.models import Judge, Language, RuntimeVersion
 
-__all__ = ["status_all", "status_table"]
+__all__ = ["status_all", "status_table", "status_json"]
 
 
 def get_judges(request):
@@ -40,6 +41,33 @@ def status_table(request):
             "judges": judges,
             "see_all_judges": see_all,
         },
+    )
+
+
+def status_json(request):
+    """Compact JSON feed of judge status, used by the homepage judges card."""
+    see_all, judges = get_judges(request)
+    data = []
+    online_count = 0
+    for judge in judges:
+        online = judge.online
+        if online:
+            online_count += 1
+        data.append(
+            {
+                "name": judge.name,
+                "online": online,
+                "ping_ms": int(round(judge.ping * 1000)) if judge.ping is not None else None,
+                "load": round(judge.load, 2) if judge.load is not None else None,
+            }
+        )
+    return JsonResponse(
+        {
+            "online": online_count,
+            "total": len(data),
+            "see_all": see_all,
+            "judges": data,
+        }
     )
 
 

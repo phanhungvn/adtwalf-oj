@@ -52,7 +52,7 @@
              onclick="if (!event.target.closest('a, button, form')) location.href='{{ org.get_absolute_url() }}';"
              onkeydown="if (event.key === 'Enter') location.href='{{ org.get_absolute_url() }}';">
           {% if org.organization_image %}
-            <img class="org-logo" loading="lazy" src="{{ org.organization_image.url }}" alt="{{ org.name }}"
+            <img class="org-logo" loading="lazy" src="{{ org.organization_image|file_url }}" alt="{{ org.name }}"
                  onerror="this.onerror=null;this.src='{{ static('icons/icon.svg') }}';">
           {% else %}
             <img class="org-logo" loading="lazy" src="{{ static('icons/icon.svg') }}" alt="{{ org.name }}"

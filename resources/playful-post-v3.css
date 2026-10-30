@@ -1,0 +1,73 @@
+/* Post detail - CPPro style */
+html, body {
+  background-color: #f2f5fb !important;
+  background-image: radial-gradient(#d7e1f5 1.3px, transparent 1.3px) !important;
+  background-size: 22px 22px !important;
+}
+#navigation {
+  position: sticky !important; top: 0; z-index: 200;
+  background: transparent !important; background-color: transparent !important; background-image: none !important;
+  padding: 12px 18px 12px !important; margin-bottom: 18px !important;
+}
+#nav-shadow { display: none !important; }
+#nav-container {
+  background: #ffffff !important; border-radius: 18px !important;
+  box-shadow: 0 8px 24px rgba(30, 64, 175, .10) !important;
+  max-width: 1320px; margin: 0 auto !important; height: 60px;
+  display: flex; align-items: center; padding: 0 14px !important;
+  border: 1px solid #e6edf9;
+}
+#navicon { display: none !important; }
+#nav-list { display: flex !important; align-items: center; gap: 2px; flex: 1; }
+#nav-list .home-nav-element a { font-weight: 800; color: #2f7bff; font-size: 1.05rem; }
+#nav-list .home-menu-item .nav-home {
+  background: #2f7bff; color: #fff !important; border-radius: 10px;
+  padding: .4rem .8rem; font-weight: 800; display: inline-flex; gap: .35rem; align-items: center;
+}
+#nav-list .nav-icon-link { border-radius: 10px !important; padding: .4rem .6rem !important; display: inline-flex !important; align-items: center; gap: .35rem; margin: 0 1px !important; }
+#nav-list .nav-icon-link:hover { background: #eef3ff !important; }
+#nav-list .pf-nav-label { font-size: .86rem; font-weight: 700; color: #3c4763; white-space: nowrap; }
+#nav-list .nav-icon-link.active { background: #2f7bff !important; }
+#nav-list .nav-icon-link.active .pf-nav-label, #nav-list .nav-icon-link.active i { color: #fff !important; }
+.nav-problems i { color: #22c55e !important; } .nav-contest i { color: #8b5cf6 !important; }
+.nav-courses i { color: #f59e0b !important; } .nav-group i { color: #ec4899 !important; }
+.nav-user i { color: #3b82f6 !important; } .nav-submit i { color: #06b4d4 !important; }
+.nav-quiz i { color: #14b8a6 !important; }
+.navbar-icon { background: #f1f5f9; border-radius: 10px; width: 38px; height: 38px; display: inline-flex !important; align-items: center; justify-content: center; }
+#page-container, #content { background: transparent !important; border: none !important; box-shadow: none !important; }
+#content { width: 100% !important; max-width: 1100px; margin: 0 auto !important; padding: 16px 18px 40px !important; }
+#content.wrapper { background: transparent !important; padding: 16px 18px 40px !important; }
+.pf-post-card { background: #fff; border: 1px solid #e6edf9; border-radius: 20px; box-shadow: 0 10px 26px rgba(30,64,175,.08); padding: 1.4rem 1.6rem; margin-bottom: 1.2rem; }
+.pf-post-back { display: inline-flex; align-items: center; gap: .4rem; color: #2f7bff; font-weight: 700; font-size: .88rem; margin-bottom: .8rem; text-decoration: none; }
+.pf-post-title { font-size: 1.5rem; font-weight: 800; color: #17233f; margin: .2rem 0 .6rem; line-height: 1.4; }
+.pf-post-meta { display: flex; align-items: center; flex-wrap: wrap; gap: .5rem; color: #7b88ad; font-size: .85rem; margin-bottom: 1rem; padding-bottom: .9rem; border-bottom: 1px solid #edf1f8; }
+.pf-post-meta img.user-img { width: 38px; height: 38px; border-radius: 50%; }
+.pf-post-meta .post-authors a { font-weight: 800; color: #17233f; }
+.pf-post-body { font-size: 1rem; line-height: 1.7; color: #26314d; }
+.pf-post-body img { max-width: 100%; height: auto; border-radius: 12px; }
+.pf-post-actions { margin-top: 1rem; padding-top: .8rem; border-top: 1px solid #edf1f8; }
+html.pf-dark, html.pf-dark body { background-color: #0f1420 !important; background-image: radial-gradient(#232c44 1.3px, transparent 1.3px) !important; background-size: 22px 22px !important; }
+html.pf-dark #navigation { background: transparent !important; background-color: transparent !important; background-image: none !important; }
+html.pf-dark #nav-container { background: #161d2e !important; border-color: #2a3550; }
+html.pf-dark #nav-list .pf-nav-label { color: #c6d0e4; }
+html.pf-dark .pf-post-card { background: #161d2e !important; border-color: #2a3550 !important; color: #e6eaf2; }
+html.pf-dark .pf-post-title { color: #eef2fa !important; }
+html.pf-dark .pf-post-body { color: #d4dcea; }
+
+/* style .post-full goc thanh card (khong doi markup) */
+.post-full { background: #fff; border: 1px solid #e6edf9; border-radius: 20px; box-shadow: 0 10px 26px rgba(30,64,175,.08); padding: 1.4rem 1.6rem; max-width: 1100px; margin: 0 auto 1.2rem; }
+.post-full .post-title { font-size: 1.5rem; font-weight: 800; color: #17233f; line-height: 1.4; font-family: inherit; }
+html.pf-dark .post-full { background: #161d2e !important; border-color: #2a3550 !important; color: #e6eaf2; }
+html.pf-dark .post-full .post-title { color: #eef2fa !important; }
+
+@media (max-width: 1020px) {
+  #nav-list .pf-nav-label { display: none; }
+  #navigation { padding: 8px 10px 2px !important; }
+}
+
+/* fix faded right icons in darkmode */
+html.pf-dark .navbar-icon { background: #2a3550 !important; color: #eef2fa !important; opacity: 1 !important; }
+html.pf-dark #chat-icon, html.pf-dark #notification, html.pf-dark #nav-lang-icon, html.pf-dark #nav-darkmode-icon { color: #eef2fa !important; opacity: 1 !important; }
+html.pf-dark .nav-right-text, html.pf-dark h4.nav-right-text, html.pf-dark #nav-lang-icon h4 { color: #eef2fa !important; opacity: 1 !important; }
+html.pf-dark #user-links, html.pf-dark #user-links i { color: #eef2fa !important; opacity: 1 !important; }
+html.pf-dark .navbar-icon:hover { background: #354165 !important; }

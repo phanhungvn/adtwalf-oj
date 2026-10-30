@@ -5,6 +5,7 @@ import io
 import json
 import logging
 import os
+import re
 import zipfile
 
 import yaml
@@ -26,6 +27,7 @@ RESULT_JSON_PREFIX = "submission-results"
 # result JSON (per field), and how much in total per submission. Both keep
 # the JSON file (fetched whole by the frontend) reasonably small.
 CASE_FIELD_MAX_BYTES = int(getattr(settings, "SUBMISSION_CASE_FIELD_MAX_BYTES", 4096))
+CASE_FIELD_MAX_TOKENS = int(getattr(settings, "SUBMISSION_CASE_FIELD_MAX_TOKENS", 100))
 CASE_TOTAL_MAX_BYTES = int(getattr(settings, "SUBMISSION_CASE_TOTAL_MAX_BYTES", 1048576))
 
 
@@ -78,16 +80,31 @@ def _write_exact(path, content):
         )
 
 
+def truncate_tokens(text, max_tokens=CASE_FIELD_MAX_TOKENS):
+    if not text or not isinstance(text, str):
+        return text
+    count = 0
+    pos = 0
+    for m in re.finditer(r"\S+", text):
+        count += 1
+        if count == max_tokens:
+            pos = m.end()
+            break
+    if count >= max_tokens and pos < len(text.rstrip()):
+        return text[:pos] + "\n..."
+    return text
+
+
 def _normalize_case(case):
     result = {
         "case": int(case["case"]),
-        "output": case.get("output") or "",
+        "output": truncate_tokens(case.get("output") or ""),
     }
     if case.get("input_available", "input" in case):
-        result["input"] = case.get("input") or ""
+        result["input"] = truncate_tokens(case.get("input") or "")
         result["input_available"] = True
     if case.get("answer_available", "answer" in case):
-        result["answer"] = case.get("answer") or ""
+        result["answer"] = truncate_tokens(case.get("answer") or "")
         result["answer_available"] = True
     if case.get("feedback"):
         result["feedback"] = case["feedback"]

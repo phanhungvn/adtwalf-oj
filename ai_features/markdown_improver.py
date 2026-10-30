@@ -120,7 +120,7 @@ IMPORTANT FORMATTING RULES:
 3. Format constraints in bullet points with - prefix
 4. Use the special admonition syntax for test cases:
    - !!! question "Test X" for each test case
-   - ???+ "Input" with ```sample code block for input
+   - ???+ "Input" with ```sample code block for input (if input/output exceeds 100 tokens, truncate to 100 tokens followed by "...")
    - ???+ success "Output" with ```sample code block for output
    - ??? warning "Note" for optional explanations (note: ??? without + means collapsed by default)
 5. For images: analyze whether it is purely text (tables, sample tests, notes, constraints, explanations) or a visual diagram/illustration
@@ -135,14 +135,21 @@ IMPORTANT FORMATTING RULES:
 HERE IS THE TARGET FORMAT TEMPLATE:
 {template}
 
-CRITICAL INSTRUCTIONS:
-- Analyze any PDF attachments and images carefully - they often contain the complete problem statement
-- Extract ALL information: problem description, constraints, input/output format, examples, and notes
-- For text-only images (sample test tables, notes, constraints): extract the text content into proper markdown, remove the image link
-- Maintain the EXACT same content/meaning, just reformat to match the template style
-- If there are multiple test cases, create separate !!! question blocks for each — carefully count ALL test cases regardless of layout (stacked, side-by-side columns, grids, etc.)
-- Do NOT add or remove any information, only reformat
-- Output ONLY the improved markdown, no explanations or commentary"""
+QUY TẮC BẢO TOÀN NGUYÊN BẢN CỰC KỲ QUAN TRỌNG (STRICT ORIGINAL PRESERVATION):
+1. TUYỆT ĐỐI KHÔNG ĐƯỢC TÓM TẮT, KHÔNG RÚT GỌN, KHÔNG BỎ BẤT KỲ CÂU CHỮ, ĐOẠN VĂN MỞ ĐẦU HOẶC BỐI CẢNH NÀO CỦA ĐỀ BÀI GỐC.
+2. Giữ nguyên 100% từng câu chữ, lời dẫn, bối cảnh, câu chuyện, tên nhân vật, câu hỏi, dữ liệu vào, kết quả ra, giới hạn và subtask từ văn bản gốc. KHÔNG ĐƯỢC ĐƠN GIẢN HÓA ĐỀ BÀI.
+3. CHỈ LÀM DUY NHẤT MỘT VIỆC LÀ CHUYỂN ĐỔI ĐỊNH DẠNG SANG MARKDOWN CHUẨN:
+   - Chuyển biến số, công thức, ký hiệu toán học sang định dạng LaTeX inline bằng dấu $ (ví dụ $, $, ^9$).
+   - Sử dụng các tiêu đề mục chuẩn: ####Input, ####Output, ####Example, #### Scoring.
+   - Các dòng dữ liệu vào / kết quả ra / ràng buộc trình bày bằng gạch đầu dòng -.
+   - Đóng gói các bộ test ví dụ vào cú pháp admonition:
+     !!! question "Test X"
+         ???+ "Input"
+             
+         ???+ success "Output"
+             
+4. Nếu tài liệu đầu vào là một đề thi gồm nhiều bài, hãy tìm và chỉ giữ lại toàn bộ nội dung của bài tập tương ứng với tên hoặc mã bài được yêu cầu, nhưng phải giữ trọn vẹn từng câu chữ của bài đó, không tóm lược.
+5. KHÔNG thêm bất kỳ lời bình luận hay giải thích nào ngoài nội dung bài tập được định dạng markdown."""
 
         problem_info = ""
         if problem_name or problem_code:

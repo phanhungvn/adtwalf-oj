@@ -1,14 +1,18 @@
-{% if request.in_contest and request.participation.contest.logo_override_image %}
-  <img src="{{ request.participation.contest.logo_override_image|camo }}" alt="{{ SITE_NAME }}" height="44" style="border: none">
-{% elif request.course and request.course.course_image %}
-  <img src="{{ request.course.course_image.url|camo }}" alt="{{ SITE_NAME }}" height="44" style="border: none">
-{% elif request.organization and request.organization.organization_image %}
-  <img src="{{ request.organization.organization_image.url|camo }}" alt="{{ SITE_NAME }}" height="44" style="border: none">
-{% elif organization_image is defined and organization_image %}
-  <img src="{{ organization_image.url|camo }}" alt="{{ SITE_NAME }}" height="44" style="border: none">
-{% elif logo_override_image is defined and logo_override_image %}
-  <img src="{{ logo_override_image|camo }}" alt="{{ SITE_NAME }}" height="44" style="border: none">
-{% else %}
-  <img src="{{ static('icons/logo.svg') }}" alt="{{ SITE_NAME }}" height="44"
-       onerror="this.src=&quot;{{ static('icons/logo.png') }}&quot;; this.onerror=null" style="border: none">
-{% endif %}
+<div class="adtwalf-brand" style="display: inline-flex; align-items: center; gap: 12px; text-decoration: none;">
+  <!-- Distinctive Brand Icon: Hexagon Shield with Cyber Code Wave -->
+  <div style="position: relative; width: 38px; height: 38px; border-radius: 10px; background: linear-gradient(135deg, #2563eb, #06b6d4); display: flex; align-items: center; justify-content: center; box-shadow: 0 4px 14px rgba(37, 99, 235, 0.45); flex-shrink: 0;">
+    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+      <polygon points="12 2 2 7 12 12 22 7 12 2"></polygon>
+      <polyline points="2 17 12 22 22 17"></polyline>
+      <polyline points="2 12 12 17 22 12"></polyline>
+    </svg>
+  </div>
+  <!-- Distinctive Typography: ADTWALF + OJ Super Sub -->
+  <div style="display: flex; flex-direction: column; line-height: 1.1;">
+    <div style="display: flex; align-items: center; gap: 6px;">
+      <span style="font-family: 'Montserrat', system-ui, -apple-system, sans-serif; font-weight: 900; font-size: 1.25rem; letter-spacing: 0.8px; color: #ffffff;">ADTWALF</span>
+      <span style="background: linear-gradient(135deg, #f97316, #ef4444); color: #ffffff; font-size: 0.65rem; font-weight: 800; padding: 2px 5px; border-radius: 4px; letter-spacing: 0.5px;">OJ</span>
+    </div>
+    <span style="font-family: system-ui, -apple-system, sans-serif; font-size: 0.65rem; font-weight: 600; color: #64748b; letter-spacing: 1.5px; text-transform: uppercase;">Competitive Arena</span>
+  </div>
+</div>

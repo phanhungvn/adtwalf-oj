@@ -79,10 +79,11 @@ def is_checker_timeout_error(error):
 
 def submission_related(queryset):
     return queryset.select_related(
-        "user", "problem", "language", "contest_object"
+        "user", "user__user", "problem", "language", "contest_object"
     ).only(
         "id",
         "user__id",
+        "user__user__is_superuser",
         "problem__name",
         "problem__code",
         "problem__is_public",

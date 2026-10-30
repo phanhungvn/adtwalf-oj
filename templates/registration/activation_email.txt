@@ -1,9 +1,11 @@
-Please activate your {{ site.name }} account in {{ expiration_days }} days.
+Chào {{ user.username }},
 
-Please click on the following link to activate your account:
-    http://{{ site.domain }}/accounts/activate/{{ activation_key }}/
+Cảm ơn bạn đã đăng ký tài khoản tại {{ site.name }}.
+Vui lòng nhấp vào liên kết sau để kích hoạt tài khoản của bạn (hạn trong {{ expiration_days }} ngày):
+    https://{{ site.domain }}/accounts/activate/{{ activation_key }}/
 
-Alternatively, you can reply to this message to activate your account.
-Your reply must keep the following text intact for this to work:
-
+Mã kích hoạt của bạn:
 {{ activation_key }}
+
+Trân trọng,
+Ban quản trị {{ site.name }}

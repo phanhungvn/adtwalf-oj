@@ -42,3 +42,10 @@ plan/
 .playwright-mcp/
 playwright.config.ts
 tmp/
+
+# Local runtime artifacts (added for adtwalf-oj)
+*.log
+*.bak
+*.bak_*
+*_progress.json
+batch_ai_progress.json

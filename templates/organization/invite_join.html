@@ -4,7 +4,7 @@
   <div class="org-invite-join">
     {% if organization.organization_image %}
       <img
-        src="{{ organization.organization_image.url }}"
+        src="{{ organization.organization_image|file_url }}"
         alt="{{ organization.name }}"
         class="org-invite-image"
       >

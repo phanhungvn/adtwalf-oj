@@ -20,7 +20,7 @@
     <div class="current-preview">
       {% if widget.widget_type == 'image' %}
         <a href="{{ widget.value.url }}" data-featherlight="image" data-featherlight-variant="image-widget-lightbox">
-          <img src="{{ widget.value.url }}" width="{{ widget.width }}" height="{{ widget.height }}" alt="">
+          <img src="{{ widget.value|file_url }}" width="{{ widget.width }}" height="{{ widget.height }}" alt="">
           <div class="image-overlay"><i class="fa fa-search-plus"></i></div>
         </a>
       {% else %}

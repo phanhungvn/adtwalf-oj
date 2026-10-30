@@ -404,3 +404,65 @@ def generate_solution_codes_task(
             "count": 0,
             "error": str(e),
         }
+
+@shared_task(bind=True)
+def auto_improve_problem_markdown_task(self, problem_id, user_id=None):
+    """
+    Background task triggered automatically when a problem is created or a new PDF/description
+    is uploaded by a user.
+    """
+    import time
+    from ai_features.pdf_extract import extract_pdf_text
+
+    try:
+        problem = Problem.objects.get(id=problem_id)
+        code = problem.code
+        name = problem.name
+        logger.info(f"[AutoImprove] Triggered for problem {code} (ID: {problem_id})")
+
+        # Extract PDF (digital text, OCR fallback) or fall back to description
+        pdf_text = ""
+        if problem.pdf_description and problem.pdf_description.name:
+            try:
+                pdf_text = extract_pdf_text(problem.pdf_description.path)
+            except Exception as e:
+                logger.warning(f"[AutoImprove] PDF extraction error for {code}: {e}")
+
+        curr_desc = problem.description or ""
+        if pdf_text.strip():
+            statement = f"NỘI DUNG TỪ ĐỀ BÀI PDF:\n\n{pdf_text}\n"
+            if curr_desc.strip():
+                statement += f"\nMÔ TẢ HIỆN TẠI:\n{curr_desc}\n"
+        else:
+            statement = curr_desc
+
+        if not statement.strip():
+            logger.info(f"[AutoImprove] Nothing to improve for {code}")
+            return {"success": False, "error": "No content"}
+
+        from ai_features.problem_tag_service import get_config
+        from ai_features.markdown_improver import MarkdownImprover
+        cfg = get_config()
+        improver = MarkdownImprover(api_key=cfg.api_key, bot_name="gemini-2.5-flash", sleep_time=2.0)
+        
+        improved_md = None
+        invalid_phrases = ["sorry, something went wrong", "having a hard time", "encountered an error", "seem to be encountering"]
+        for attempt in range(3):
+            res = improver.improve_markdown(statement, problem_name=name, problem_code=code)
+            cand = res.get("improved_markdown")
+            if res.get("success") and cand and not any(p in cand.lower() for p in invalid_phrases):
+                improved_md = cand
+                break
+            time.sleep(2.5 * (attempt + 1))
+
+        if improved_md:
+            problem.description = improved_md
+            problem.partial = True
+            problem._bypass_points_cap = True
+            problem.save()
+            logger.info(f"[AutoImprove] Successfully beautified markdown for {code} ({len(improved_md)} chars)!")
+            return {"success": True, "code": code}
+        return {"success": False, "error": "Failed to improve"}
+    except Exception as e:
+        logger.error(f"[AutoImprove] Error for problem {problem_id}: {e}")
+        return {"success": False, "error": str(e)}

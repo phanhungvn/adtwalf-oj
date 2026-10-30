@@ -581,6 +581,15 @@ DEFAULT_AUTO_FIELD = "django.db.models.AutoField"
 # Chunk upload
 CHUNK_UPLOAD_DIR = "/tmp/chunk_upload_tmp"
 
+# Image uploads are hosted on catbox.moe (see judge/utils/catbox.py). Enabling
+# this exposes the image button / paste-upload in pagedown editors; the actual
+# storage happens on catbox via the overridden /pagedown/image-upload/ endpoint.
+PAGEDOWN_IMAGE_UPLOAD_ENABLED = True
+PAGEDOWN_IMAGE_UPLOAD_MAX_SIZE = 5 * 1024 * 1024
+
+# Catbox.moe account used for all image uploads.
+CATBOX_USERHASH = "18cd2e188a6ef7216aa47bccb"
+
 # Rate limit
 RL_VOTE = "200/h"
 RL_COMMENT = "30/h"

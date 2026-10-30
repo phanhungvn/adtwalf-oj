@@ -97,7 +97,7 @@
       {% for course in courses %}
         <div class="course-item">
           {% if course.course_image %}
-            <img src="{{ course.course_image.url }}" alt="{{ course.name }}" class="course-image">
+            <img src="{{ course.course_image|file_url }}" alt="{{ course.name }}" class="course-image">
           {% else %}
             <div class="course-image" style="background: linear-gradient(135deg, #667eea, #764ba2);"></div>
           {% endif %}

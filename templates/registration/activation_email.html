@@ -1,18 +1,18 @@
-{% set url_path = "/accounts/activate/" + activation_key %}
-{% set title = _("Account activation") %}
-{% set message = _("Thanks for registering! We're glad to have you. The last step is activating your account. Please activate your account in the next %(expiration_days)d days.", expiration_days=expiration_days) %}
+{% set url_path = '/accounts/activate/' + activation_key %}
+{% set title = _('Account activation') %}
+{% set message = _('Cảm ơn bạn đã đăng ký tài khoản tại ADTWALF! Để hoàn tất, vui lòng nhấn nút bên dưới hoặc sao chép liên kết để kích hoạt tài khoản của bạn (hạn trong %(expiration_days)d ngày).', expiration_days=expiration_days) %}
 {% set username = user.username %}
-{% set button_text = _("Activate") %}
+{% set button_text = _('Kích hoạt tài khoản ngay') %}
 {% set domain = site.domain %}
-{% if protocol is not defined %}
-  {% set protocol = "https" if request.is_secure() else "http" %}
-{% endif %}
-{% include "general_email.html" %}
-<br>
-{{_("Alternatively, you can reply to this message to activate your account. Your reply must keep the following text intact for this to work:")}}
+{% set protocol = 'https' %}
+{% include 'general_email.html' %}
 
-<pre style="margin-left:1em">
-{{ activation_key }}
-</pre>
-
-{{_("See you soon!")}}
+<div style='max-width: 600px; margin: 15px auto; padding: 15px; background: #fdfdfe; border: 1px solid #e2e8f0; border-radius: 6px; font-family: sans-serif; font-size: 14px; color: #475569;'>
+  <p style='margin-top: 0;'><b>Mã kích hoạt của bạn:</b></p>
+  <div style='background: #edf2f7; padding: 10px 15px; border-radius: 4px; word-break: break-all; font-family: monospace; font-size: 13px; color: #1a202c;'>
+    {{ activation_key }}
+  </div>
+  <p style='margin-bottom: 0; margin-top: 10px;'>Nếu không bấm được nút trên, hãy dán liên kết sau vào trình duyệt:<br>
+    <a href='https://{{ site.domain }}/accounts/activate/{{ activation_key }}/' style='color: #3182ce; word-break: break-all;'>https://{{ site.domain }}/accounts/activate/{{ activation_key }}/</a>
+  </p>
+</div>

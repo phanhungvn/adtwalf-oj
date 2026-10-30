@@ -1,0 +1,84 @@
+{% if judges_info %}
+<section class="pf-card pf-judges-card" id="pf-judges-card" data-url="{{ url('judge_status_json') }}">
+  <div class="pf-card-head">
+    <span class="pf-ico green"><i class="fa fa-server"></i></span>
+    <h3>{{ _('Judges') }}</h3>
+    <span class="pf-judges-badge" id="pf-judges-badge"><span class="pf-judges-dot-live"></span>{{ judges_info.online }} online</span>
+  </div>
+  <div class="pf-judge-list" id="pf-judge-list">
+    {% for j in judges_info.judges %}
+    <div class="pf-judge-row{% if not j.online %} off{% endif %}">
+      <span class="pf-judge-dot"></span>
+      <span class="pf-judge-name"{% if j.load is not none %} title="load: {{ '%.2f'|format(j.load) }}"{% endif %}>{{ j.name }}</span>
+      {% if j.online %}
+      <span class="pf-judge-ping {{ j.cls }}"{% if j.load is not none %} title="load: {{ '%.2f'|format(j.load) }}"{% endif %}>{{ j.ping_ms }} ms</span>
+      {% else %}
+      <span class="pf-judge-ping off">{{ _('Offline') }}</span>
+      {% endif %}
+    </div>
+    {% endfor %}
+    {% if not judges_info.judges %}
+    <div class="pf-judge-row off">
+      <span class="pf-judge-dot"></span>
+      <span class="pf-judge-name">{{ _('No judges online') }}</span>
+    </div>
+    {% endif %}
+  </div>
+  <a class="pf-judges-more" href="{{ url('status_all') }}">{{ _('Detailed status') }} &rsaquo;</a>
+</section>
+<script>
+(function () {
+  var card = document.getElementById('pf-judges-card');
+  if (!card) return;
+  var list = document.getElementById('pf-judge-list');
+  var badge = document.getElementById('pf-judges-badge');
+  var OFFLINE_TEXT = '{{ _('Offline') }}';
+  var EMPTY_TEXT = '{{ _('No judges online') }}';
+  function esc(s) {
+    return String(s).replace(/[&<>"']/g, function (c) {
+      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+    });
+  }
+  function pingCls(ms) {
+    if (ms == null) return 'warn';
+    if (ms < 120) return 'good';
+    if (ms < 400) return 'warn';
+    return 'bad';
+  }
+  function render(data) {
+    if (!data || !data.judges) return;
+    var rows = '';
+    for (var i = 0; i < data.judges.length; i++) {
+      var j = data.judges[i];
+      rows += '<div class="pf-judge-row' + (j.online ? '' : ' off') + '" style="animation-delay:' + (i * 45) + 'ms">'
+        + '<span class="pf-judge-dot"></span>'
+        + '<span class="pf-judge-name"' + (j.load != null ? ' title="load: ' + j.load.toFixed(2) + '"' : '') + '>' + esc(j.name) + '</span>';
+      if (j.online) {
+        rows += '<span class="pf-judge-ping ' + pingCls(j.ping_ms) + '"'
+          + (j.load != null ? ' title="load: ' + j.load.toFixed(2) + '"' : '')
+          + '>' + (j.ping_ms == null ? '…' : j.ping_ms + ' ms') + '</span>';
+      } else {
+        rows += '<span class="pf-judge-ping off">' + esc(OFFLINE_TEXT) + '</span>';
+      }
+      rows += '</div>';
+    }
+    if (!rows) {
+      rows = '<div class="pf-judge-row off"><span class="pf-judge-dot"></span><span class="pf-judge-name">' + esc(EMPTY_TEXT) + '</span></div>';
+    }
+    list.innerHTML = rows;
+    if (badge) badge.innerHTML = '<span class="pf-judges-dot-live"></span>' + data.online + ' online';
+  }
+  function tick() {
+    if (document.visibilityState !== 'visible') return;
+    fetch(card.getAttribute('data-url'), { headers: { 'Accept': 'application/json' } })
+      .then(function (r) { return r.ok ? r.json() : null; })
+      .then(function (d) { if (d) render(d); })
+      .catch(function () {});
+  }
+  setInterval(tick, 30000);
+  document.addEventListener('visibilitychange', function () {
+    if (document.visibilityState === 'visible') tick();
+  });
+})();
+</script>
+{% endif %}

@@ -1,0 +1,387 @@
+/* ==========================================================================
+   CPPRO-INSPIRED ULTRA MODERN PLAYFUL SOLVE V4
+   Full CSS Implementation for Problem Detail, Submit, and Submissions List
+   ========================================================================== */
+
+/* 1. Global Page Background & Canvas */
+html:not(.pf-dark), html:not(.pf-dark) body {
+  background-color: #f2f5fb !important;
+  background-image: radial-gradient(#d7e1f5 1.3px, transparent 1.3px) !important;
+  background-size: 22px 22px !important;
+  background-attachment: fixed !important;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif !important;
+}
+
+html.pf-dark, html.pf-dark body {
+  background-color: #0b111e !important;
+  background-image: radial-gradient(#1f293d 1.3px, transparent 1.3px) !important;
+  background-size: 22px 22px !important;
+  background-attachment: fixed !important;
+  color: #e2e8f0 !important;
+}
+
+/* 2. Container Unification */
+main#content,
+main#content.wrapper,
+#content.wrapper,
+#content {
+  background: transparent !important;
+  box-shadow: none !important;
+  border: none !important;
+  max-width: 1440px !important;
+  margin: 0 auto 50px !important;
+  padding: 10px 20px 40px !important;
+  width: 100% !important;
+  box-sizing: border-box !important;
+}
+
+#common-content {
+  display: grid !important;
+  grid-template-columns: 1fr 340px !important;
+  gap: 24px !important;
+  align-items: start !important;
+}
+
+@media (max-width: 1024px) {
+  #common-content {
+    grid-template-columns: 1fr !important;
+  }
+}
+
+/* Explicit order: left statement first, right sidebar second */
+#content-left.split-common-content,
+#content-left {
+  order: 1 !important;
+  grid-column: 1 !important;
+  min-width: 0 !important;
+  width: 100% !important;
+}
+
+#content-right.problem-content-right,
+#content-right {
+  order: 2 !important;
+  grid-column: 2 !important;
+  width: 340px !important;
+  min-width: 340px !important;
+  max-width: 340px !important;
+}
+
+@media (max-width: 1024px) {
+  #content-right.problem-content-right,
+  #content-right {
+    grid-column: 1 !important;
+    width: 100% !important;
+    min-width: 100% !important;
+    max-width: 100% !important;
+  }
+}
+
+/* 3. Problem Detail Main Card (Left) */
+#content-left .content-description.screen {
+  background: #ffffff !important;
+  border: 1.5px solid #eef2f6 !important;
+  border-radius: 20px !important;
+  padding: 2.2rem 2.6rem !important;
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.04) !important;
+  margin-bottom: 2rem !important;
+}
+
+html.pf-dark #content-left .content-description.screen {
+  background: #111827 !important;
+  border-color: #1f2a3f !important;
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.35) !important;
+  color: #e2e8f0 !important;
+}
+
+/* Hide legacy title and legacy colored specs box */
+.problem-title,
+#problem-title,
+.new-problem-info {
+  display: none !important;
+}
+
+/* CPPro Modern Clean Header */
+.cppro-problem-header {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  flex-wrap: wrap !important;
+  gap: 14px !important;
+  padding-bottom: 1.5rem !important;
+  margin-bottom: 1.8rem !important;
+  border-bottom: 1px solid #f1f5f9 !important;
+}
+
+html.pf-dark .cppro-problem-header {
+  border-bottom-color: #1f2a3f !important;
+}
+
+.cppro-header-left {
+  display: flex !important;
+  align-items: center !important;
+  gap: 14px !important;
+  flex-wrap: wrap !important;
+}
+
+.cppro-problem-title {
+  margin: 0 !important;
+  font-size: 1.65rem !important;
+  font-weight: 800 !important;
+  color: #0f172a !important;
+  letter-spacing: -0.02em !important;
+}
+
+html.pf-dark .cppro-problem-title {
+  color: #f1f5f9 !important;
+}
+
+.cppro-fileio-badge {
+  background: #fffbeb !important;
+  color: #b45309 !important;
+  border: 1px solid #fef3c7 !important;
+  padding: 5px 12px !important;
+  border-radius: 8px !important;
+  font-size: 0.82rem !important;
+  font-weight: 700 !important;
+  font-family: ui-monospace, SFMono-Regular, monospace !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 6px !important;
+}
+
+html.pf-dark .cppro-fileio-badge {
+  background: #2d2208 !important;
+  color: #fcd34d !important;
+  border-color: #45340a !important;
+}
+
+.cppro-pdf-btn {
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 6px !important;
+  color: #ef4444 !important;
+  font-weight: 700 !important;
+  font-size: 0.88rem !important;
+  text-decoration: none !important;
+  transition: all 0.2s ease !important;
+  padding: 6px 12px !important;
+  border-radius: 8px !important;
+}
+
+.cppro-pdf-btn:hover {
+  background: #fef2f2 !important;
+}
+
+html.pf-dark .cppro-pdf-btn:hover {
+  background: #2a151b !important;
+}
+
+/* Headings in Problem Body */
+#content-left .content-description h3,
+#content-left .content-description h4 {
+  font-size: 1.25rem !important;
+  font-weight: 800 !important;
+  color: #0f172a !important;
+  margin-top: 2rem !important;
+  margin-bottom: 0.75rem !important;
+  letter-spacing: -0.01em !important;
+}
+
+html.pf-dark #content-left .content-description h3,
+html.pf-dark #content-left .content-description h4 {
+  color: #f1f5f9 !important;
+}
+
+#content-left .content-description p,
+#content-left .content-description li {
+  font-size: 1rem !important;
+  line-height: 1.7 !important;
+  color: #334155 !important;
+}
+
+html.pf-dark #content-left .content-description p,
+html.pf-dark #content-left .content-description li {
+  color: #cbd5e1 !important;
+}
+
+/* 4. Right Sidebar: CPPro Design */
+#content-right .info-float {
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 16px !important;
+}
+
+/* Top Action Button: Gửi bài giải */
+.cppro-main-submit-btn {
+  background: linear-gradient(135deg, #1d4ed8, #2563eb) !important;
+  color: #ffffff !important;
+  border-radius: 14px !important;
+  padding: 14px 20px !important;
+  font-weight: 800 !important;
+  font-size: 1.05rem !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 10px !important;
+  box-shadow: 0 4px 14px rgba(37, 99, 235, 0.3) !important;
+  border: none !important;
+  text-decoration: none !important;
+  width: 100% !important;
+  box-sizing: border-box !important;
+  cursor: pointer !important;
+  transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1) !important;
+}
+
+.cppro-main-submit-btn:hover {
+  transform: translateY(-2px) !important;
+  box-shadow: 0 6px 20px rgba(37, 99, 235, 0.45) !important;
+  color: #ffffff !important;
+}
+
+.cppro-main-submit-btn.disabled {
+  background: #94a3b8 !important;
+  cursor: not-allowed !important;
+  box-shadow: none !important;
+  transform: none !important;
+}
+
+/* CPPro Side Cards (Menu & Specs) */
+.cppro-side-card {
+  background: #ffffff !important;
+  border: 1.5px solid #eef2f6 !important;
+  border-radius: 18px !important;
+  padding: 8px !important;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.03) !important;
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 4px !important;
+}
+
+html.pf-dark .cppro-side-card {
+  background: #111827 !important;
+  border-color: #1f2a3f !important;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.25) !important;
+}
+
+/* CPPro Menu Item Links */
+.cppro-side-item {
+  display: flex !important;
+  align-items: center !important;
+  padding: 11px 16px !important;
+  border-radius: 12px !important;
+  color: #334155 !important;
+  font-weight: 700 !important;
+  font-size: 0.93rem !important;
+  text-decoration: none !important;
+  transition: all 0.15s ease !important;
+}
+
+.cppro-side-item i {
+  color: #3b82f6 !important;
+  font-size: 1rem !important;
+  width: 22px !important;
+  text-align: center !important;
+  margin-right: 12px !important;
+}
+
+.cppro-side-item span {
+  flex: 1 !important;
+}
+
+.cppro-side-item::after {
+  content: "\f054" !important;
+  font-family: "Font Awesome 6 Free", "FontAwesome" !important;
+  font-weight: 900 !important;
+  font-size: 0.75rem !important;
+  color: #94a3b8 !important;
+  margin-left: auto !important;
+}
+
+.cppro-side-item:hover {
+  background: #f1f5f9 !important;
+  color: #1d4ed8 !important;
+}
+
+html.pf-dark .cppro-side-item {
+  color: #cbd5e1 !important;
+}
+
+html.pf-dark .cppro-side-item:hover {
+  background: #19243a !important;
+  color: #60a5fa !important;
+}
+
+/* Specs & Metadata Card */
+.cppro-meta-card {
+  padding: 18px 20px !important;
+  gap: 0 !important;
+}
+
+.cppro-meta-row {
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 4px !important;
+  padding: 10px 0 !important;
+  border-bottom: 1px solid #f1f5f9 !important;
+}
+
+html.pf-dark .cppro-meta-row {
+  border-bottom-color: #1e293b !important;
+}
+
+.cppro-meta-row:last-child {
+  border-bottom: none !important;
+}
+
+.cppro-meta-head {
+  display: flex !important;
+  align-items: center !important;
+  gap: 8px !important;
+  font-size: 0.76rem !important;
+  font-weight: 800 !important;
+  text-transform: uppercase !important;
+  color: #64748b !important;
+  letter-spacing: 0.05em !important;
+}
+
+html.pf-dark .cppro-meta-head {
+  color: #94a3b8 !important;
+}
+
+.cppro-meta-head i {
+  color: #3b82f6 !important;
+  font-size: 0.88rem !important;
+}
+
+.cppro-meta-val {
+  font-size: 0.98rem !important;
+  font-weight: 700 !important;
+  color: #0f172a !important;
+  padding-left: 24px !important;
+}
+
+html.pf-dark .cppro-meta-val {
+  color: #f1f5f9 !important;
+}
+
+.cppro-lang-pill {
+  display: inline-block !important;
+  background: #f1f5f9 !important;
+  color: #475569 !important;
+  padding: 4px 10px !important;
+  border-radius: 8px !important;
+  font-size: 0.82rem !important;
+  font-weight: 600 !important;
+}
+
+html.pf-dark .cppro-lang-pill {
+  background: #1e293b !important;
+  color: #94a3b8 !important;
+}
+
+/* 5. Submissions List View (Image 3) */
+.submission-list-page,
+#submissions-table-container {
+  max-width: 1440px !important;
+  margin: 0 auto 50px !important;
+}

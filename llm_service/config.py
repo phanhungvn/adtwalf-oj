@@ -18,32 +18,44 @@ DEFAULT_MAX_RETRIES = 1
 # context_tokens: model's input context window size
 CHATBOT_SUPPORTED_MODELS = [
     {
-        "id": "Gemini-3-Flash",
-        "name": "Gemini 3 Flash",
+        "id": "gemini-3.7-flash",
+        "name": "Gemini 3.7 Flash",
         "default": True,
         "context_tokens": 1_000_000,
     },
     {
-        "id": "Claude-Sonnet-4.6",
-        "name": "Claude Sonnet 4.6",
+        "id": "gemini-3.6-flash",
+        "name": "Gemini 3.6 Flash",
         "default": False,
         "context_tokens": 1_000_000,
     },
     {
-        "id": "Claude-Opus-4.7",
-        "name": "Claude Opus 4.7",
+        "id": "gemini-3.5-flash-thinking",
+        "name": "Gemini 3.5 Flash Thinking",
         "default": False,
         "context_tokens": 1_000_000,
     },
     {
-        "id": "gpt-5.4",
-        "name": "GPT 5.4",
-        "default": False,
-        "context_tokens": 1_000_000,
-    },
-    {
-        "id": "Gemini-3.1-Pro",
+        "id": "gemini-3.1-pro",
         "name": "Gemini 3.1 Pro",
+        "default": False,
+        "context_tokens": 1_000_000,
+    },
+    {
+        "id": "gemini-3.5-flash-thinking-lite",
+        "name": "Gemini 3.5 Flash Thinking Lite",
+        "default": False,
+        "context_tokens": 1_000_000,
+    },
+    {
+        "id": "gemini-flash-lite",
+        "name": "Gemini Flash Lite",
+        "default": False,
+        "context_tokens": 1_000_000,
+    },
+    {
+        "id": "gemini-auto",
+        "name": "Gemini Auto (Tự động chọn)",
         "default": False,
         "context_tokens": 1_000_000,
     },
@@ -57,6 +69,7 @@ class LLMConfig:
 
     def __init__(self):
         self.api_key: Optional[str] = None
+        self.api_base_url: str = "http://172.17.0.1:909/v1"
         self.bot_name: str = DEFAULT_BOT_NAME
         self.sleep_time: float = DEFAULT_SLEEP_TIME
         self.timeout: int = DEFAULT_TIMEOUT
@@ -81,7 +94,8 @@ class LLMConfig:
         try:
             from django.conf import settings
 
-            self.api_key = getattr(settings, "POE_API_KEY", None)
+            self.api_key = getattr(settings, "POE_API_KEY", getattr(settings, "AI_API_KEY", None))
+            self.api_base_url = getattr(settings, "AI_API_BASE_URL", "http://172.17.0.1:909/v1")
             self.bot_name = getattr(settings, "POE_BOT_NAME", DEFAULT_BOT_NAME)
             self.sleep_time = getattr(settings, "POE_SLEEP_TIME", DEFAULT_SLEEP_TIME)
             self.timeout = getattr(settings, "POE_TIMEOUT", DEFAULT_TIMEOUT)

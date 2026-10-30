@@ -4322,6 +4322,30 @@ msgstr "Đom đóm"
 msgid "Lunar New Year"
 msgstr "Tết Nguyên Đán"
 
+#: judge/models/profile.py:59
+msgid "Shooting Stars"
+msgstr "Sao băng"
+
+#: judge/models/profile.py:60
+msgid "Aurora"
+msgstr "Cực quang"
+
+#: judge/models/profile.py:61
+msgid "Twinkle Stars"
+msgstr "Sao lấp lánh"
+
+#: judge/models/profile.py:62
+msgid "Bubbles"
+msgstr "Bong bóng"
+
+#: judge/models/profile.py:63
+msgid "Matrix Rain"
+msgstr "Mã rơi"
+
+#: judge/models/profile.py:64
+msgid "Dreamy Bokeh"
+msgstr "Ánh sáng ảo mộng"
+
 #: judge/models/profile.py:99 judge/signals/official_school.py:20
 msgid "Official schools must remain closed and non-community."
 msgstr ""
@@ -18732,3 +18756,15 @@ msgstr "Mở tab mới"
 #: templates/problem/problem.html:0 templates/problem/feed/item.html:0
 msgid "Fullscreen"
 msgstr "Toàn màn hình"
+
+#: templates/home/right-judges.html:16
+msgid "Offline"
+msgstr "Ngoại tuyến"
+
+#: templates/home/right-judges.html:30
+msgid "Detailed status"
+msgstr "Trạng thái chi tiết"
+
+#: templates/home/right-judges.html:23
+msgid "No judges online"
+msgstr "Không có máy chấm nào online"

@@ -1,0 +1,324 @@
+/* ==========================================================================
+   PLAYFUL SOLVE V2
+   Synchronized Theme for Problem Detail, Submit, and Submission Status
+   ========================================================================== */
+
+/* 1. Global Page Background & Canvas */
+html:not(.pf-dark), html:not(.pf-dark) body {
+  background-color: #f2f5fb !important;
+  background-image: radial-gradient(#d7e1f5 1.3px, transparent 1.3px) !important;
+  background-size: 22px 22px !important;
+  background-attachment: fixed !important;
+}
+
+html.pf-dark, html.pf-dark body {
+  background-color: #0f1420 !important;
+  background-image: radial-gradient(#232c44 1.3px, transparent 1.3px) !important;
+  background-size: 22px 22px !important;
+  background-attachment: fixed !important;
+  color: #e2e8f0 !important;
+}
+
+/* 2. Main Wrapper Unification */
+main#content,
+main#content.wrapper,
+#content.wrapper {
+  background: transparent !important;
+  box-shadow: none !important;
+  border: none !important;
+  max-width: 1380px !important;
+  margin: 0 auto 50px !important;
+  padding: 10px 18px 40px !important;
+}
+
+/* 3. Problem Detail Page */
+#common-content {
+  display: flex !important;
+  gap: 24px !important;
+  align-items: flex-start !important;
+}
+
+@media (max-width: 992px) {
+  #common-content {
+    flex-direction: column !important;
+  }
+}
+
+#content-left.split-common-content {
+  flex: 1 1 0% !important;
+  min-width: 0 !important;
+}
+
+#content-right.problem-content-right {
+  flex: 0 0 320px !important;
+  width: 320px !important;
+}
+
+/* Left Content: Title Card & Statement Card */
+#content-left .content-description.screen {
+  background: #ffffff !important;
+  border: 1px solid #eef2f6 !important;
+  border-radius: 24px !important;
+  padding: 2.5rem !important;
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.04) !important;
+  margin-bottom: 2rem !important;
+}
+
+html.pf-dark #content-left .content-description.screen {
+  background: #111827 !important;
+  border-color: #1f293d !important;
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.3) !important;
+  color: #e2e8f0 !important;
+}
+
+/* Problem Title Bar (Inside Card or Above) */
+.problem-title,
+#problem-title {
+  margin-bottom: 1.5rem !important;
+}
+
+.problem-title h2,
+#problem-title h2 {
+  font-size: 1.95rem !important;
+  font-weight: 800 !important;
+  color: #0f172a !important;
+  letter-spacing: -0.02em !important;
+  display: flex !important;
+  align-items: center !important;
+  gap: 12px !important;
+}
+
+html.pf-dark .problem-title h2,
+html.pf-dark #problem-title h2 {
+  color: #f1f5f9 !important;
+}
+
+/* PDF link button */
+.problem-detail-page a[href*="pdf"],
+a[href*="/pdf/"] {
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 6px !important;
+  background: #fef2f2 !important;
+  color: #dc2626 !important;
+  border: 1px solid #fecaca !important;
+  padding: 8px 16px !important;
+  border-radius: 12px !important;
+  font-weight: 700 !important;
+  font-size: 0.9rem !important;
+  text-decoration: none !important;
+  transition: all 0.2s ease !important;
+}
+
+html.pf-dark .problem-detail-page a[href*="pdf"],
+html.pf-dark a[href*="/pdf/"] {
+  background: #2a1b24 !important;
+  color: #f87171 !important;
+  border-color: #4c1d2e !important;
+}
+
+/* Right Sidebar: Sideboxes */
+#content-right .sidebox,
+#content-right .sidebox-content,
+#content-right .problem-sidebox {
+  background: #ffffff !important;
+  border: 1px solid #eef2f6 !important;
+  border-radius: 20px !important;
+  padding: 1.5rem !important;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.03) !important;
+  margin-bottom: 1.5rem !important;
+}
+
+html.pf-dark #content-right .sidebox,
+html.pf-dark #content-right .sidebox-content,
+html.pf-dark #content-right .problem-sidebox {
+  background: #111827 !important;
+  border-color: #1f293d !important;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.25) !important;
+}
+
+/* Submit Action Button on Problem Detail */
+#content-right a[href*="/submit"] {
+  background: linear-gradient(135deg, #10b981, #059669) !important;
+  color: #ffffff !important;
+  border-radius: 16px !important;
+  padding: 14px 24px !important;
+  font-weight: 800 !important;
+  font-size: 1.1rem !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 10px !important;
+  box-shadow: 0 4px 16px rgba(16, 185, 129, 0.35) !important;
+  transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1) !important;
+  text-decoration: none !important;
+  margin-bottom: 1.25rem !important;
+}
+
+#content-right a[href*="/submit"]:hover {
+  transform: translateY(-2px) !important;
+  box-shadow: 0 6px 22px rgba(16, 185, 129, 0.45) !important;
+}
+
+/* 4. Submit Page (/problem/<code>/submit) */
+main.wrapper > h2.title-row {
+  font-size: 1.75rem !important;
+  font-weight: 800 !important;
+  color: #0f172a !important;
+  margin-bottom: 1.25rem !important;
+  letter-spacing: -0.02em !important;
+}
+
+html.pf-dark main.wrapper > h2.title-row {
+  color: #f1f5f9 !important;
+}
+
+main.wrapper > hr {
+  display: none !important;
+}
+
+#content-body {
+  background: #ffffff !important;
+  border: 1px solid #eef2f6 !important;
+  border-radius: 24px !important;
+  padding: 2.2rem 2.5rem !important;
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.04) !important;
+}
+
+html.pf-dark #content-body {
+  background: #111827 !important;
+  border-color: #1f293d !important;
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.3) !important;
+  color: #e2e8f0 !important;
+}
+
+/* Ace Editor */
+#source-editor,
+.ace_editor {
+  border-radius: 16px !important;
+  border: 1.5px solid #e2e8f0 !important;
+  box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.03) !important;
+  margin-bottom: 1.5rem !important;
+}
+
+html.pf-dark #source-editor,
+html.pf-dark .ace_editor {
+  border-color: #243049 !important;
+}
+
+/* Submit Controls (Select, File Upload, Button) */
+#id_language,
+#id_judge {
+  background: #f8fafc !important;
+  border: 1.5px solid #e2e8f0 !important;
+  border-radius: 14px !important;
+  padding: 10px 16px !important;
+  font-size: 0.95rem !important;
+  font-weight: 600 !important;
+  color: #0f172a !important;
+  outline: none !important;
+  cursor: pointer !important;
+}
+
+html.pf-dark #id_language,
+html.pf-dark #id_judge {
+  background: #0f172a !important;
+  border-color: #243049 !important;
+  color: #f1f5f9 !important;
+}
+
+input[type="submit"],
+button[type="submit"],
+.submit-btn {
+  background: linear-gradient(135deg, #10b981, #059669) !important;
+  color: #ffffff !important;
+  border: none !important;
+  border-radius: 14px !important;
+  padding: 12px 32px !important;
+  font-weight: 700 !important;
+  font-size: 1.05rem !important;
+  cursor: pointer !important;
+  box-shadow: 0 4px 16px rgba(16, 185, 129, 0.35) !important;
+  transition: all 0.2s ease !important;
+}
+
+input[type="submit"]:hover,
+button[type="submit"]:hover,
+.submit-btn:hover {
+  transform: translateY(-2px) !important;
+  box-shadow: 0 6px 20px rgba(16, 185, 129, 0.45) !important;
+}
+
+/* 5. Submission Status & Testcases (/submission/<id>) */
+.submission-info {
+  display: block !important;
+  margin-bottom: 1.5rem !important;
+  color: #64748b !important;
+  font-size: 0.95rem !important;
+}
+
+html.pf-dark .submission-info {
+  color: #94a3b8 !important;
+}
+
+/* Testcases Table Modernization */
+.testcases-table {
+  width: 100% !important;
+  border-collapse: separate !important;
+  border-spacing: 0 !important;
+  border-radius: 18px !important;
+  overflow: hidden !important;
+  border: 1.5px solid #e2e8f0 !important;
+  margin-top: 1.5rem !important;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.02) !important;
+}
+
+html.pf-dark .testcases-table {
+  border-color: #243049 !important;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.2) !important;
+}
+
+.testcases-table thead th,
+.testcases-table .header,
+.testcases-table tr.header {
+  background: #f8fafc !important;
+  color: #334155 !important;
+  font-weight: 800 !important;
+  padding: 14px 20px !important;
+  border-bottom: 1.5px solid #e2e8f0 !important;
+  font-size: 0.95rem !important;
+}
+
+html.pf-dark .testcases-table thead th,
+html.pf-dark .testcases-table .header,
+html.pf-dark .testcases-table tr.header {
+  background: #161f30 !important;
+  color: #cbd5e1 !important;
+  border-bottom-color: #243049 !important;
+}
+
+.testcases-table td {
+  padding: 13px 20px !important;
+  border-bottom: 1px solid #f1f5f9 !important;
+  font-size: 0.94rem !important;
+}
+
+html.pf-dark .testcases-table td {
+  border-bottom-color: #1e293b !important;
+}
+
+.testcases-table tbody tr:hover {
+  background: #f8fafc !important;
+}
+
+html.pf-dark .testcases-table tbody tr:hover {
+  background: #151e30 !important;
+}
+
+/* Verdict Colors */
+.AC, [class*="AC"] { color: #10b981 !important; font-weight: 700 !important; }
+.WA, [class*="WA"] { color: #ef4444 !important; font-weight: 700 !important; }
+.TLE, [class*="TLE"] { color: #f59e0b !important; font-weight: 700 !important; }
+.MLE, [class*="MLE"] { color: #f59e0b !important; font-weight: 700 !important; }
+.RTE, [class*="RTE"], [class*="IR"] { color: #8b5cf6 !important; font-weight: 700 !important; }
+.CE, [class*="CE"] { color: #ec4899 !important; font-weight: 700 !important; }

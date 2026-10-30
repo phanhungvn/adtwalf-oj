@@ -1,0 +1,45 @@
+
+/* Fix Dark Mode Status / Result Page */
+html.pf-dark body, html.dark body, body.pf-dark {
+  background-color: #0b111e !important;
+  color: #f1f5f9 !important;
+}
+
+html.pf-dark #source-header, 
+html.pf-dark #source-header a, 
+html.pf-dark h3, 
+html.pf-dark h4, 
+html.pf-dark .toggle,
+html.pf-dark .sidebox .action-list a {
+  color: #f1f5f9 !important;
+}
+
+html.pf-dark .submission-info {
+  background: #161f30 !important;
+  border: 1px solid #243048 !important;
+  color: #f1f5f9 !important;
+}
+
+html.pf-dark .testcases-table tbody {
+  background: #161f30 !important;
+  border-color: #243048 !important;
+}
+
+html.pf-dark .testcases-table tr td {
+  color: #f1f5f9 !important;
+}
+
+/* Light mode Status Page */
+#source-header, h3, h4, .toggle {
+  color: #1e293b !important;
+}
+.submission-info {
+  background: #ffffff !important;
+  border: 1px solid #e2e8f0 !important;
+  color: #1e293b !important;
+}
+.testcases-table tbody {
+  background: #ffffff !important;
+  border: 1px solid #e2e8f0 !important;
+}
+

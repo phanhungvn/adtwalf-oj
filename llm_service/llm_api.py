@@ -1,3 +1,4 @@
+import threading
 """
 General LLM API service for Poe API calls
 Provides clean interface for various LLM tasks with image support
@@ -145,28 +146,62 @@ class LLMService:
             if tool_executables:
                 kwargs["tool_executables"] = tool_executables
 
-            # Set a timeout to prevent indefinite hangs during streaming
+            # Set a timeout to prevent indefinite hangs during streaming (thread-safe)
             old_handler = None
-            if stream_timeout > 0:
-                old_handler = signal.signal(signal.SIGALRM, _timeout_handler)
-                signal.alarm(stream_timeout)
+            is_main_thread = (threading.current_thread() is threading.main_thread())
+            if stream_timeout > 0 and is_main_thread:
+                try:
+                    old_handler = signal.signal(signal.SIGALRM, _timeout_handler)
+                    signal.alarm(stream_timeout)
+                except Exception:
+                    pass
 
             try:
-                for partial in fp.get_bot_response_sync(**kwargs):
-                    if partial.is_replace_response:
-                        response = partial.text
-                    else:
-                        response += partial.text
-                    logger.debug(f"LLM partial response: {partial.text}")
+                # ─── ROUTE THROUGH GEMINI / OPENAI GATEWAY IF CONFIGURED ───
+                from llm_service.config import get_config
+                cfg = get_config()
+                base_url = getattr(cfg, "api_base_url", None) or "http://172.17.0.1:909/v1"
+                
+                # Format messages for OpenAI endpoint
+                openai_messages = []
+                for m in messages:
+                    role = getattr(m, "role", "user")
+                    if role in ("bot", "model"):
+                        role = "assistant"
+                    content = getattr(m, "content", "")
+                    openai_messages.append({"role": role, "content": content})
+                
+                payload = {
+                    "model": self.bot_name,
+                    "messages": openai_messages,
+                    "stream": False
+                }
+                headers = {
+                    "Authorization": f"Bearer {self.api_key}",
+                    "Content-Type": "application/json"
+                }
+                
+                req = requests.post(f"{base_url}/chat/completions", headers=headers, json=payload, timeout=stream_timeout)
+                if req.status_code == 200:
+                    data = req.json()
+                    response = data.get("choices", [{}])[0].get("message", {}).get("content", "")
                     if on_partial:
                         on_partial(response)
+                else:
+                    logger.error(f"AI Gateway error {req.status_code}: {req.text}")
+                    raise RuntimeError(f"AI Gateway returned status {req.status_code}")
             finally:
-                if stream_timeout > 0:
-                    signal.alarm(0)
-                    if old_handler is not None:
-                        signal.signal(signal.SIGALRM, old_handler)
+                if stream_timeout > 0 and is_main_thread:
+                    try:
+                        signal.alarm(0)
+                        if old_handler is not None:
+                            signal.signal(signal.SIGALRM, old_handler)
+                    except Exception:
+                        pass
 
-            if strip_thinking:
+            if not response:
+                response = ""
+            if strip_thinking and response:
                 cleaned = self._remove_thinking_content(response)
                 if not cleaned and response:
                     logger.warning(
@@ -679,26 +714,5 @@ class LLMService:
     def call_llm_with_files(
         self, prompt: str, content_with_files: str, system_prompt: str = None
     ) -> Optional[str]:
-        """
-        Call LLM with automatic file extraction and upload from markdown content
-
-        Args:
-            prompt: The user prompt
-            content_with_files: Markdown content that may contain images, PDFs, or other files
-            system_prompt: Optional system prompt
-
-        Returns:
-            LLM response as string, or None if failed
-        """
-        # Extract and upload files
-        attachments = self.extract_and_upload_files(content_with_files)
-
-        if attachments:
-            logger.info(f"Successfully uploaded {len(attachments)} file(s) to Poe")
-        else:
-            logger.info("No files found or uploaded")
-
-        # Combine prompt with content
         full_prompt = f"{prompt}\n\nCONTENT:\n{content_with_files}"
-
-        return self.call_llm(full_prompt, system_prompt, attachments)
+        return self.call_llm(full_prompt, system_prompt, None)

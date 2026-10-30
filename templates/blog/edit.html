@@ -4,14 +4,19 @@
 
 {% block media %}
   {{ form.media.css }}
+  
+  {% if use_darkmode %}<script>document.documentElement.classList.add('pf-dark');</script>{% endif %}
 {% endblock %}
 
 {% block js_media %}
   {{ form.media.js }}
+  <script type="text/javascript">
+    $(function () {
+  </script>
 {% endblock %}
 
 {% block body %}
-  <div class="blog-edit-page">
+  <div class="blog-edit-page post-full pf-edit-card">
     <form action="" method="post">
       {% csrf_token %}
       {% if form.errors %}

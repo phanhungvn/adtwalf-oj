@@ -54,6 +54,20 @@
     <script>window.bad_browser = true</script>
     <![endif]-->
     {% block meta %}{% endblock %}
+    <script>
+      // Máy yếu (CPU/RAM thấp, tiết kiệm dữ liệu) hoặc giảm chuyển động -> bật .pf-lite
+      (function () {
+        try {
+          var cores = navigator.hardwareConcurrency || 8;
+          var mem = navigator.deviceMemory || 8;
+          var saveData = navigator.connection && navigator.connection.saveData;
+          var reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+          if (cores <= 4 || mem <= 4 || saveData || reduced) {
+            document.documentElement.classList.add('pf-lite');
+          }
+        } catch (e) {}
+      })();
+    </script>
     {% if not INLINE_FONTAWESOME %}
       <link rel="stylesheet" href="{{ FONTAWESOME_CSS }}">
     {% endif %}
@@ -70,7 +84,7 @@
     {% endcompress %}
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Fira+Code&family=Noto+Sans&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Fira+Code&family=JetBrains+Mono:wght@400;500;700&family=Noto+Sans&family=Source+Sans+3:ital,wght@0,300..900;1,300..900&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="{{ static('playful-global-v31.css') }}">
     {% block pf_extra_css %}{% endblock %}
     <link rel="canonical"
@@ -83,11 +97,15 @@
       </style>
     {% endif %}
 
+    <style>@layer pf-base;</style>
     {% if use_darkmode %}
       <link rel="stylesheet" href="{{ static('darkmode-v2.min.css') }}">
       <link rel="stylesheet" href="{{ static('darkmode-svg.css') }}">
       <script>document.documentElement.classList.add('pf-dark');</script>
     {% endif %}
+    <link rel="stylesheet" href="{{ static('playful-perf-v1.css') }}">
+    <link rel="stylesheet" href="{{ static('playful-premium-v4.css') }}">
+    <link rel="stylesheet" href="{{ static('cppro-refresh-v5.css') }}">
 
     <noscript>
       <style>

@@ -1,0 +1,348 @@
+/* ==========================================================================
+   PLAYFUL SOLVE (Problem Detail, Submit Code, Submission Status)
+   Synchronized with EdTech Clean Playful Theme
+   ========================================================================== */
+
+/* 1. Global Page Background & Canvas */
+html:not(.pf-dark), html:not(.pf-dark) body {
+  background-color: #f2f5fb !important;
+  background-image: radial-gradient(#d7e1f5 1.3px, transparent 1.3px) !important;
+  background-size: 22px 22px !important;
+  background-attachment: fixed !important;
+}
+
+html.pf-dark, html.pf-dark body {
+  background-color: #0f1420 !important;
+  background-image: radial-gradient(#232c44 1.3px, transparent 1.3px) !important;
+  background-size: 22px 22px !important;
+  background-attachment: fixed !important;
+  color: #e2e8f0 !important;
+}
+
+/* 2. Container Layout */
+#common-content {
+  max-width: 1400px !important;
+  margin: 0 auto 50px !important;
+  padding: 0 16px !important;
+  gap: 24px !important;
+}
+
+#content-left.split-common-content,
+#content-right.problem-content-right,
+#content-right {
+  min-width: 0 !important;
+}
+
+/* 3. Problem Detail Card (Left Content) */
+.problem-detail-page #content-left .content-description.screen {
+  background: #ffffff !important;
+  border: 1px solid #eef2f6 !important;
+  border-radius: 24px !important;
+  padding: 2.2rem 2.6rem !important;
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.04) !important;
+  margin-bottom: 2rem !important;
+}
+
+html.pf-dark .problem-detail-page #content-left .content-description.screen {
+  background: #111827 !important;
+  border-color: #1f293d !important;
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.3) !important;
+  color: #e2e8f0 !important;
+}
+
+/* Problem Title Bar */
+.problem-detail-page h2 {
+  font-size: 1.85rem !important;
+  font-weight: 800 !important;
+  color: #0f172a !important;
+  letter-spacing: -0.02em !important;
+  display: flex !important;
+  align-items: center !important;
+  gap: 12px !important;
+  margin-top: 0 !important;
+  margin-bottom: 1.5rem !important;
+  border-bottom: 2px solid #f1f5f9 !important;
+  padding-bottom: 1rem !important;
+}
+
+html.pf-dark .problem-detail-page h2 {
+  color: #f1f5f9 !important;
+  border-bottom-color: #1f293d !important;
+}
+
+/* Quick Meta Chips Bar (Points, Time, Memory, I/O) */
+.problem-detail-page .problem-info-box,
+.problem-detail-page [style*="background: #eef2f8"],
+.problem-detail-page [style*="background:#eef2f8"] {
+  background: #f8fafc !important;
+  border: 1px solid #e2e8f0 !important;
+  border-radius: 16px !important;
+  padding: 12px 18px !important;
+  margin-bottom: 2rem !important;
+  display: flex !important;
+  flex-wrap: wrap !important;
+  gap: 12px !important;
+  box-shadow: none !important;
+}
+
+html.pf-dark .problem-detail-page .problem-info-box,
+html.pf-dark .problem-detail-page [style*="background: #eef2f8"],
+html.pf-dark .problem-detail-page [style*="background:#eef2f8"] {
+  background: #161f30 !important;
+  border-color: #243049 !important;
+}
+
+/* Right Sidebar Cards */
+#content-right .sidebox,
+#content-right .sidebox-content,
+#content-right .problem-sidebox {
+  background: #ffffff !important;
+  border: 1px solid #eef2f6 !important;
+  border-radius: 20px !important;
+  padding: 1.5rem !important;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.03) !important;
+  margin-bottom: 1.5rem !important;
+}
+
+html.pf-dark #content-right .sidebox,
+html.pf-dark #content-right .sidebox-content,
+html.pf-dark #content-right .problem-sidebox {
+  background: #111827 !important;
+  border-color: #1f293d !important;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.25) !important;
+}
+
+/* Submit Action Button on Problem Detail */
+#content-right .submit-button,
+#content-right a[href$="/submit"],
+.problem-detail-page a.button[href$="/submit"] {
+  background: linear-gradient(135deg, #10b981, #059669) !important;
+  color: #ffffff !important;
+  border-radius: 16px !important;
+  padding: 14px 24px !important;
+  font-weight: 800 !important;
+  font-size: 1.05rem !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 10px !important;
+  box-shadow: 0 4px 16px rgba(16, 185, 129, 0.35) !important;
+  transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1) !important;
+  border: none !important;
+  text-decoration: none !important;
+  margin-bottom: 1.25rem !important;
+}
+
+#content-right .submit-button:hover,
+#content-right a[href$="/submit"]:hover,
+.problem-detail-page a.button[href$="/submit"]:hover {
+  transform: translateY(-2px) !important;
+  box-shadow: 0 6px 22px rgba(16, 185, 129, 0.45) !important;
+}
+
+/* Example & Testcases Boxes (Admonition / Sample) */
+.admonition.question {
+  border: 1.5px solid #e2e8f0 !important;
+  border-radius: 16px !important;
+  overflow: hidden !important;
+  background: #ffffff !important;
+  margin: 1.5rem 0 !important;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.02) !important;
+}
+
+html.pf-dark .admonition.question {
+  border-color: #243049 !important;
+  background: #161f30 !important;
+}
+
+.admonition.question > .admonition-title {
+  background: #f8fafc !important;
+  font-weight: 700 !important;
+  padding: 10px 16px !important;
+  border-bottom: 1.5px solid #e2e8f0 !important;
+  color: #1e293b !important;
+}
+
+html.pf-dark .admonition.question > .admonition-title {
+  background: #1a2438 !important;
+  border-bottom-color: #243049 !important;
+  color: #f1f5f9 !important;
+}
+
+/* 4. Submit Page Styling (/problem/<code>/submit) */
+.submit-page,
+#submit-code-form,
+.submit-form {
+  max-width: 1300px !important;
+  margin: 0 auto 50px !important;
+  padding: 0 16px !important;
+}
+
+.submit-box,
+#submit-content,
+.submit-page-wrap {
+  background: #ffffff !important;
+  border: 1px solid #eef2f6 !important;
+  border-radius: 24px !important;
+  padding: 2.2rem !important;
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.04) !important;
+}
+
+html.pf-dark .submit-box,
+html.pf-dark #submit-content,
+html.pf-dark .submit-page-wrap {
+  background: #111827 !important;
+  border-color: #1f293d !important;
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.3) !important;
+}
+
+/* Ace Editor Container */
+#source-editor,
+.ace_editor {
+  border-radius: 16px !important;
+  border: 1.5px solid #e2e8f0 !important;
+  box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.03) !important;
+  margin-bottom: 1.5rem !important;
+}
+
+html.pf-dark #source-editor,
+html.pf-dark .ace_editor {
+  border-color: #243049 !important;
+}
+
+/* Submit Controls (Language Selector, File upload, Submit button) */
+.submit-controls,
+.submit-buttons {
+  display: flex !important;
+  flex-wrap: wrap !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  gap: 16px !important;
+  margin-top: 1.5rem !important;
+}
+
+#submit-form select,
+#id_language,
+#id_judge {
+  background: #f8fafc !important;
+  border: 1.5px solid #e2e8f0 !important;
+  border-radius: 14px !important;
+  padding: 10px 16px !important;
+  font-size: 0.95rem !important;
+  font-weight: 600 !important;
+  color: #0f172a !important;
+  outline: none !important;
+  cursor: pointer !important;
+}
+
+html.pf-dark #submit-form select,
+html.pf-dark #id_language,
+html.pf-dark #id_judge {
+  background: #0f172a !important;
+  border-color: #243049 !important;
+  color: #f1f5f9 !important;
+}
+
+button[type="submit"].submit-button,
+#submit-button,
+.submit-btn {
+  background: linear-gradient(135deg, #10b981, #059669) !important;
+  color: #ffffff !important;
+  border: none !important;
+  border-radius: 14px !important;
+  padding: 12px 32px !important;
+  font-weight: 700 !important;
+  font-size: 1.05rem !important;
+  cursor: pointer !important;
+  box-shadow: 0 4px 16px rgba(16, 185, 129, 0.35) !important;
+  transition: all 0.2s ease !important;
+}
+
+button[type="submit"].submit-button:hover,
+#submit-button:hover,
+.submit-btn:hover {
+  transform: translateY(-2px) !important;
+  box-shadow: 0 6px 20px rgba(16, 185, 129, 0.45) !important;
+}
+
+/* 5. Submission Status & Result Page (/submission/<id>) */
+.submission-status-page #content-left .content-description.screen,
+.submission-info-box {
+  background: #ffffff !important;
+  border: 1px solid #eef2f6 !important;
+  border-radius: 24px !important;
+  padding: 2.2rem 2.6rem !important;
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.04) !important;
+}
+
+html.pf-dark .submission-status-page #content-left .content-description.screen,
+html.pf-dark .submission-info-box {
+  background: #111827 !important;
+  border-color: #1f293d !important;
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.3) !important;
+  color: #e2e8f0 !important;
+}
+
+/* Testcases Table & Badges */
+.testcases-table {
+  border-radius: 16px !important;
+  overflow: hidden !important;
+  border: 1px solid #e2e8f0 !important;
+  width: 100% !important;
+  margin-top: 1.5rem !important;
+}
+
+html.pf-dark .testcases-table {
+  border-color: #243049 !important;
+}
+
+.testcases-table thead th,
+.testcases-table .header {
+  background: #f8fafc !important;
+  color: #475569 !important;
+  font-weight: 700 !important;
+  padding: 12px 18px !important;
+  border-bottom: 1.5px solid #e2e8f0 !important;
+}
+
+html.pf-dark .testcases-table thead th,
+html.pf-dark .testcases-table .header {
+  background: #161f30 !important;
+  color: #94a3b8 !important;
+  border-bottom-color: #243049 !important;
+}
+
+.testcases-table td {
+  padding: 12px 18px !important;
+  border-bottom: 1px solid #f1f5f9 !important;
+}
+
+html.pf-dark .testcases-table td {
+  border-bottom-color: #1e293b !important;
+}
+
+/* Verdict Badges (AC, WA, TLE, RTE, CE) */
+.verdict-AC, .AC {
+  color: #10b981 !important;
+  font-weight: 700 !important;
+}
+
+.verdict-WA, .WA {
+  color: #ef4444 !important;
+  font-weight: 700 !important;
+}
+
+.verdict-TLE, .TLE {
+  color: #f59e0b !important;
+  font-weight: 700 !important;
+}
+
+.verdict-RTE, .RTE {
+  color: #8b5cf6 !important;
+  font-weight: 700 !important;
+}
+
+.verdict-CE, .CE {
+  color: #ec4899 !important;
+  font-weight: 700 !important;
+}
