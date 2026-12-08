@@ -12,13 +12,13 @@ class Migration(migrations.Migration):
     operations = [
         migrations.RunSQL(
             (
-                "CREATE FULLTEXT INDEX IF NOT EXISTS code_name_index ON judge_problem (code, name)",
+                "CREATE FULLTEXT INDEX code_name_index ON judge_problem (code, name)",
             ),
             reverse_sql=migrations.RunSQL.noop,
         ),
         migrations.RunSQL(
             (
-                "CREATE FULLTEXT INDEX IF NOT EXISTS key_name_index ON judge_contest (`key`, name)",
+                "CREATE FULLTEXT INDEX key_name_index ON judge_contest (`key`, name)",
             ),
             reverse_sql=migrations.RunSQL.noop,
         ),
