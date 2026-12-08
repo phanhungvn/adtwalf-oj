@@ -104,6 +104,24 @@ def reverse_migrate_notification_categories(apps, schema_editor):
         notification.save()
 
 
+class AddFieldIfMissing(migrations.AddField):
+    """AddField that is safe to re-run: MySQL DDL is not transactional, so a
+    migration that failed halfway leaves its earlier columns behind."""
+
+    def database_forwards(self, app_label, schema_editor, from_state, to_state):
+        model = to_state.apps.get_model(app_label, self.model_name)
+        column = model._meta.get_field(self.name).column
+        with schema_editor.connection.cursor() as cursor:
+            existing = {
+                c.name
+                for c in schema_editor.connection.introspection.get_table_description(
+                    cursor, model._meta.db_table
+                )
+            }
+        if column not in existing:
+            super().database_forwards(app_label, schema_editor, from_state, to_state)
+
+
 class Migration(migrations.Migration):
 
     dependencies = [
@@ -112,19 +130,19 @@ class Migration(migrations.Migration):
 
     operations = [
         # Add new fields to the notification model
-        migrations.AddField(
+        AddFieldIfMissing(
             model_name="notification",
             name="is_read",
             field=models.BooleanField(
                 default=False, verbose_name="is read", db_index=True
             ),
         ),
-        migrations.AddField(
+        AddFieldIfMissing(
             model_name="notification",
             name="read_at",
             field=models.DateTimeField(blank=True, null=True, verbose_name="read at"),
         ),
-        migrations.AddField(
+        AddFieldIfMissing(
             model_name="notification",
             name="extra_data",
             field=models.JSONField(
@@ -139,7 +157,7 @@ class Migration(migrations.Migration):
             model_name="notification",
             name="category",
             field=models.CharField(
-                max_length=16000,  # Temporary larger size
+                max_length=700,  # Temporary larger size (index limit: 3072 bytes)
                 verbose_name="category",
                 db_index=True,
             ),
