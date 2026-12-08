@@ -36,7 +36,14 @@ SECRET_KEY = "5*9f5q57mqmlz2#f$x1h76&jxy#yortjl1v+l*6hd18$d*yx#0"
 # SECURITY WARNING: don't run with debug turned on in production!
 DEBUG = True
 
-ALLOWED_HOSTS = []
+ALLOWED_HOSTS = [
+    h.strip() for h in os.environ.get("ALLOWED_HOSTS", "*").split(",") if h.strip()
+]
+CSRF_TRUSTED_ORIGINS = [
+    "https://" + h
+    for h in (os.environ.get("RAILWAY_PUBLIC_DOMAIN"), os.environ.get("RAILWAY_STATIC_URL"))
+    if h
+]
 
 SITE_ID = 1
 SITE_NAME = "LQDOJ"
@@ -509,6 +516,7 @@ STATICFILES_DIRS = [
     os.path.join(BASE_DIR, "resources"),
 ]
 STATIC_URL = "/static/"
+STATIC_ROOT = os.path.join(BASE_DIR, "static")
 MEDIA_URL = "/media/"
 
 # Define a cache
