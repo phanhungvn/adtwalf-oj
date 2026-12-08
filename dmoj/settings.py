@@ -464,6 +464,19 @@ DATABASES = {
     },
 }
 
+if os.environ.get("MYSQLHOST"):
+    DATABASES = {
+        "default": {
+            "ENGINE": "django.db.backends.mysql",
+            "NAME": os.environ.get("MYSQLDATABASE", "railway"),
+            "USER": os.environ.get("MYSQLUSER", "root"),
+            "PASSWORD": os.environ.get("MYSQLPASSWORD", ""),
+            "HOST": os.environ["MYSQLHOST"],
+            "PORT": os.environ.get("MYSQLPORT", "3306"),
+            "OPTIONS": {"charset": "utf8mb4"},
+        },
+    }
+
 ENABLE_FTS = False
 
 # Bridged configuration
