@@ -46,3 +46,4 @@ python-socketio[client]
 fastapi_poe
 xxhash
 mysqlclient>=2.2.1
+PyMuPDF
